@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import VisitPanel from "@/components/VisitPanel";
+import ShopMap from "@/components/ShopMap";
 import { SHOP } from "@/lib/shop";
 import s from "../pages.module.css";
 
@@ -15,6 +16,11 @@ export default function Venir() {
       <SiteHeader />
       <main id="contenu" className={`wrap ${s.page}`}>
         <VisitPanel headingId="h-venir" as="h1" />
+
+        <section className={s.section} aria-labelledby="h-plan">
+          <h2 id="h-plan">Le plan du quartier</h2>
+          <ShopMap />
+        </section>
 
         <section className={s.section} aria-labelledby="h-suivre">
           <h2 id="h-suivre">Suivre la librairie</h2>

@@ -261,6 +261,9 @@ Rows separated by `wood-line` hairlines; a date column (weekday label, day at 2.
 ### Book Stage (signature)
 A three.js scene in a masked canvas that fades in at 0.6s; the book rises and opens once (rise, cover, flyleaf, title page), pauses off-screen, and is skipped under reduced motion. A static SVG fallback with a down-right drop shadow stands in when WebGL is unavailable. It never takes pointer events.
 
+### Shop Map (`/venir`)
+Leaflet on OpenStreetMap tiles, loaded when the map nears the viewport, inside a beveled stucco sheet with `shadow-high`. The tile pane is pulled to the stucco tones (`grayscale(1) sepia(.24)`) so the only colour on the plan is the marker: the ink-and-vermilion octagon with a beveled ink label "le grain des mots" in the sign face. Ink zoom buttons, French titles. Wheel zoom only after a click; one finger scrolls the page on touch, two fingers move the plan. A stucco-shade fallback with the address and an OSM link covers the map before tiles arrive and when they fail. Tiles use `mix-blend-mode: normal` with a half-pixel overlap: Leaflet's default `plus-lighter` draws white seams here.
+
 ## Do's and Don'ts
 
 ### Do:

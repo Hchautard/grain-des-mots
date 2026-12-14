@@ -14,8 +14,9 @@ export const SHOP = {
   phone: "04 67 60 82 38",
   phoneHref: "tel:+33467608238",
   email: "contact@legraindesmots.com",
-  mapUrl:
-    "https://www.openstreetmap.org/search?query=2%20cours%20Gambetta%2C%2034000%20Montpellier",
+  /** Nœud OpenStreetMap de la librairie (shop=books, 2 cours Gambetta). */
+  geo: { lat: 43.6054452, lon: 3.8746311, osmNode: 14128677163 },
+  mapUrl: "https://www.openstreetmap.org/node/14128677163",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=2+cours+Gambetta+34000+Montpellier",
   socials: [

@@ -12,6 +12,7 @@ L'accueil est **la table des nouveautés vue d'en haut**. Les livres sont posés
 
 - **Livre 3D** : `src/components/book/createBookScene.ts`. Toutes les textures sont dessinées en code : toile, gardes à octogones, ex-libris, page de titre, horaires au verso. L'ouverture est jouée une seule fois : le livre s'élève, le plat s'ouvre, la page de garde tourne. Avec `prefers-reduced-motion`, le livre est affiché ouvert, sans animation. Sans WebGL, un dessin fixe le remplace.
 - **État en direct** : `src/lib/shop.ts` + `src/components/ShopStatus.tsx`. Quatre états : ouvert, ferme bientôt, ouvre à 14h, fermé. La semaine est affichée en sept cases identiques.
+- **Plan du quartier** (`/venir`) : `src/components/ShopMap.tsx`. Leaflet sur les tuiles OpenStreetMap, avec un seul repère : la librairie, dont les coordonnées sont celles de son nœud OSM (`SHOP.geo` dans `src/lib/shop.ts`). La molette ne zoome qu'après un clic sur le plan ; au doigt, la page défile et le plan se déplace à deux doigts.
 - **Typographie** : Chakra Petch, grotesque aux angles coupés, proche de l'enseigne peinte. Spectral (Production Type, Paris) pour la lecture.
 
 ## Lancer le projet

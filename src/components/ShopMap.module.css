@@ -1,0 +1,198 @@
+/* Le plan, posé sur la table comme une feuille couleur enduit. */
+
+.figure {
+  margin: 0;
+  padding: clamp(0.6rem, 1.2vw, 0.85rem) clamp(0.6rem, 1.2vw, 0.85rem) 0.35rem;
+  background: var(--stucco);
+  color: var(--ink);
+  box-shadow: var(--shadow-high);
+}
+
+.frame {
+  position: relative;
+}
+
+.map {
+  position: relative;
+  z-index: 0; /* les calques Leaflet (jusqu'à 1000) restent sous l'en-tête et ses menus */
+  height: clamp(20rem, 58vh, 34rem);
+  background: var(--stucco-shade);
+  font-family: var(--read);
+}
+
+/* Fond OSM ramené aux tons de l'enduit : le seul aplat de couleur reste le repère. */
+.figure .map :global(.leaflet-tile-pane) {
+  filter: grayscale(1) sepia(0.24) contrast(0.96) brightness(1.03);
+}
+
+/* Jointures entre tuiles : Leaflet 1.9 pose mix-blend-mode: plus-lighter, qui dessine ici des lignes blanches
+   aux bords des tuiles (vérifié sur GPU, densité 1,25 et 2). Mélange normal, et un demi-pixel de chevauchement
+   pour qu'aucun vide n'apparaisse aux densités fractionnaires. */
+.figure .map :global(.leaflet-tile-container img.leaflet-tile) {
+  width: 256.5px !important;
+  height: 256.5px !important;
+  mix-blend-mode: normal;
+}
+
+/* Zoom : boutons d'encre, comme les actions du site. */
+.figure .map :global(.leaflet-bar),
+.figure .map:global(.leaflet-touch) :global(.leaflet-bar) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--shadow-low);
+}
+
+.figure .map :global(.leaflet-bar a),
+.figure .map:global(.leaflet-touch) :global(.leaflet-bar a) {
+  width: 2.4rem;
+  height: 2.4rem;
+  line-height: 2.4rem;
+  background: var(--ink);
+  color: var(--stucco);
+  font-family: var(--sign);
+  font-weight: 500;
+  font-size: 1.3rem;
+  border-radius: 0;
+  border-bottom: 1px solid rgb(239 230 207 / 0.16);
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.figure .map :global(.leaflet-bar a:last-child) {
+  border-bottom: 0;
+}
+
+.figure .map :global(.leaflet-bar a:hover) {
+  background: #2f2822;
+  color: var(--stucco);
+}
+
+.figure .map :global(.leaflet-bar a.leaflet-disabled) {
+  background: #3d342c;
+  color: rgb(239 230 207 / 0.45);
+}
+
+.figure .map :global(.leaflet-control-attribution) {
+  padding: 0.15rem 0.5rem;
+  background: rgb(239 230 207 / 0.92);
+  color: var(--ink-soft);
+  font-family: var(--read);
+  font-size: 0.75rem;
+}
+
+.figure .map :global(.leaflet-control-attribution a) {
+  color: var(--ink);
+}
+
+/* Le repère : l'octogone de l'enseigne, en vermillon, et le nom en lettres de la façade. */
+.marker {
+  background: none;
+  border: 0;
+}
+
+.pin {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--vermilion);
+  clip-path: inherit;
+}
+
+.label {
+  position: absolute;
+  left: calc(100% + 0.4rem);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0.32rem 0.6rem 0.38rem;
+  background: var(--ink);
+  color: var(--stucco);
+  font-family: var(--sign);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--shadow-low);
+}
+
+@supports (corner-shape: bevel) {
+  .label {
+    border-radius: 0.35rem;
+    corner-shape: bevel;
+  }
+}
+
+/* Avant Leaflet (ou sans JavaScript), et si les tuiles ne viennent pas. */
+.fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--stucco-shade);
+  font-family: var(--sign);
+  transition:
+    opacity 0.45s var(--ease-out),
+    visibility 0s linear 0.45s;
+}
+
+.fallback[data-status="ready"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.fallbackStreet {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.55rem 0.2rem 0.3rem;
+  color: var(--ink-soft);
+  font-family: var(--read);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.hintTouch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .hintFine {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
+
+.recenter {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  font-style: normal;
+  cursor: pointer;
+}
+
+.recenter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
