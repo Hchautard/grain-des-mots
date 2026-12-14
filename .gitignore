@@ -11,3 +11,6 @@ next-env.d.ts
 .impeccable/hook.cache.json
 
 .env*
+
+# Réécrit par next dev à chaque lancement
+/AGENTS.md
