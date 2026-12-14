@@ -44,6 +44,12 @@ const T = 0.26; // épaisseur du bloc de pages
 const B = 0.045; // épaisseur des plats
 const O = 0.045; // chasse des plats
 
+// Pose finale : la double page presque de face, à peine renversée (x), et la page de titre
+// tournée vers le centre de l'écran, là où se tient le regard (y). Le livre se lève depuis
+// une inclinaison un peu plus droite (RISE_TILT) et s'y pose.
+const POSE = { x: -0.22, y: 0.2, z: 0.07 };
+const RISE_TILT = 0.18;
+
 const COVER_OPEN = Math.PI * 0.945;
 const LEAF_OPEN = Math.PI * 0.932;
 
@@ -322,8 +328,8 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-  camera.position.set(0.15, -1.35, 7.4);
-  camera.lookAt(0, 0.05, 0);
+  camera.position.set(0.15, -0.65, 7.4);
+  camera.lookAt(0, -0.04, 0);
 
   // Une seule lumière, au-dessus et à gauche, comme les ombres CSS de la table.
   scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2b211b, 1.55));
@@ -382,7 +388,7 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
 
   // Hiérarchie : pose (inclinaison fixe) > float (flottement, souris) > book (recentrage)
   const pose = new THREE.Group();
-  pose.rotation.set(-0.5, 0.16, 0.1);
+  pose.rotation.set(POSE.x, POSE.y, POSE.z);
   const float = new THREE.Group();
   const book = new THREE.Group();
   pose.add(float);
@@ -463,7 +469,7 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
     const leaf = easeInOutCubic(progress(now, LEAF));
     float.position.y = -0.38 * (1 - rise);
     float.position.z = -0.4 * (1 - rise);
-    pose.rotation.x = -0.5 + 0.22 * (1 - rise);
+    pose.rotation.x = POSE.x + RISE_TILT * (1 - rise);
     coverPivot.rotation.y = -cover * COVER_OPEN;
     book.position.x = -W / 2 + (W / 2) * cover;
     bendLeaf(leaf);
@@ -475,8 +481,9 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    // Le livre ouvert doit tenir dans le cadre, quelle que soit sa proportion.
-    const fit = Math.max(1, 1.18 / camera.aspect);
+    // Le livre ouvert doit tenir dans le cadre, quelle que soit sa proportion ; le recul minimal
+    // garde le papier du comité sous le menu sur les écrans bas (1280×720, 1366×768).
+    const fit = Math.max(1.12, 1.18 / camera.aspect);
     camera.position.z = 7.4 * fit;
     camera.updateProjectionMatrix();
   }
