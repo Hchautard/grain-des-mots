@@ -1,0 +1,319 @@
+/* ------------------------------------------------------------------
+   Le Grain des Mots · la table des nouveautés
+   Un plateau de noyer sombre, des couvertures en aplats francs,
+   le chevalet couleur enduit qui porte l'enseigne, les papiers des lectrices.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Plateau */
+  --wood: #2b211b;
+  --wood-deep: #1f1813;
+  --wood-line: rgb(239 230 207 / 0.16);
+
+  /* Enduit de la façade, encre de l'enseigne */
+  --stucco: #efe6cf;
+  --stucco-shade: #e2d6b8;
+  --ink: #15120f;
+  --ink-soft: #4b4237;
+
+  /* Texte posé sur le bois */
+  --on-wood: #efe6cf;
+  --on-wood-soft: #c9bea8;
+
+  /* Couvertures */
+  --vermilion: #e4572e;
+  --saffron: #f3b61f;
+  --ultramarine: #2e4bc6;
+  --mint: #8fd3b6;
+
+  /* Papiers des lectrices */
+  --bristol: #fbe26a;
+
+  /* Pages */
+  --paper: #f7f2e7;
+
+  /* Une seule lumière, au-dessus et à gauche : les ombres tombent vers le bas à droite. */
+  --shadow-low: 1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);
+  --shadow-high: 2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);
+  --shadow-lift: 3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);
+
+  --sign: var(--font-sign), "Bahnschrift", system-ui, sans-serif;
+  --read: var(--font-read), Georgia, serif;
+
+  --gutter: clamp(1.25rem, 4.2vw, 5rem);
+  --max: 88rem;
+  --bevel: 0.55rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: #5b483b var(--wood-deep);
+  background: var(--wood-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--on-wood);
+  background-color: var(--wood);
+  background-image: url("/textures/plateau.svg");
+  background-size: 1200px 800px;
+  font-family: var(--read);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--saffron);
+}
+
+::selection {
+  background: var(--saffron);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--sign);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-color: var(--saffron);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+.on-stucco :focus-visible,
+.on-stucco:focus-visible {
+  outline-color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--stucco);
+  color: var(--ink);
+  font-family: var(--sign);
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Coupe à 45° : la grammaire des lettres de l'enseigne ---------- */
+
+.bevel {
+  border-radius: 0;
+}
+
+@supports (corner-shape: bevel) {
+  .bevel {
+    border-radius: var(--bevel);
+    corner-shape: bevel;
+  }
+}
+
+/* ---------- Mise en page ---------- */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4.5rem, 10vw, 9rem) 0;
+}
+
+.section-head {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+}
+
+.section-head p {
+  color: var(--on-wood-soft);
+  font-size: 1.125rem;
+  max-width: 38rem;
+}
+
+/* ---------- Actions ---------- */
+
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--stucco);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.15rem 0.7rem 1.25rem;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--sign);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.btn:hover {
+  --btn-bg: #2f2822;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--stucco {
+  --btn-bg: var(--stucco);
+  --btn-fg: var(--ink);
+}
+
+.btn--stucco:hover {
+  --btn-bg: #fff8e6;
+}
+
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--sign);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(239 230 207 / 0.35);
+  text-underline-offset: 0.3em;
+}
+
+.link-quiet svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.link-quiet:hover {
+  text-decoration-color: var(--saffron);
+}
+
+.link-quiet:hover svg {
+  transform: translateX(3px);
+}
+
+.on-stucco .link-quiet {
+  text-decoration-color: rgb(21 18 15 / 0.35);
+}
+
+.on-stucco .link-quiet:hover {
+  text-decoration-color: var(--vermilion);
+}
+
+/* ---------- Surfaces ---------- */
+
+.stucco {
+  background: var(--stucco);
+  color: var(--ink);
+  box-shadow: var(--shadow-high);
+}
+
+.stucco a:hover {
+  text-decoration-color: var(--vermilion);
+}
+
+.stucco ::selection {
+  background: var(--ink);
+  color: var(--stucco);
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: currentColor;
+  opacity: 0.22;
+}

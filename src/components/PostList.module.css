@@ -1,0 +1,98 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  box-shadow: 0 -1px 0 var(--wood-line);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  padding-block: 1.6rem;
+  box-shadow: 0 1px 0 var(--wood-line);
+}
+
+.thumb {
+  rotate: -2deg;
+  transition: translate 0.4s var(--ease-out), rotate 0.4s var(--ease-out);
+}
+
+.item:hover .thumb {
+  translate: 0 -4px;
+  rotate: 0deg;
+}
+
+.dateTile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  background: var(--stucco);
+  color: var(--ink);
+  font-family: var(--sign);
+  font-weight: 500;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-low);
+  align-content: center;
+  gap: 0.1rem;
+}
+
+.tileDay {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.body {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+}
+
+.title {
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  line-height: 1.1;
+}
+
+/* Toute la ligne est cliquable, le titre reste le seul lien. */
+.title a {
+  text-decoration: none;
+  background: linear-gradient(var(--saffron), var(--saffron)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+.title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.item:hover .title a {
+  background-size: 100% 2px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  font-family: var(--sign);
+  font-size: 0.95rem;
+  color: var(--on-wood-soft);
+}
+
+.type {
+  color: var(--saffron);
+  font-weight: 600;
+}
+
+.summary {
+  font-size: 1.08rem;
+}
+
+@media (max-width: 34rem) {
+  .item {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}

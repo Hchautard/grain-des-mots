@@ -1,0 +1,179 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
+import Jacket from "@/components/Jacket";
+import Slip from "@/components/Slip";
+import Upcoming from "@/components/Upcoming";
+import { ArrowLeft, ArrowRight, ExternalArrow } from "@/components/Icons";
+import { eventParts, formatDate, getAllPosts, getPost, tagHref, tagsOf, TYPE_LABELS } from "@/lib/posts";
+import s from "./article.module.css";
+
+type Params = { slug: string };
+
+export function generateStaticParams(): Params[] {
+  return getAllPosts().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  return post ? { title: post.title, description: post.summary } : {};
+}
+
+export default async function Article({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const all = getAllPosts();
+  const index = all.findIndex((p) => p.slug === slug);
+  const newer = all[index - 1];
+  const older = all[index + 1];
+  const ev = post.event ? eventParts(post.event.start) : null;
+
+  return (
+    <>
+      <SiteHeader />
+      <main id="contenu" className={`wrap ${s.page}`}>
+        <Link href="/blog/" className={`link-quiet ${s.back}`}>
+          <ArrowLeft />
+          Le blog des Amis
+        </Link>
+
+        <article className={s.layout}>
+          <aside className={s.object} aria-hidden={post.book ? undefined : true}>
+            {post.book ? (
+              <>
+                <Jacket book={post.book} className={s.jacket} />
+                {post.signature && (
+                  <Slip className={s.slip}>
+                    <p>Coup de cœur du comité de lectrices</p>
+                    <p className={s.slipSig}>signé {post.signature}</p>
+                  </Slip>
+                )}
+              </>
+            ) : ev ? (
+              <div className={`${s.dateBlock} bevel tabular`}>
+                <span className={s.dbWeekday}>{ev.weekday}</span>
+                <span className={s.dbDay}>{ev.day}</span>
+                <span>
+                  {ev.month} {ev.year}
+                </span>
+              </div>
+            ) : null}
+          </aside>
+
+          <div className={`${s.sheet} stucco on-stucco`}>
+            <header className={s.header}>
+              <h1 className={s.title}>{post.title}</h1>
+              <p className={s.meta}>
+                <span className={s.type}>{TYPE_LABELS[post.type].one}</span>
+                {post.dateKnown && <span>publié le {formatDate(post.date)}</span>}
+                {post.signature && <span>signé {post.signature}</span>}
+              </p>
+            </header>
+
+            {(post.event || post.book) && (
+              <dl className={s.facts}>
+                {post.event && ev && (
+                  <>
+                    <div>
+                      <dt>Quand</dt>
+                      <dd className={`${s.when} tabular`}>
+                        <span>
+                          {ev.weekday} {ev.day} {ev.month} {ev.year}, {ev.hour}
+                        </span>
+                        <Upcoming start={post.event.start} tone="stucco" />
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Où</dt>
+                      <dd>
+                        {post.event.place}
+                        {post.event.address ? `, ${post.event.address}` : ""}
+                      </dd>
+                    </div>
+                    {post.event.host && (
+                      <div>
+                        <dt>{post.event.host.startsWith("Lecture") ? "Qui" : "Animée par"}</dt>
+                        <dd>{post.event.host}</dd>
+                      </div>
+                    )}
+                    {post.event.practical && (
+                      <div>
+                        <dt>Pratique</dt>
+                        <dd>{post.event.practical}</dd>
+                      </div>
+                    )}
+                  </>
+                )}
+                {post.book && (
+                  <div>
+                    <dt>Le livre</dt>
+                    <dd>
+                      <cite>{post.book.title}</cite>, {post.book.author}, {post.book.publisher}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )}
+
+            <div className={s.body} dangerouslySetInnerHTML={{ __html: post.html }} />
+
+            {post.excerpt && (
+              <figure className={s.excerpt}>
+                <blockquote>
+                  <p>« {post.excerpt} »</p>
+                </blockquote>
+                <figcaption>Extrait du billet original</figcaption>
+              </figure>
+            )}
+
+            <footer className={s.source}>
+              <p>
+                Texte réécrit pour ce concept à partir du billet original publié sur le blog des Amis du Grain
+                des Mots.
+              </p>
+              <a className="link-quiet" href={post.source} target="_blank" rel="noopener">
+                Lire le billet original
+                <ExternalArrow />
+              </a>
+            </footer>
+
+            <ul className={s.tags} aria-label="Classé dans">
+              {tagsOf(post).map((tag) => (
+                <li key={`${tag.group}-${tag.value}`}>
+                  <Link href={tagHref(tag)} className="bevel">
+                    {tag.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+
+        <nav className={s.pager} aria-label="Billets voisins">
+          {older ? (
+            <Link href={`/blog/${older.slug}/`} className={s.pagerLink}>
+              <span className={s.pagerDir}>
+                <ArrowLeft /> Plus ancien
+              </span>
+              <span className={s.pagerTitle}>{older.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <Link href={`/blog/${newer.slug}/`} className={`${s.pagerLink} ${s.pagerNext}`}>
+              <span className={s.pagerDir}>
+                Plus récent <ArrowRight />
+              </span>
+              <span className={s.pagerTitle}>{newer.title}</span>
+            </Link>
+          )}
+        </nav>
+      </main>
+    </>
+  );
+}

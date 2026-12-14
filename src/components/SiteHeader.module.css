@@ -1,0 +1,126 @@
+.header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+  padding-top: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.home {
+  position: absolute;
+  inset: 0 0 auto 0;
+  justify-content: flex-end;
+}
+
+.plaque {
+  display: block;
+  padding: 0.6rem 0.75rem 0.7rem;
+  background: var(--stucco);
+  color: var(--ink);
+  font-size: 1.35rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-low);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.plaque > span {
+  line-height: 1.04;
+}
+
+.plaque:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-high);
+}
+
+.nav {
+  font-family: var(--sign);
+  font-weight: 500;
+}
+
+.list {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.list a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-size: 1.02rem;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  background: linear-gradient(var(--saffron), var(--saffron)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+.list a:hover {
+  background-size: 100% 2px;
+}
+
+.list a[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+.menu {
+  display: none;
+  position: relative;
+}
+
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  list-style: none;
+  cursor: pointer;
+  background: var(--stucco);
+  color: var(--ink);
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menuIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.menu ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: var(--stucco);
+  color: var(--ink);
+  box-shadow: var(--shadow-high);
+}
+
+.menu ul a {
+  display: block;
+  padding: 0.7rem 0.75rem;
+  text-decoration: none;
+}
+
+.menu ul a:hover {
+  background: var(--stucco-shade);
+}
+
+@media (max-width: 52rem) {
+  .list {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+}

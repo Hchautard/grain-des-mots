@@ -1,0 +1,267 @@
+.page {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.back {
+  margin-bottom: 2rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 48rem);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+  justify-content: center;
+}
+
+/* L'objet posé sur la table, à côté de la feuille. */
+.object {
+  position: sticky;
+  top: 2rem;
+  padding-top: 1rem;
+}
+
+.jacket {
+  rotate: -3deg;
+  box-shadow: var(--shadow-high);
+}
+
+.slip {
+  width: 82%;
+  margin: -2.5rem 0 0 auto;
+  rotate: 4deg;
+}
+
+.slipSig {
+  margin-top: 0.3rem;
+  font-family: var(--sign);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.dateBlock {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  padding: 1.5rem 1.4rem;
+  background: var(--stucco);
+  color: var(--ink);
+  font-family: var(--sign);
+  font-weight: 500;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-high);
+  rotate: -2deg;
+}
+
+.dbWeekday {
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dbDay {
+  font-size: 5rem;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+/* La feuille de lecture. */
+.sheet {
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  font-family: var(--sign);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.type {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  margin: 0 0 2.25rem;
+  box-shadow: 0 -1px 0 rgb(21 18 15 / 0.2);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.8rem;
+  box-shadow: 0 1px 0 rgb(21 18 15 / 0.2);
+}
+
+.facts dt {
+  font-family: var(--sign);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+}
+
+.facts cite {
+  font-style: italic;
+}
+
+.body {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  max-width: 65ch;
+}
+
+.body p + p {
+  margin-top: 1.1em;
+}
+
+.body a {
+  text-decoration-color: var(--vermilion);
+}
+
+.excerpt {
+  margin: 2.5rem 0 0;
+  padding: 1.5rem 0 0;
+  box-shadow: inset 0 1px 0 rgb(21 18 15 / 0.2);
+}
+
+.excerpt blockquote {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  line-height: 1.35;
+}
+
+.excerpt figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--sign);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.source {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--stucco-shade);
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags a {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--sign);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgb(21 18 15 / 0.3);
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.tags a:hover {
+  background: var(--stucco-shade);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 70rem;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+}
+
+.pagerLink {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  box-shadow: inset 0 1px 0 var(--wood-line);
+  text-decoration: none;
+}
+
+.pagerNext {
+  text-align: right;
+  justify-items: end;
+}
+
+.pagerDir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--sign);
+  font-size: 0.92rem;
+  color: var(--on-wood-soft);
+}
+
+.pagerDir svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.pagerTitle {
+  font-family: var(--sign);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 500;
+}
+
+.pagerLink:hover .pagerTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--saffron);
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .object {
+    position: static;
+    width: min(13rem, 55%);
+  }
+}
+
+@media (max-width: 34rem) {
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+}

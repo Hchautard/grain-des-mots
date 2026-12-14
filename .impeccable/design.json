@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T09:36:29.186Z",
+  "title": "Design System: Le Grain des Mots",
+  "extensions": {
+    "colorMeta": {
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Sign Vermilion",
+        "tonalRamp": [
+          "#4a160a",
+          "#78240f",
+          "#a63316",
+          "#d04822",
+          "#e4572e",
+          "#ec7c5a",
+          "#f3a78c",
+          "#f9d3c4"
+        ]
+      },
+      "saffron": {
+        "role": "secondary",
+        "displayName": "Saffron Lamp",
+        "tonalRamp": [
+          "#4a3405",
+          "#785509",
+          "#a6770e",
+          "#d69b16",
+          "#f3b61f",
+          "#f6c752",
+          "#f9da8a",
+          "#fcedc4"
+        ]
+      },
+      "ultramarine": {
+        "role": "tertiary",
+        "displayName": "Cover Ultramarine",
+        "tonalRamp": [
+          "#0e1840",
+          "#16246a",
+          "#22389a",
+          "#2e4bc6",
+          "#5069d6",
+          "#7d90e2",
+          "#aebaee",
+          "#dce2f7"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Cover Mint",
+        "tonalRamp": [
+          "#173e2f",
+          "#24614a",
+          "#358a6b",
+          "#52ae8d",
+          "#8fd3b6",
+          "#a9ddc7",
+          "#c6e9da",
+          "#e3f4ec"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Walnut",
+        "tonalRamp": [
+          "#120e0b",
+          "#1f1813",
+          "#2b211b",
+          "#382b23",
+          "#4a3a2f",
+          "#5b483b",
+          "#7a6656",
+          "#a3907f"
+        ]
+      },
+      "wood-deep": {
+        "role": "neutral",
+        "displayName": "Walnut Deep",
+        "tonalRamp": [
+          "#0c0907",
+          "#16110d",
+          "#1f1813",
+          "#2b211b",
+          "#382b23",
+          "#4a3a2f",
+          "#5b483b",
+          "#7a6656"
+        ]
+      },
+      "wood-line": {
+        "role": "neutral",
+        "displayName": "Grain Line",
+        "tonalRamp": [
+          "rgb(239 230 207 / 0.04)",
+          "rgb(239 230 207 / 0.08)",
+          "rgb(239 230 207 / 0.12)",
+          "rgb(239 230 207 / 0.16)",
+          "rgb(239 230 207 / 0.22)",
+          "rgb(239 230 207 / 0.3)",
+          "rgb(239 230 207 / 0.35)",
+          "rgb(239 230 207 / 0.5)"
+        ]
+      },
+      "stucco": {
+        "role": "neutral",
+        "displayName": "Facade Stucco",
+        "tonalRamp": [
+          "#5c5340",
+          "#867a60",
+          "#b0a383",
+          "#d3c6a4",
+          "#e2d6b8",
+          "#efe6cf",
+          "#f6f0e0",
+          "#fff8e6"
+        ]
+      },
+      "stucco-shade": {
+        "role": "neutral",
+        "displayName": "Stucco Shade",
+        "tonalRamp": [
+          "#504733",
+          "#7a6e54",
+          "#a39675",
+          "#c6b996",
+          "#e2d6b8",
+          "#ebe2ca",
+          "#f3eddc",
+          "#faf6ec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Sign Ink",
+        "tonalRamp": [
+          "#15120f",
+          "#2f2822",
+          "#4b4237",
+          "#655a4c",
+          "#807464",
+          "#9c917f",
+          "#bab09f",
+          "#d8d0c2"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "tonalRamp": [
+          "#211c17",
+          "#352e26",
+          "#4b4237",
+          "#635849",
+          "#7c705f",
+          "#978b79",
+          "#b5ab9a",
+          "#d4ccbe"
+        ]
+      },
+      "on-wood": {
+        "role": "neutral",
+        "displayName": "On-Wood Text",
+        "tonalRamp": [
+          "#5c5340",
+          "#867a60",
+          "#b0a383",
+          "#c9bea8",
+          "#e2d6b8",
+          "#efe6cf",
+          "#f6f0e0",
+          "#fff8e6"
+        ]
+      },
+      "on-wood-soft": {
+        "role": "neutral",
+        "displayName": "On-Wood Soft",
+        "tonalRamp": [
+          "#4a4234",
+          "#6b6150",
+          "#8f846f",
+          "#ada28b",
+          "#c9bea8",
+          "#d8cfbc",
+          "#e6e0d1",
+          "#f4f0e7"
+        ]
+      },
+      "bristol": {
+        "role": "neutral",
+        "displayName": "Bristol",
+        "tonalRamp": [
+          "#4d4008",
+          "#7c6a10",
+          "#ab941b",
+          "#d7bc2f",
+          "#fbe26a",
+          "#fce98d",
+          "#fdf1b5",
+          "#fef8dc"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#5d5848",
+          "#868069",
+          "#aea78f",
+          "#d1cab3",
+          "#e9e1cf",
+          "#f7f2e7",
+          "#fbf8f1",
+          "#fefdfa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "The stacked lowercase sign on the easel; footer and plaque reuse it smaller."
+      },
+      "headline": {
+        "displayName": "Page Headline",
+        "purpose": "Inner page h1."
+      },
+      "title": {
+        "displayName": "Section Title",
+        "purpose": "Home section h2 and panel headings."
+      },
+      "title-item": {
+        "displayName": "Item Title",
+        "purpose": "Titles in ruled lists: coups de cœur, events, posts."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text on wood, slips."
+      },
+      "body-reading": {
+        "displayName": "Reading",
+        "purpose": "Article sheet, max 65ch."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons, nav, meta, addresses, phone."
+      },
+      "label": {
+        "displayName": "Data Label",
+        "purpose": "Uppercase names for data they sit on: weekdays, day units, event state, footer columns. Never a kicker."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-low",
+        "value": "1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26)",
+        "purpose": "Objects lying flat: jackets, slips, under-books, date tiles, plaque, bulletin."
+      },
+      {
+        "name": "shadow-high",
+        "value": "2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42)",
+        "purpose": "Raised stucco surfaces, menus, article jacket and date block, plaque hover."
+      },
+      {
+        "name": "shadow-lift",
+        "value": "3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46)",
+        "purpose": "A book picked up on hover or focus, with a 6-8px upward translate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions: 0.25s fills, 0.3s arrows, 0.35s underline grow, 0.45s object lift, 0.6s canvas fade."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Declared token for symmetric movement."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Smooth scroll off; the 3D book opening sequence is skipped."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "30rem"
+      },
+      {
+        "name": "sm",
+        "value": "34rem"
+      },
+      {
+        "name": "list",
+        "value": "40rem"
+      },
+      {
+        "name": "nav",
+        "value": "52rem"
+      },
+      {
+        "name": "mobile",
+        "value": "56rem"
+      },
+      {
+        "name": "md",
+        "value": "60rem"
+      },
+      {
+        "name": "footer",
+        "value": "64rem"
+      },
+      {
+        "name": "lg",
+        "value": "75rem"
+      },
+      {
+        "name": "short",
+        "value": "max-height 50rem"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--saffron); outline-offset: 3px",
+      "onStucco": "outline-color: var(--ink)"
+    },
+    "texture": {
+      "name": "plateau",
+      "value": "url(/textures/plateau.svg) 1200px 800px",
+      "purpose": "Procedural walnut grain (feTurbulence 0.0024 0.05, 5 octaves) over --wood on body."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button (ink)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink sign plate with sliding arrow; the primary action on stucco.",
+      "html": "<a class=\"ds-btn ds-btn-ink\" href=\"#\">Venir à la librairie <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" stroke-linejoin=\"bevel\" aria-hidden=\"true\"><path d=\"M4 12h15M13.5 6.5 19 12l-5.5 5.5\"/></svg></a>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-btn{display:inline-flex;align-items:center;gap:0.65rem;min-height:3rem;padding:0.7rem 1.15rem 0.7rem 1.25rem;font-family:var(--sign);font-size:1rem;font-weight:500;letter-spacing:0.01em;text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:background-color .25s var(--ease-out),transform .25s var(--ease-out)}@supports (corner-shape:bevel){.ds-btn{border-radius:var(--bevel);corner-shape:bevel}}.ds-btn svg{width:1.05rem;height:1.05rem;transition:transform .3s var(--ease-out)}.ds-btn:hover svg{transform:translateX(3px)}.ds-btn:active{transform:translateY(1px)}.ds-btn-ink{background:var(--ink);color:var(--stucco)}.ds-btn-ink:hover{background:#2f2822}.ds-btn-ink:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Stucco Button",
+      "kind": "button",
+      "refersTo": "button-stucco",
+      "description": "Stucco sign plate; the action on wood.",
+      "html": "<a class=\"ds-btn ds-btn-stucco\" href=\"#\">Être prévenu des prochaines rencontres <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" stroke-linejoin=\"bevel\" aria-hidden=\"true\"><path d=\"M4 12h15M13.5 6.5 19 12l-5.5 5.5\"/></svg></a>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-btn{display:inline-flex;align-items:center;gap:0.65rem;min-height:3rem;padding:0.7rem 1.15rem 0.7rem 1.25rem;font-family:var(--sign);font-size:1rem;font-weight:500;letter-spacing:0.01em;text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:background-color .25s var(--ease-out),transform .25s var(--ease-out)}@supports (corner-shape:bevel){.ds-btn{border-radius:var(--bevel);corner-shape:bevel}}.ds-btn svg{width:1.05rem;height:1.05rem;transition:transform .3s var(--ease-out)}.ds-btn:hover svg{transform:translateX(3px)}.ds-btn:active{transform:translateY(1px)}.ds-btn-stucco{background:var(--stucco);color:var(--ink)}.ds-btn-stucco:hover{background:#fff8e6}.ds-btn-stucco:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Chakra Petch links on wood with a 2px saffron underline that grows from the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Rencontres</a><a href=\"#\">Le blog</a><a href=\"#\">Les Amis</a><a href=\"#\">Venir</a></nav>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-nav{display:flex;gap:2rem;padding:1rem;background:var(--wood);font-family:var(--sign);font-weight:500}.ds-nav a{padding-block:0.35rem;font-size:1.02rem;letter-spacing:0.015em;color:var(--on-wood);text-decoration:none;background:linear-gradient(var(--saffron),var(--saffron)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease-out)}.ds-nav a:hover,.ds-nav a[aria-current=page]{background-size:100% 2px}.ds-nav a:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square outlined filter; current filter is solid stucco.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip\" href=\"#\" aria-current=\"page\">Roman <small>12</small></a><a class=\"ds-chip\" href=\"#\">Poésie <small>4</small></a></div>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-chips{display:flex;gap:0.4rem;padding:1rem;background:var(--wood)}.ds-chip{display:inline-flex;align-items:baseline;gap:0.4rem;padding:0.35rem 0.65rem;font-family:var(--sign);font-size:0.95rem;font-weight:500;color:var(--on-wood);text-decoration:none;box-shadow:inset 0 0 0 1px var(--wood-line);transition:background-color .25s var(--ease-out)}.ds-chip small{font-size:0.78rem;opacity:0.75}.ds-chip:hover{background:rgb(239 230 207 / 0.08)}.ds-chip[aria-current=page]{background:var(--stucco);color:var(--ink);box-shadow:none}.ds-chip:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}"
+    },
+    {
+      "name": "Shop Status",
+      "kind": "custom",
+      "refersTo": "status-open",
+      "description": "Live state tag with an octagon marker whose shape carries the state, plus seven identical day units.",
+      "html": "<div class=\"ds-status\"><p class=\"ds-tag ds-open\">Ouvert</p><ol class=\"ds-week\"><li><b>Lun</b>14h – 19h</li><li class=\"ds-today\"><b>Mar</b>10h – 19h</li><li><b>Mer</b>10h – 19h</li><li><b>Jeu</b>10h – 19h</li><li><b>Ven</b>10h – 19h</li><li><b>Sam</b>10h – 19h</li><li><b>Dim</b>fermé</li></ol></div>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-status{display:grid;gap:0.9rem;padding:1.5rem;background:var(--stucco);color:var(--ink);font-family:var(--sign)}.ds-tag{display:inline-flex;align-items:center;gap:0.6rem;width:fit-content;margin:0;padding:0.5rem 0.95rem 0.5rem 0.8rem;font-weight:600;font-size:1.35rem}.ds-tag::before{content:\"\";width:0.75rem;height:0.75rem;clip-path:polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%)}.ds-open{background:var(--vermilion)}.ds-open::before{background:var(--ink)}.ds-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0.3rem;margin:0;padding:0;list-style:none}.ds-week li{display:grid;gap:0.1rem;justify-items:center;padding:0.45rem 0.1rem 0.5rem;font-size:0.8rem;font-weight:500;white-space:nowrap;box-shadow:inset 0 0 0 1px rgb(21 18 15 / 0.22)}.ds-week b{font-weight:600;letter-spacing:0.04em;text-transform:uppercase}.ds-today{background:var(--ink);color:var(--stucco);box-shadow:none!important}"
+    },
+    {
+      "name": "Jacket",
+      "kind": "custom",
+      "refersTo": "jacket",
+      "description": "Typographic book cover in one flat field, sized in container units; layout a shown.",
+      "html": "<div class=\"ds-jacket\"><div class=\"ds-face\"><span class=\"ds-author\">Patrick Modiano</span><span class=\"ds-title\">L'éléphant</span><span class=\"ds-bar\"></span><span class=\"ds-pub\">Gallimard</span></div></div>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-jacket{container-type:inline-size;position:relative;width:12rem;aspect-ratio:2/3;background:var(--saffron);color:var(--ink);box-shadow:var(--shadow-low);overflow:hidden;transition:box-shadow .45s var(--ease-out),translate .45s var(--ease-out)}.ds-jacket:hover{box-shadow:var(--shadow-lift);translate:0 -6px}.ds-jacket::before{content:\"\";position:absolute;inset:0 auto 0 0;width:5.5cqi;background:linear-gradient(90deg,rgb(0 0 0 / 0.16),rgb(0 0 0 / 0.04) 55%,transparent)}.ds-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:9cqi 9cqi 8cqi 11cqi;font-family:var(--sign)}.ds-author{font-size:6.4cqi;font-weight:500}.ds-title{margin-top:5cqi;font-size:13.5cqi;font-weight:500;line-height:0.95;letter-spacing:-0.02em}.ds-bar{position:absolute;left:11cqi;right:9cqi;top:64%;height:2.4cqi;background:var(--ink)}.ds-pub{margin-top:auto;font-size:5cqi;letter-spacing:0.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Slip",
+      "kind": "card",
+      "refersTo": "slip",
+      "description": "A reader's bristol slip, rotated, signed in the sign face.",
+      "html": "<div class=\"ds-slip\"><p>« Extrait du coup de cœur »</p><p class=\"ds-sig\">Comité de lectrices</p></div>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-slip{width:15rem;padding:0.9rem 1rem 0.85rem;background:var(--bristol);color:var(--ink);box-shadow:var(--shadow-low);font-family:var(--read);font-size:1rem;line-height:1.4;rotate:-4deg}.ds-slip p{margin:0}.ds-sig{margin-top:0.4rem!important;font-family:var(--sign);font-size:0.88rem;font-weight:500}"
+    },
+    {
+      "name": "Easel Panel",
+      "kind": "card",
+      "refersTo": "easel",
+      "description": "Bevelled stucco object carrying the stacked wordmark and the primary action.",
+      "html": "<div class=\"ds-easel\"><p class=\"ds-mark\"><span>le</span><span>grain</span><span>des</span><span>mots</span></p><a class=\"ds-btn ds-btn-ink\" href=\"#\">Venir à la librairie <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" stroke-linejoin=\"bevel\" aria-hidden=\"true\"><path d=\"M4 12h15M13.5 6.5 19 12l-5.5 5.5\"/></svg></a></div>",
+      "css": ":host{--wood:#2b211b;--wood-deep:#1f1813;--wood-line:rgb(239 230 207 / 0.16);--stucco:#efe6cf;--stucco-shade:#e2d6b8;--ink:#15120f;--ink-soft:#4b4237;--on-wood:#efe6cf;--on-wood-soft:#c9bea8;--vermilion:#e4572e;--saffron:#f3b61f;--ultramarine:#2e4bc6;--mint:#8fd3b6;--bristol:#fbe26a;--paper:#f7f2e7;--shadow-low:1px 2px 2px rgb(8 5 3 / 0.32), 4px 8px 16px rgb(8 5 3 / 0.26);--shadow-high:2px 4px 6px rgb(8 5 3 / 0.3), 10px 22px 44px rgb(8 5 3 / 0.42);--shadow-lift:3px 6px 8px rgb(8 5 3 / 0.3), 16px 32px 56px rgb(8 5 3 / 0.46);--sign:'Chakra Petch',Bahnschrift,system-ui,sans-serif;--read:Spectral,Georgia,serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--bevel:0.55rem}.ds-btn{display:inline-flex;align-items:center;gap:0.65rem;min-height:3rem;padding:0.7rem 1.15rem 0.7rem 1.25rem;font-family:var(--sign);font-size:1rem;font-weight:500;letter-spacing:0.01em;text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:background-color .25s var(--ease-out),transform .25s var(--ease-out)}@supports (corner-shape:bevel){.ds-btn{border-radius:var(--bevel);corner-shape:bevel}}.ds-btn svg{width:1.05rem;height:1.05rem;transition:transform .3s var(--ease-out)}.ds-btn:hover svg{transform:translateX(3px)}.ds-btn:active{transform:translateY(1px)}.ds-easel{display:grid;gap:1.2rem;justify-items:start;padding:2rem;background:var(--stucco);color:var(--ink);box-shadow:var(--shadow-high);rotate:-0.7deg}@supports (corner-shape:bevel){.ds-easel{border-radius:var(--bevel);corner-shape:bevel}}.ds-mark{display:flex;flex-direction:column;margin:0;font-family:var(--sign);font-size:4rem;font-weight:500;line-height:0.92;letter-spacing:-0.015em;text-transform:lowercase}.ds-btn-ink{background:var(--ink);color:var(--stucco)}.ds-btn-ink:hover{background:#2f2822}.ds-btn-ink:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La table des nouveautés",
+    "overview": "Every surface is a dark walnut tabletop seen from above, lit by one lamp high and to the left. Things are laid on it: flat-colour book jackets set as typographic covers, the pale stucco easel that carries the shop's painted sign, yellow bristol slips the readers tuck into books, a sheet of paper to read from. The page is not a page with cards on it; it is a table with objects on it, and each object keeps its own material, its own slight angle, and its own shadow falling down and to the right.\n\nTwo voices share the table. Chakra Petch, a chamfered monoline sans, is the sign painter: it sets the lowercase stacked wordmark, headings, navigation, dates, hours and every control. Spectral is the reader: running text, quotations, slips and the article sheet. The density is generous on the wood and tight on the objects; the 45° cut corner of the sign's letters recurs as the only corner shape, in buttons, the easel, octagonal bullets and status markers.\n\nSaturated colour lives on the jackets. Interface colour is narrow: vermilion and saffron for state, focus and hover, stucco and ink for the sign and its controls. The world explicitly rejects the bookshop default of cream page, serif headline, shelf photo and a row of equal cards.",
+    "keyCharacteristics": [
+      "Full-bleed procedural walnut grain (`/textures/plateau.svg`, 1200×800 tile) under every page, dark colour scheme.",
+      "Objects, not cards: easel, jackets, slips, bulletin, date block, each slightly rotated (between -7deg and 12deg).",
+      "One overhead light: all shadows offset down-right, soft, in three steps.",
+      "Corners are square or cut at 45°, never rounded.",
+      "The wordmark is lowercase, stacked on four lines, black on stucco (or stucco on wood in the footer).",
+      "A 3D book (three.js) rises and opens once on the home; a static SVG fallback carries the same information, and reduced motion skips the sequence."
+    ],
+    "rules": [
+      {
+        "name": "The Jackets Keep Their Colours Rule",
+        "body": "Ultramarine and mint exist only as book-jacket fields; vermilion, saffron and stucco may also be jackets, but a jacket carries only its own cover typography, never UI text or controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lamp and Sign Rule",
+        "body": "On wood, saffron marks focus, hover and selection; on stucco, hover underlines turn vermilion and focus and selection turn ink. Never swap them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign and the Reader Rule",
+        "body": "Chakra Petch for anything you would paint on a sign or press; Spectral for anything you would read. Headings are weight 500, never bold display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lowercase Sign Rule",
+        "body": "The wordmark is always lowercase, stacked le / grain / des / mots, at line-height 0.92 in its stacked form. \"LIBRAIRIE\" in caps (0.05em) is the only capitalised word on the sign.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lamp Rule",
+        "body": "Every shadow falls down-right from the same light; no centred glows, no upward shadows, no coloured shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pick-Up Rule",
+        "body": "Hover on an object lifts it (translate -4 to -8px, shadow steps up one level, 0.45s ease-out); it never scales or glows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every page on the walnut grain and treat content blocks as objects on it, each with one of the three down-right shadows.",
+      "Do use the 45° bevel (0.55rem) or a square corner; use the octagon for bullets and markers.",
+      "Do set headings, controls, dates and hours in Chakra Petch 500 and all reading text in Spectral.",
+      "Do mark focus with the 2px saffron outline at 3px offset (ink on stucco), and hover with the 2px grow-underline.",
+      "Do carry state with shape as well as colour, as the shop status does.",
+      "Do keep the wordmark lowercase and stacked on four lines when it is the sign.",
+      "Do draw icons in-house on a 24 grid at 1.75 stroke with square caps and bevel joins."
+    ],
+    "donts": [
+      "Don't use rounded corners, pill shapes or circular markers.",
+      "Don't put UI text, controls or labels on a jacket; a jacket carries only its own cover typography.",
+      "Don't use ultramarine or mint outside jackets and the 3D book.",
+      "Don't cast shadows in any direction other than down-right, and don't use glows or coloured shadows.",
+      "Don't box lists into equal cards; rule them with hairlines.",
+      "Don't set an uppercase tracked label above a heading as a kicker; labels only name the data they sit on.",
+      "Don't use photographs of the shop or publisher cover art; covers are drawn as type."
+    ]
+  }
+}

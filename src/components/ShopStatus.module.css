@@ -1,0 +1,182 @@
+.status {
+  display: grid;
+  gap: 0.9rem;
+  font-family: var(--sign);
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  min-height: 2.9rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.8rem;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Chaque état a sa forme : plein, à moitié plein, contour, barré. */
+.tag::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+}
+
+.open {
+  background: var(--vermilion);
+  color: var(--ink);
+}
+.open::before {
+  background: var(--ink);
+}
+
+.closing-soon {
+  background: linear-gradient(90deg, var(--vermilion) 0 62%, transparent 62%);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--vermilion);
+}
+.closing-soon::before {
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.opens-later {
+  background: var(--saffron);
+  color: var(--ink);
+}
+.opens-later::before {
+  box-shadow: inset 0 0 0 1.75px currentColor;
+}
+
+.closed {
+  background: var(--ink);
+  color: var(--stucco);
+}
+.closed::before {
+  background: linear-gradient(135deg, transparent 42%, currentColor 42% 58%, transparent 58%);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.pending {
+  box-shadow: inset 0 0 0 1.5px rgb(21 18 15 / 0.35);
+}
+.pending::before {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  opacity: 0.5;
+}
+
+.detail {
+  font-weight: 500;
+}
+
+/* Sept jours, sept unités identiques. */
+.week {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.day {
+  display: grid;
+  gap: 0.1rem;
+  justify-items: center;
+  padding: 0.45rem 0.1rem 0.5rem;
+  box-shadow: inset 0 0 0 1px rgb(21 18 15 / 0.22);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+.dayName {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hours {
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.off .hours {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.today {
+  background: var(--ink);
+  color: var(--stucco);
+  box-shadow: none;
+}
+
+.today .hours {
+  opacity: 1;
+}
+
+/* ----- Variante large (page Venir, section Venir) ----- */
+
+.board .now {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.board .tag {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+}
+
+.board .week {
+  gap: 0.45rem;
+}
+
+.board .day {
+  padding: 0.9rem 0.2rem 1rem;
+  gap: 0.35rem;
+  box-shadow: inset 0 0 0 1px var(--wood-line);
+}
+
+.board .dayName {
+  font-size: 0.85rem;
+}
+
+.board .hours {
+  font-size: clamp(1rem, 1.9vw, 1.4rem);
+}
+
+.board .today {
+  background: var(--stucco);
+  color: var(--ink);
+}
+
+.board .pending {
+  box-shadow: inset 0 0 0 1.5px var(--on-wood-soft);
+}
+
+.board .closed {
+  background: var(--stucco);
+  color: var(--ink);
+}
+
+@media (max-width: 26rem) {
+  .hours {
+    font-size: 0.82rem;
+  }
+  .dayName {
+    font-size: 0.7rem;
+  }
+}

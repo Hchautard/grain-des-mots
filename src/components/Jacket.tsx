@@ -1,0 +1,32 @@
+import type { CSSProperties } from "react";
+import type { Book } from "@/lib/posts";
+import styles from "./Jacket.module.css";
+
+type Props = {
+  book: Book;
+  className?: string;
+  style?: CSSProperties;
+};
+
+/**
+ * Couverture dessinée pour la maquette : composition typographique
+ * en aplat, jamais la vraie couverture de l'éditeur.
+ */
+export default function Jacket({ book, className, style }: Props) {
+  const { color, layout } = book.jacket;
+  return (
+    <div
+      className={[styles.jacket, styles[color], styles[`l${layout}`], className].filter(Boolean).join(" ")}
+      style={style}
+      aria-hidden="true"
+    >
+      <div className={styles.face}>
+        <span className={styles.author}>{book.author}</span>
+        <span className={styles.title}>{book.title}</span>
+        {layout === "a" && <span className={styles.bar} />}
+        {layout === "d" && <span className={styles.octagon} />}
+        <span className={styles.publisher}>{book.publisher}</span>
+      </div>
+    </div>
+  );
+}

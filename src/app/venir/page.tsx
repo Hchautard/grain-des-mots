@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import SiteHeader from "@/components/SiteHeader";
+import VisitPanel from "@/components/VisitPanel";
+import { SHOP } from "@/lib/shop";
+import s from "../pages.module.css";
+
+export const metadata: Metadata = {
+  title: "Venir à la librairie",
+  description: "2 cours Gambetta, Montpellier. Lundi 14h–19h, du mardi au samedi 10h–19h. Tram 3 et 5.",
+};
+
+export default function Venir() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="contenu" className={`wrap ${s.page}`}>
+        <VisitPanel headingId="h-venir" as="h1" />
+
+        <section className={s.section} aria-labelledby="h-suivre">
+          <h2 id="h-suivre">Suivre la librairie</h2>
+          <ul className={s.guests}>
+            {SHOP.socials.map((social) => (
+              <li key={social.href}>
+                <a href={social.href} target="_blank" rel="noopener">
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </>
+  );
+}

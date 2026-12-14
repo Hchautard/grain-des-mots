@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.impeccable/live/
+.impeccable/config.local.json
+
+# Captures de vérification (régénérées par scripts/capture.mjs) et cache local
+.impeccable/review/
+.impeccable/hook.cache.json
+
+.env*

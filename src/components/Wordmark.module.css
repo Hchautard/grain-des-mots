@@ -1,0 +1,21 @@
+.mark {
+  font-family: var(--sign);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-transform: lowercase;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+}
+
+.stack > span {
+  display: block;
+}
+
+.line {
+  white-space: nowrap;
+  line-height: 1;
+}

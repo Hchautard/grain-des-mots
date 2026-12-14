@@ -1,0 +1,15 @@
+.slip {
+  position: relative;
+  background: var(--bristol);
+  color: var(--ink);
+  padding: 0.9rem 1rem 0.85rem;
+  box-shadow: var(--shadow-low);
+  font-family: var(--read);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.slip ::selection {
+  background: var(--ink);
+  color: var(--bristol);
+}

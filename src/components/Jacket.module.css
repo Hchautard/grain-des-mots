@@ -1,0 +1,124 @@
+.jacket {
+  --j-bg: var(--stucco);
+  --j-fg: var(--ink);
+  --j-accent: var(--vermilion);
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--j-bg);
+  color: var(--j-fg);
+  box-shadow: var(--shadow-low);
+  overflow: hidden;
+}
+
+/* Le mors : une ombre fine le long du dos, côté gauche. */
+.jacket::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5.5cqi;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.04) 55%, transparent);
+  pointer-events: none;
+}
+
+.vermilion { --j-bg: var(--vermilion); --j-fg: var(--ink); --j-accent: var(--stucco); }
+.saffron { --j-bg: var(--saffron); --j-fg: var(--ink); --j-accent: var(--vermilion); }
+.ultramarine { --j-bg: var(--ultramarine); --j-fg: var(--stucco); --j-accent: var(--saffron); }
+.mint { --j-bg: var(--mint); --j-fg: var(--ink); --j-accent: var(--ultramarine); }
+.stucco { --j-bg: var(--stucco); --j-fg: var(--ink); --j-accent: var(--vermilion); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  padding: 9cqi 9cqi 8cqi 11cqi;
+  font-family: var(--sign);
+  display: flex;
+  flex-direction: column;
+}
+
+.author {
+  font-size: 6.4cqi;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.title {
+  font-size: 13.5cqi;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.publisher {
+  margin-top: auto;
+  font-size: 5cqi;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* a — titre en tête, une barre d'encre aux deux tiers */
+.la .title { margin-top: 5cqi; }
+.la .bar {
+  position: absolute;
+  left: 11cqi;
+  right: 9cqi;
+  top: 64%;
+  height: 2.4cqi;
+  background: var(--j-fg);
+}
+
+/* b — titre centré dans un cadre aux angles coupés */
+.lb .face {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6cqi;
+}
+.lb .face::after {
+  content: "";
+  position: absolute;
+  inset: 8cqi 8cqi 8cqi 10cqi;
+  border: 0.9cqi solid var(--j-fg);
+}
+@supports (corner-shape: bevel) {
+  .lb .face::after {
+    border-radius: 7cqi;
+    corner-shape: bevel;
+  }
+}
+.lb .title { font-size: 12cqi; padding-inline: 6cqi; }
+.lb .publisher { margin-top: 0; position: absolute; bottom: 14cqi; }
+.lb .author { position: absolute; top: 15cqi; }
+
+/* c — titre couché le long du dos */
+.lc .title {
+  position: absolute;
+  left: 9cqi;
+  bottom: 9cqi;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 17cqi;
+  max-height: 84%;
+  line-height: 0.9;
+}
+.lc .author { align-self: flex-end; text-align: right; max-width: 60%; }
+.lc .publisher { align-self: flex-end; }
+
+/* d — l'auteur en grand, un octogone en plein champ */
+.ld .author { font-size: 11cqi; line-height: 0.95; letter-spacing: -0.015em; }
+.ld .title { order: 3; margin-top: auto; font-size: 8.5cqi; line-height: 1; }
+.ld .publisher { order: 4; margin-top: 3cqi; }
+.ld .octagon {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 46cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--j-accent);
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+}
