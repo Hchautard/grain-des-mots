@@ -138,7 +138,7 @@ Two voices share the table. Chakra Petch, a chamfered monoline sans, is the sign
 Saturated colour lives on the jackets. Interface colour is narrow: vermilion and saffron for state, focus and hover, stucco and ink for the sign and its controls. The world explicitly rejects the bookshop default of cream page, serif headline, shelf photo and a row of equal cards.
 
 **Key Characteristics:**
-- Full-bleed procedural walnut grain (`/textures/plateau.svg`, 1200×800 tile) under every page, dark colour scheme.
+- Full-bleed procedural walnut grain (`src/app/plateau.svg`, 1200×800 tile) under every page, dark colour scheme.
 - Objects, not cards: easel, jackets, slips, bulletin, date block, each slightly rotated (between -7deg and 12deg).
 - One overhead light: all shadows offset down-right, soft, in three steps.
 - Corners are square or cut at 45°, never rounded.

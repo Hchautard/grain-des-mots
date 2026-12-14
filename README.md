@@ -2,6 +2,8 @@
 
 Concept de refonte **non officiel** du site de la librairie Le Grain des Mots (2 cours Gambetta, Montpellier) et du blog de l'association Les Amis du Grain des Mots, réalisé comme projet portfolio. Ce site n'est pas affilié à la librairie ni à l'association.
 
+**En ligne : https://hchautard.github.io/grain-des-mots/**
+
 Les deux sites actuels ([legraindesmots.com](https://legraindesmots.com/) et [lesamisdugraindesmots.fr](https://lesamisdugraindesmots.fr/)) sont réunis en un seul : la librairie, les rencontres, le blog des coups de cœur, l'association et les infos pratiques.
 
 ## L'idée
@@ -22,6 +24,12 @@ npx serve out      # servir l'export
 ```
 
 `npm run build` enchaîne `scripts/flatten-segments.mjs`. Next 16 exporte ses fichiers de préchargement en sous-dossiers alors que le navigateur les demande à plat ; le script ajoute les copies à plat pour qu'un hébergement statique (Netlify, GitHub Pages…) les serve.
+
+### Déploiement
+
+Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui vérifie les types, construit l'export et le publie sur GitHub Pages. Comme le site y est servi sous `/grain-des-mots/`, la CI passe `BASE_PATH=/grain-des-mots` à `next.config.ts`. En local, rien à régler. Pour reproduire le build de la CI sous Git Bash : `MSYS_NO_PATHCONV=1 BASE_PATH=/grain-des-mots npm run build`.
+
+Les pages portent `noindex` : le concept ne doit pas apparaître dans les moteurs de recherche à la place du vrai site de la librairie.
 
 `node scripts/capture.mjs` prend les captures de vérification (Playwright) dans `.impeccable/review/`. Le site doit être servi sur `http://127.0.0.1:4173`.
 

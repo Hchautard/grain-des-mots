@@ -327,7 +327,7 @@
     },
     "texture": {
       "name": "plateau",
-      "value": "url(/textures/plateau.svg) 1200px 800px",
+      "value": "url(./plateau.svg) 1200px 800px",
       "purpose": "Procedural walnut grain (feTurbulence 0.0024 0.05, 5 octaves) over --wood on body."
     }
   },
@@ -400,7 +400,7 @@
     "northStar": "La table des nouveautés",
     "overview": "Every surface is a dark walnut tabletop seen from above, lit by one lamp high and to the left. Things are laid on it: flat-colour book jackets set as typographic covers, the pale stucco easel that carries the shop's painted sign, yellow bristol slips the readers tuck into books, a sheet of paper to read from. The page is not a page with cards on it; it is a table with objects on it, and each object keeps its own material, its own slight angle, and its own shadow falling down and to the right.\n\nTwo voices share the table. Chakra Petch, a chamfered monoline sans, is the sign painter: it sets the lowercase stacked wordmark, headings, navigation, dates, hours and every control. Spectral is the reader: running text, quotations, slips and the article sheet. The density is generous on the wood and tight on the objects; the 45° cut corner of the sign's letters recurs as the only corner shape, in buttons, the easel, octagonal bullets and status markers.\n\nSaturated colour lives on the jackets. Interface colour is narrow: vermilion and saffron for state, focus and hover, stucco and ink for the sign and its controls. The world explicitly rejects the bookshop default of cream page, serif headline, shelf photo and a row of equal cards.",
     "keyCharacteristics": [
-      "Full-bleed procedural walnut grain (`/textures/plateau.svg`, 1200×800 tile) under every page, dark colour scheme.",
+      "Full-bleed procedural walnut grain (`src/app/plateau.svg`, 1200×800 tile) under every page, dark colour scheme.",
       "Objects, not cards: easel, jackets, slips, bulletin, date block, each slightly rotated (between -7deg and 12deg).",
       "One overhead light: all shadows offset down-right, soft, in three steps.",
       "Corners are square or cut at 45°, never rounded.",
