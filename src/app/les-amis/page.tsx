@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import AssociationPanel from "@/components/AssociationPanel";
 import { ArrowRight, ExternalArrow } from "@/components/Icons";
 import s from "../pages.module.css";
+import NewTab from "@/components/NewTab";
 
 export const metadata: Metadata = {
   title: "Les Amis du Grain des Mots",
@@ -30,6 +31,7 @@ export default function LesAmis() {
             </Link>
             <a href="https://lesamisdugraindesmots.fr/contact" className="link-quiet" target="_blank" rel="noopener">
               Écrire aux administrateurs
+              <NewTab />
               <ExternalArrow />
             </a>
           </p>

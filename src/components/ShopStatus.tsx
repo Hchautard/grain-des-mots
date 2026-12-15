@@ -14,6 +14,8 @@ type Props = {
  * L'état de la librairie, calculé à l'heure de Paris chez le visiteur.
  * Le HTML statique affiche la semaine sans jour mis en avant ; l'état
  * apparaît dès que le navigateur connaît l'heure.
+ * Pas d'aria-live : l'état se lit dans l'ordre de la page, et l'annoncer
+ * au chargement (deux fois sur l'accueil) serait du bruit.
  */
 export default function ShopStatus({ variant = "easel", className }: Props) {
   const [state, setState] = useState<ShopState | null>(null);
@@ -27,7 +29,7 @@ export default function ShopStatus({ variant = "easel", className }: Props) {
 
   return (
     <div className={[styles.status, styles[variant], className].filter(Boolean).join(" ")}>
-      <p className={styles.now} aria-live="polite">
+      <p className={styles.now}>
         {state ? (
           <>
             <span className={[styles.tag, styles[state.kind], "bevel"].join(" ")}>{state.label}</span>

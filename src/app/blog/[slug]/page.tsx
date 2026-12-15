@@ -8,6 +8,7 @@ import Upcoming from "@/components/Upcoming";
 import { ArrowLeft, ArrowRight, ExternalArrow } from "@/components/Icons";
 import { eventParts, formatDate, getAllPosts, getPost, tagHref, tagsOf, TYPE_LABELS } from "@/lib/posts";
 import s from "./article.module.css";
+import NewTab from "@/components/NewTab";
 
 type Params = { slug: string };
 
@@ -137,6 +138,7 @@ export default async function Article({ params }: { params: Promise<Params> }) {
               </p>
               <a className="link-quiet" href={post.source} target="_blank" rel="noopener">
                 Lire le billet original
+                <NewTab />
                 <ExternalArrow />
               </a>
             </footer>

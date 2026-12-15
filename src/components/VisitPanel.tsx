@@ -3,6 +3,7 @@ import FacadeDrawing from "./FacadeDrawing";
 import { ExternalArrow, Mail, Phone } from "./Icons";
 import { SHOP } from "@/lib/shop";
 import styles from "./VisitPanel.module.css";
+import NewTab from "./NewTab";
 
 /** Venir à la librairie : l'état du jour, la semaine, l'adresse, la façade à reconnaître. */
 export default function VisitPanel({ headingId, as: H = "h2" }: { headingId: string; as?: "h1" | "h2" }) {
@@ -44,10 +45,12 @@ export default function VisitPanel({ headingId, as: H = "h2" }: { headingId: str
         <div className={styles.actions}>
           <a className="btn btn--stucco bevel" href={SHOP.directionsUrl} target="_blank" rel="noopener">
             Itinéraire jusqu&apos;à la librairie
+            <NewTab />
             <ExternalArrow />
           </a>
           <a className="link-quiet" href={SHOP.mapUrl} target="_blank" rel="noopener">
             Voir sur OpenStreetMap
+            <NewTab />
             <ExternalArrow />
           </a>
         </div>

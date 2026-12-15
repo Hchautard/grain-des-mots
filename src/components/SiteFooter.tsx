@@ -3,6 +3,7 @@ import Wordmark from "./Wordmark";
 import { ASSOCIATION, SHOP } from "@/lib/shop";
 import { NAV } from "./SiteHeader";
 import styles from "./SiteFooter.module.css";
+import NewTab from "./NewTab";
 
 export default function SiteFooter() {
   return (
@@ -44,10 +45,12 @@ export default function SiteFooter() {
           {SHOP.socials.map((s) => (
             <a key={s.href} href={s.href} rel="noopener" target="_blank">
               {s.label}
+              <NewTab />
             </a>
           ))}
           <a href={ASSOCIATION.oldBlog} rel="noopener" target="_blank">
             L&apos;ancien blog des Amis
+            <NewTab />
           </a>
         </div>
       </div>

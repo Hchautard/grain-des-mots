@@ -6,12 +6,13 @@ import "leaflet/dist/leaflet.css";
 import { ExternalArrow } from "./Icons";
 import { SHOP } from "@/lib/shop";
 import styles from "./ShopMap.module.css";
+import NewTab, { NEW_TAB_HTML } from "./NewTab";
 
 type Status = "idle" | "ready" | "error";
 
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">les contributeurs d’OpenStreetMap</a>';
+  `&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">les contributeurs d’OpenStreetMap${NEW_TAB_HTML}</a>`;
 const ZOOM = 17;
 
 /**
@@ -59,7 +60,7 @@ export default function ShopMap({ className = "" }: { className?: string }) {
       });
       mapRef.current = map;
       L.control.zoom({ zoomInTitle: "Zoom avant", zoomOutTitle: "Zoom arrière" }).addTo(map);
-      map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      map.attributionControl.setPrefix(`<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet${NEW_TAB_HTML}</a>`);
 
       let loaded = false;
       let failures = 0;
@@ -126,6 +127,7 @@ export default function ShopMap({ className = "" }: { className?: string }) {
           </p>
           <a className="link-quiet" href={SHOP.mapUrl} target="_blank" rel="noopener" tabIndex={status === "ready" ? -1 : undefined}>
             Voir sur OpenStreetMap
+            <NewTab />
             <ExternalArrow />
           </a>
         </div>

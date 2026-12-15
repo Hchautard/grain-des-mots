@@ -4,6 +4,7 @@ import VisitPanel from "@/components/VisitPanel";
 import ShopMap from "@/components/ShopMap";
 import { SHOP } from "@/lib/shop";
 import s from "../pages.module.css";
+import NewTab from "@/components/NewTab";
 
 export const metadata: Metadata = {
   title: "Venir à la librairie",
@@ -29,6 +30,7 @@ export default function Venir() {
               <li key={social.href}>
                 <a href={social.href} target="_blank" rel="noopener">
                   {social.label}
+                  <NewTab />
                 </a>
               </li>
             ))}

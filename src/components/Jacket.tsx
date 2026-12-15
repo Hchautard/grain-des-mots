@@ -6,19 +6,21 @@ type Props = {
   book: Book;
   className?: string;
   style?: CSSProperties;
+  /** Masquée par défaut : elle double un titre déjà lu à côté. À désactiver quand elle est le seul contenu d'un lien. */
+  decorative?: boolean;
 };
 
 /**
  * Couverture dessinée pour la maquette : composition typographique
  * en aplat, jamais la vraie couverture de l'éditeur.
  */
-export default function Jacket({ book, className, style }: Props) {
+export default function Jacket({ book, className, style, decorative = true }: Props) {
   const { color, layout } = book.jacket;
   return (
     <div
       className={[styles.jacket, styles[color], styles[`l${layout}`], className].filter(Boolean).join(" ")}
       style={style}
-      aria-hidden="true"
+      aria-hidden={decorative || undefined}
     >
       <div className={styles.face}>
         <span className={styles.author}>{book.author}</span>

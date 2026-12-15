@@ -28,15 +28,13 @@ const PILES: PileSpec[] = [
 function Pile({ post, spec }: { post: Post; spec: PileSpec }) {
   const book = post.book!;
   return (
-    <Link
-      href={`/blog/${post.slug}/`}
-      className={`${s.pile} ${spec.className}`}
-      aria-label={`${TYPE_LABELS[post.type].one} : ${book.title}, ${book.author}`}
-    >
+    <Link href={`/blog/${post.slug}/`} className={`${s.pile} ${spec.className}`}>
+      {/* Le nom du lien reprend le texte visible de la couverture (WCAG 2.5.3), précédé du type de billet. */}
+      <span className="visually-hidden">{TYPE_LABELS[post.type].one} : </span>
       {spec.under.map((color, i) => (
         <span key={color} className={s.under} style={{ "--c": color, "--i": i + 1 } as CSSProperties} />
       ))}
-      <Jacket book={book} className={s.pileJacket} />
+      <Jacket book={book} className={s.pileJacket} decorative={false} />
     </Link>
   );
 }
@@ -53,76 +51,78 @@ export default function Home() {
 
   return (
     <>
-      <section className={s.hero} aria-labelledby="enseigne">
-        <SiteHeader home />
+      {/* L'en-tête reste hors de la section pour être reconnu comme en-tête du site ;
+          il est posé en absolu sur la table. Le contenu principal commence à l'enseigne. */}
+      <SiteHeader home />
 
-        <div className={s.table}>
-          {PILES.map((spec) => {
-            const post = getPost(spec.slug);
-            return post?.book ? <Pile key={spec.slug} post={post} spec={spec} /> : null;
-          })}
-          {slipPost && (
-            <Slip className={s.heroSlip}>
-              <p>« {slipPost.excerpt} »</p>
-              <p className={s.slipSig}>{slipPost.signature}, comité de lectrices</p>
-            </Slip>
+      <main id="contenu">
+        <section className={s.hero} aria-labelledby="enseigne">
+          <div className={s.table}>
+            {PILES.map((spec) => {
+              const post = getPost(spec.slug);
+              return post?.book ? <Pile key={spec.slug} post={post} spec={spec} /> : null;
+            })}
+            {slipPost && (
+              <Slip className={s.heroSlip}>
+                <p>« {slipPost.excerpt} »</p>
+                <p className={s.slipSig}>{slipPost.signature}, comité de lectrices</p>
+              </Slip>
+            )}
+          </div>
+  
+          {featured?.book && (
+            <BookStage
+              className={s.book}
+              book={{
+                title: featured.book.title,
+                author: featured.book.author,
+                publisher: featured.book.publisher,
+                signature: featured.signature,
+              }}
+            />
           )}
-        </div>
-
-        {featured?.book && (
-          <BookStage
-            className={s.book}
-            book={{
-              title: featured.book.title,
-              author: featured.book.author,
-              publisher: featured.book.publisher,
-              signature: featured.signature,
-            }}
-          />
-        )}
-
-        <div className={s.heroInner}>
-          <div className={`${s.easel} stucco on-stucco bevel`} id="contenu">
-            <div className={s.signRow}>
-              <h1 id="enseigne" className={s.mark}>
-                <Wordmark />
-                <span className="visually-hidden">, librairie à Montpellier</span>
-              </h1>
-              <p className={s.trade}>
-                <span className={s.caps}>Librairie</span>
-                <span>
-                  indépendante et généraliste,<span className={s.tradeLong}> à Montpellier</span> depuis 2003.
-                </span>
-              </p>
-            </div>
-
-            <ShopStatus variant="easel" />
-
-            <div className={s.where}>
-              <p className={s.street}>
-                {SHOP.street}, {SHOP.city}
-              </p>
-              <p className={s.tram}>{SHOP.tram}</p>
-            </div>
-
-            <div className={s.actions}>
-              <a className="btn bevel" href="#venir">
-                Venir à la librairie
-                <ArrowRight />
-              </a>
-              <a className={s.phone} href={SHOP.phoneHref}>
-                <Phone />
-                <span className={s.phoneText}>
-                  <span className={s.phoneLabel}>Commander un livre</span>
-                  <span className="tabular">{SHOP.phone}</span>
-                </span>
-              </a>
+  
+          <div className={s.heroInner}>
+            <div className={`${s.easel} stucco on-stucco bevel`}>
+              <div className={s.signRow}>
+                <h1 id="enseigne" className={s.mark}>
+                  <Wordmark />
+                  <span className="visually-hidden">, librairie à Montpellier</span>
+                </h1>
+                <p className={s.trade}>
+                  <span className={s.caps}>Librairie</span>
+                  <span>
+                    indépendante et généraliste,<span className={s.tradeLong}> à Montpellier</span> depuis 2003.
+                  </span>
+                </p>
+              </div>
+  
+              <ShopStatus variant="easel" />
+  
+              <div className={s.where}>
+                <p className={s.street}>
+                  {SHOP.street}, {SHOP.city}
+                </p>
+                <p className={s.tram}>{SHOP.tram}</p>
+              </div>
+  
+              <div className={s.actions}>
+                <a className="btn bevel" href="#venir">
+                  Venir à la librairie
+                  <ArrowRight />
+                </a>
+                <a className={s.phone} href={SHOP.phoneHref}>
+                  <Phone />
+                  <span className={s.phoneText}>
+                    <span className={s.phoneLabel}>Commander un livre</span>
+                    <span className="tabular">{SHOP.phone}</span>
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <main>
         <section className="section" aria-labelledby="h-coups">
           <div className="wrap">
             <div className="section-head">
