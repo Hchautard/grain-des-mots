@@ -5,12 +5,18 @@ import SiteHeader from "@/components/SiteHeader";
 import Jacket from "@/components/Jacket";
 import Slip from "@/components/Slip";
 import Upcoming from "@/components/Upcoming";
+import AddToCalendar from "@/components/AddToCalendar";
 import { ArrowLeft, ArrowRight, ExternalArrow } from "@/components/Icons";
-import { eventParts, formatDate, getAllPosts, getPost, tagHref, tagsOf, TYPE_LABELS } from "@/lib/posts";
+import { eventParts } from "@/lib/agenda";
+import { formatDate, getAllPosts, getPost, tagHref, tagsOf, TYPE_LABELS } from "@/lib/posts";
+import { BASE_PATH, ogImage, OPEN_GRAPH } from "@/lib/site";
 import s from "./article.module.css";
 import NewTab from "@/components/NewTab";
 
 type Params = { slug: string };
+
+/** L'instant de la construction : le lien vers l'agenda n'est écrit que pour une rencontre encore à venir. */
+const BUILT_AT = Date.now();
 
 export function generateStaticParams(): Params[] {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -19,7 +25,20 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  return post ? { title: post.title, description: post.summary } : {};
+  if (!post) return {};
+  // L'image du billet (og.png/route.tsx) : la couverture dessinée, ou la date d'une rencontre sans livre.
+  const images = ogImage(
+    `/blog/${post.slug}/og.png`,
+    post.book
+      ? `Couverture dessinée de « ${post.book.title} » (${post.book.author}) et titre du billet, sur la table de la librairie.`
+      : `Titre du billet et date de la rencontre, sur la table de la librairie.`,
+  );
+  return {
+    title: post.title,
+    description: post.summary,
+    openGraph: { ...OPEN_GRAPH, type: "article", title: post.title, description: post.summary, images },
+    twitter: { card: "summary_large_image", images },
+  };
 }
 
 export default async function Article({ params }: { params: Promise<Params> }) {
@@ -87,6 +106,12 @@ export default async function Article({ params }: { params: Promise<Params> }) {
                         </span>
                         <Upcoming start={post.event.start} tone="stucco" />
                       </dd>
+                      <AddToCalendar
+                        className={s.addCal}
+                        href={`${BASE_PATH}/agenda/${post.slug}.ics`}
+                        start={post.event.start}
+                        builtAt={BUILT_AT}
+                      />
                     </div>
                     <div>
                       <dt>Où</dt>

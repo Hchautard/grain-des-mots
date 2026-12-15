@@ -47,6 +47,15 @@ export function Feed({ className }: IconProps) {
   );
 }
 
+/** Ajouter à l'agenda : une page de calendrier aux coins du haut coupés, deux anneaux, une croix. */
+export function CalendarAdd({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4 7.5 5.5 6h13L20 7.5V20H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4M12 12.75v5M9.5 15.25h5" />
+    </svg>
+  );
+}
+
 export function Phone({ className }: IconProps) {
   return (
     <svg {...base} className={className}>

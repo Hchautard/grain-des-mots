@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Jacket from "./Jacket";
-import { eventParts, formatDate, TYPE_LABELS, type Post } from "@/lib/posts";
+import { eventParts } from "@/lib/agenda";
+import { formatDate, TYPE_LABELS, type Post } from "@/lib/posts";
 import styles from "./PostList.module.css";
 
 /** La liste du blog : la couverture quand il y a un livre, la date sinon. */

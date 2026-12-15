@@ -9,3 +9,14 @@ export const BASE_PATH = (process.env.BASE_PATH ?? "").replace(/\/+$/, "");
 
 export const FEED_PATH = "/blog/rss.xml";
 export const FEED_TITLE = "Le blog des Amis · Le Grain des Mots";
+
+/**
+ * Champs communs des aperçus de partage. Une page qui définit son propre openGraph remplace celui du layout
+ * en entier : elle repart de ceux-ci. Le nom du site dit que ce n'est pas celui de la librairie.
+ */
+export const OPEN_GRAPH = { siteName: "Le Grain des Mots · concept non officiel", locale: "fr_FR" };
+
+/** Les images d'aperçu (src/app/og.png, src/app/blog/[slug]/og.png), en chemins relatifs à metadataBase. */
+export function ogImage(path: string, alt: string) {
+  return [{ url: path, width: 1200, height: 630, type: "image/png", alt }];
+}

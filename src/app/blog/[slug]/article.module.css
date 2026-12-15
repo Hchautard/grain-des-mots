@@ -126,6 +126,21 @@
   gap: 0.4rem 0.8rem;
 }
 
+/* Sous la date, dans sa colonne. L'icône ne glisse pas : ce n'est pas une flèche. */
+.addCal {
+  grid-column: 2;
+  margin-top: -0.35rem;
+}
+
+.addCal svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.addCal a:hover svg {
+  transform: none;
+}
+
 .facts cite {
   font-style: italic;
 }

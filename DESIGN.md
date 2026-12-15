@@ -199,7 +199,7 @@ A dark wood table with pale plaster and black sign-paint as the working pair, an
 
 ## Layout
 
-A centred column `min(100% - 2 × gutter, 88rem)` on full-bleed wood. The gutter is clamp(1.25rem, 4.2vw, 5rem). Sections open with clamp(4.5rem, 10vw, 9rem) of wood above them; the two-column splits (coups de cœur 1.45fr / 1fr, rencontres 0.85fr / 1.5fr, visit 1.15fr / 1fr, blog list + 18rem filters, article 17rem object + 48rem sheet) all share the column gap clamp(2.5rem, 6vw, 6rem). The home hero is a 12-column grid with the easel in columns 1–5 (1–6 below 75rem) and the book stage absolutely placed from 38% to the right edge; jacket piles are positioned in percentages and cropped by the viewport.
+A centred column `min(100% - 2 × gutter, 88rem)` on full-bleed wood. The gutter is clamp(1.25rem, 4.2vw, 5rem). Sections open with clamp(4.5rem, 10vw, 9rem) of wood above them; the two-column splits (coups de cœur 1.45fr / 1fr, rencontres 0.85fr / 1.5fr, visit 1.15fr / 1fr, blog list + 18rem filters, article 17rem object + 48rem sheet) all share the column gap clamp(2.5rem, 6vw, 6rem). The home hero is a 12-column grid with the easel in columns 1–5 (1–6 below 75rem) and the book stage absolutely placed from 38% to the right edge; jacket piles are positioned in percentages and cropped by the viewport. The posts fill them (`src/lib/table.ts`): the 3D book is the latest coup de cœur, the front pile the next one with a quote and a signature (its slip lies on it), the other piles the latest posts with a book, the newest in the piles that stay on mobile. The colours of the books underneath are drawn from the jacket palette, each different from the cover and from each other.
 
 Lists on wood are ruled, not boxed: rows of 1.35–1.6rem block padding separated by `wood-line` hairlines drawn with box-shadow. Sticky side columns sit at top 2rem.
 
@@ -257,9 +257,15 @@ A bristol card, Spectral 1rem / 1.4, padding 0.9rem 1rem 0.85rem, shadow Low, ro
 
 ### Ruled List (events, posts, legend)
 Rows separated by `wood-line` hairlines; a date column (weekday label, day at 2.6rem 500, month in on-wood-soft) or a 2:3 stucco date tile; titles with the saffron grow-underline; the whole row is the hit area, the title the only link.
+- **Event order:** the next upcoming event first, then past ones, most recent first. The order is set again in the browser at the visitor's time, like the "à venir / passée" tags: the site is static and can go weeks without a build.
+- **Nothing announced:** above the list, one Chakra Petch 500 line (1.05rem) led by a saffron outline octagon, the "not now" shape of "Ouvre à 14h": "Aucune rencontre n'est annoncée pour l'instant." On the home it adds "Voici les dernières." in on-wood-soft.
+- **Add to calendar:** on an event article, under the date in the facts list, a quiet link "Ajouter à mon agenda" with an in-house calendar icon that does not slide (it is not an arrow). It shows only while the event is upcoming and links to an `.ics` file written at build.
 
 ### Book Stage (signature)
 A three.js scene in a masked canvas that fades in at 0.6s; the book rises and opens once (rise, cover, flyleaf, title page), pauses off-screen, and is skipped under reduced motion. A static SVG fallback with a down-right drop shadow stands in when WebGL is unavailable. It never takes pointer events.
+
+### Share Images and Icons
+Written at build by `src/og/draw.tsx` (Satori, with Chakra Petch TTF files in `src/og/fonts/`). Every share image is 1200×630 on the walnut grain. The site image is the easel with the stacked wordmark, "LIBRAIRIE" and the address, beside the table's latest jackets cropped by the edge. A post image is its drawn jacket on a pile (or, without a book, a 2:3 stucco date tile), then a saffron type label, the title in stucco, details in on-wood-soft, and at the foot the stucco plaque with the stacked wordmark beside "Concept de refonte non officiel · projet portfolio". Panels are square in the images: a clip-path would also cut their shadow. The tab icon is the sign's lowercase "g" in ink on a stucco plate with 45° corners; the home-screen icon is the stacked wordmark on stucco.
 
 ### Shop Map (`/venir`)
 Leaflet on OpenStreetMap tiles, loaded when the map nears the viewport, inside a beveled stucco sheet with `shadow-high`. The tile pane is pulled to the stucco tones (`grayscale(1) sepia(.24)`) so the only colour on the plan is the marker: the ink-and-vermilion octagon with a beveled ink label "le grain des mots" in the sign face. Ink zoom buttons, French titles. Wheel zoom only after a click; one finger scrolls the page on touch, two fingers move the plan. A stucco-shade fallback with the address and an OSM link covers the map before tiles arrive and when they fail. Tiles use `mix-blend-mode: normal` with a half-pixel overlap: Leaflet's default `plus-lighter` draws white seams here.

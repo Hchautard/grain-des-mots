@@ -1,4 +1,5 @@
-import { eventParts, getAllPosts, TYPE_LABELS, type Post } from "@/lib/posts";
+import { eventParts } from "@/lib/agenda";
+import { getAllPosts, TYPE_LABELS, type Post } from "@/lib/posts";
 import { FEED_PATH, FEED_TITLE, SITE_URL } from "@/lib/site";
 
 // Fichier statique produit au build (output: "export") : out/blog/rss.xml.

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
-import EventList from "@/components/EventList";
+import Agenda from "@/components/Agenda";
 import { ArrowRight } from "@/components/Icons";
+import { toAgendaItem } from "@/lib/agenda";
 import { getAllPosts } from "@/lib/posts";
 import { SHOP } from "@/lib/shop";
 import s from "../pages.module.css";
@@ -20,10 +21,13 @@ const PAST_GUESTS = [
   "Estelle-Sarah Bulle",
 ];
 
+/** L'instant de la construction : le site est statique, le navigateur refait l'agenda à son heure. */
+const BUILT_AT = Date.now();
+
 export default function Rencontres() {
   const events = getAllPosts()
     .filter((p) => p.event)
-    .sort((a, b) => (a.event!.start < b.event!.start ? 1 : -1));
+    .map(toAgendaItem);
 
   return (
     <>
@@ -46,7 +50,7 @@ export default function Rencontres() {
           </div>
         </header>
 
-        <EventList events={events} headingLevel="h2" />
+        <Agenda events={events} builtAt={BUILT_AT} headingLevel="h2" />
 
         <section className={s.section} aria-labelledby="h-invites">
           <h2 id="h-invites">Ils sont déjà venus</h2>

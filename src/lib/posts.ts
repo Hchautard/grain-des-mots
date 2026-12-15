@@ -279,18 +279,3 @@ const DATE_FMT = new Intl.DateTimeFormat("fr-FR", {
 export function formatDate(iso: string): string {
   return DATE_FMT.format(new Date(iso));
 }
-
-export function eventParts(iso: string) {
-  const d = new Date(iso);
-  const part = (opts: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", ...opts }).format(d);
-  const hour = part({ hour: "numeric", minute: "2-digit", hourCycle: "h23" }).replace(":", "h").replace("h00", "h");
-  return {
-    weekday: part({ weekday: "long" }),
-    day: part({ day: "numeric" }),
-    month: part({ month: "long" }),
-    monthShort: part({ month: "short" }).replace(".", ""),
-    year: part({ year: "numeric" }),
-    hour,
-  };
-}

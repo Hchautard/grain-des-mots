@@ -6,33 +6,39 @@ import ShopStatus from "@/components/ShopStatus";
 import BookStage from "@/components/book/BookStage";
 import Jacket from "@/components/Jacket";
 import Slip from "@/components/Slip";
-import EventList from "@/components/EventList";
+import Agenda from "@/components/Agenda";
 import AssociationPanel from "@/components/AssociationPanel";
 import VisitPanel from "@/components/VisitPanel";
 import { ArrowRight, Phone } from "@/components/Icons";
-import { getAllPosts, getPost, TYPE_LABELS, type Post } from "@/lib/posts";
+import { agendaWindow, toAgendaItem } from "@/lib/agenda";
+import { getAllPosts, TYPE_LABELS, type Post } from "@/lib/posts";
+import { fillTable, TABLE_SLOTS, underColors, type TableSlot } from "@/lib/table";
 import { SHOP } from "@/lib/shop";
 import s from "./home.module.css";
 
-type PileSpec = { slug: string; className: string; under: string[] };
+/** L'instant de la construction : le site est statique, le navigateur refait l'agenda à son heure. */
+const BUILT_AT = Date.now();
 
-/** Les piles de la table, d'arrière en avant. Les couleurs sous la couverture sont les livres du dessous. */
-const PILES: PileSpec[] = [
-  { slug: "fatima-ouassak-et-alice-coffin-au-grain-des-mots", className: s.pileTopRight, under: ["#8fd3b6", "#e4572e"] },
-  { slug: "samira-negrouche-au-grain-des-mots", className: s.pileRight, under: ["#efe6cf", "#f3b61f", "#2e4bc6"] },
-  { slug: "karim-kattan-au-grain-des-mots", className: s.pileCenter, under: ["#2e4bc6", "#efe6cf"] },
-  { slug: "retour-aux-souches", className: s.pileBottomLeft, under: ["#e4572e", "#f3b61f"] },
-  { slug: "l-elephant", className: s.pileFront, under: ["#2e4bc6", "#8fd3b6", "#f3b61f"] },
-];
+/** Un emplacement de la table : sa place dessinée et le nombre de livres sous la couverture. */
+type Slot = { className: string; layers: number };
 
-function Pile({ post, spec }: { post: Post; spec: PileSpec }) {
+/** Les emplacements dessinés ; quels billets les remplissent est décidé par fillTable (src/lib/table.ts). */
+const SLOTS: Record<TableSlot, Slot> = {
+  topRight: { className: s.pileTopRight, layers: 2 },
+  right: { className: s.pileRight, layers: 3 },
+  center: { className: s.pileCenter, layers: 2 },
+  bottomLeft: { className: s.pileBottomLeft, layers: 2 },
+  front: { className: s.pileFront, layers: 3 },
+};
+
+function Pile({ post, slot, seed }: { post: Post; slot: Slot; seed: number }) {
   const book = post.book!;
   return (
-    <Link href={`/blog/${post.slug}/`} className={`${s.pile} ${spec.className}`}>
+    <Link href={`/blog/${post.slug}/`} className={`${s.pile} ${slot.className}`}>
       {/* Le nom du lien reprend le texte visible de la couverture (WCAG 2.5.3), précédé du type de billet. */}
       <span className="visually-hidden">{TYPE_LABELS[post.type].one} : </span>
-      {spec.under.map((color, i) => (
-        <span key={color} className={s.under} style={{ "--c": color, "--i": i + 1 } as CSSProperties} />
+      {underColors(book.jacket.color, slot.layers, seed).map((color, i) => (
+        <span key={color} className={s.under} style={{ "--c": `var(--${color})`, "--i": i + 1 } as CSSProperties} />
       ))}
       <Jacket book={book} className={s.pileJacket} decorative={false} />
     </Link>
@@ -42,12 +48,8 @@ function Pile({ post, spec }: { post: Post; spec: PileSpec }) {
 export default function Home() {
   const posts = getAllPosts();
   const coups = posts.filter((p) => p.type === "coup-de-coeur").slice(0, 3);
-  const events = posts
-    .filter((p) => p.event)
-    .sort((a, b) => (a.event!.start < b.event!.start ? 1 : -1))
-    .slice(0, 5);
-  const featured = coups[0];
-  const slipPost = getPost("l-elephant");
+  const { featured, piles, slip: slipPost } = fillTable(posts);
+  const events = agendaWindow(posts.filter((p) => p.event).map(toAgendaItem), BUILT_AT, 5);
 
   return (
     <>
@@ -58,9 +60,9 @@ export default function Home() {
       <main id="contenu">
         <section className={s.hero} aria-labelledby="enseigne">
           <div className={s.table}>
-            {PILES.map((spec) => {
-              const post = getPost(spec.slug);
-              return post?.book ? <Pile key={spec.slug} post={post} spec={spec} /> : null;
+            {TABLE_SLOTS.map((name, i) => {
+              const post = piles.get(name);
+              return post ? <Pile key={name} post={post} slot={SLOTS[name]} seed={i} /> : null;
             })}
             {slipPost && (
               <Slip className={s.heroSlip}>
@@ -205,7 +207,7 @@ export default function Home() {
             </div>
 
             <div>
-              <EventList events={events} />
+              <Agenda events={events} builtAt={BUILT_AT} limit={5} pastNote="Voici les dernières." />
               <Link href="/rencontres/" className={`link-quiet ${s.more}`}>
                 Toutes les rencontres
                 <ArrowRight />
