@@ -40,13 +40,15 @@ Les pages portent `noindex` : le concept ne doit pas apparaître dans les moteur
 
 Un fichier Markdown par billet dans `content/blog/`. Le nom du fichier donne l'adresse (`/blog/<nom>/`). On peut l'écrire depuis l'espace des libraires ou à la main.
 
-Au build, `src/lib/posts.ts` vérifie chaque billet : un coup de cœur a besoin d'un livre, une rencontre ou un évènement d'une date et d'un lieu, une couverture d'une couleur et d'une mise en page connues. Un billet incomplet arrête la construction avec un message qui nomme le fichier et le champ ; le site en ligne garde alors sa version précédente.
+Un coup de cœur a besoin d'un livre, une rencontre ou un évènement d'une date et d'un lieu, une couverture d'une couleur et d'une mise en page connues. L'espace des libraires refuse d'enregistrer un billet incomplet et signale les champs à remplir. Au build, `src/lib/posts.ts` refait la vérification, pour les billets écrits à la main : un billet incomplet arrête la construction avec un message qui nomme le fichier et le champ, et le site en ligne garde sa version précédente.
 
 ### Depuis l'espace des libraires
 
 1. Créer un jeton d'accès GitHub à granularité fine (*fine-grained token*), limité au dépôt `grain-des-mots`, avec la permission **Contents : Read and write**. L'écran de connexion propose un lien vers GitHub avec ces permissions déjà cochées.
 2. Ouvrir https://hchautard.github.io/grain-des-mots/admin/, choisir « Se connecter avec un jeton d'accès » et coller le jeton. Il reste enregistré dans ce navigateur.
-3. « Nouveau », remplir le formulaire, « Enregistrer ». Le billet est en ligne une à deux minutes plus tard, le temps du déploiement.
+3. Choisir la rubrique (Coups de cœur, Rencontres ou Évènements), puis « Nouveau », remplir le formulaire, « Enregistrer ». Le billet est en ligne une à deux minutes plus tard, le temps du déploiement.
+
+Chaque rubrique a son formulaire, avec ses champs obligatoires ; toutes écrivent dans `content/blog/`. La rubrique d'un billet se choisit à sa création : pour la changer ensuite, modifier `type:` dans le fichier.
 
 Seuls les comptes qui ont le droit d'écrire sur le dépôt peuvent publier. La connexion par jeton évite d'héberger un serveur : GitHub exige un secret côté serveur pour la connexion OAuth classique. Pour des libraires sans compte GitHub, il faudrait ajouter [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) (un Worker Cloudflare) et son adresse dans `public/admin/config.yml` (`base_url`).
 

@@ -1,6 +1,12 @@
 # Espace des libraires : Sveltia CMS écrit les billets de content/blog/ dans le dépôt GitHub.
 # Chaque enregistrement est un commit sur main ; le workflow de déploiement publie le site.
-# Un billet incomplet arrête la construction (src/lib/posts.ts) : le site en ligne garde sa version précédente.
+#
+# Les trois rubriques lisent le même dossier, chacune ne gardant que les billets de son `type`.
+# Chaque formulaire rend obligatoires les blocs que la construction exige (src/lib/posts.ts) :
+# le livre pour un coup de cœur, la date et le lieu pour une rencontre ou un évènement.
+# L'espace refuse donc d'enregistrer un billet que la construction refuserait.
+#
+# Les champs communs sont écrits une fois, dans la première rubrique (&nom), et repris ailleurs (*nom).
 # Documentation : https://sveltiacms.app/en/docs
 
 backend:
@@ -30,11 +36,12 @@ output:
   omit_empty_optional_fields: true
 
 collections:
-  - name: blog
-    label: Blog
-    label_singular: Billet
-    description: Coups de cœur du comité de lectrices, rencontres et évènements.
+  - name: coups-de-coeur
+    label: Coups de cœur
+    label_singular: Coup de cœur
+    description: Les livres choisis par le comité de lectrices.
     folder: content/blog
+    filter: { field: type, value: coup-de-coeur }
     extension: md
     format: yaml-frontmatter
     create: true
@@ -43,50 +50,37 @@ collections:
     sortable_fields:
       fields: [date, title]
       default: { field: date, direction: descending }
-    view_groups:
-      - label: Rubrique
-        field: type
-    view_filters:
-      - label: Coups de cœur
-        field: type
-        pattern: coup-de-coeur
-      - label: Rencontres
-        field: type
-        pattern: rencontre
-      - label: Évènements
-        field: type
-        pattern: evenement
     fields:
-      - name: title
+      - &title
+        name: title
         label: Titre
         widget: string
         hint: Le titre du billet ; il donne aussi son adresse (karim-kattan-au-grain-des-mots).
 
-      - name: type
-        label: Rubrique
-        widget: select
-        options:
-          - { label: Coup de cœur, value: coup-de-coeur }
-          - { label: Rencontre, value: rencontre }
-          - { label: Évènement, value: evenement }
+      # La rubrique est fixée par la collection : le site s'en sert pour classer le billet.
+      - { name: type, widget: hidden, default: coup-de-coeur }
 
-      - name: date
+      - &date
+        name: date
         label: Date de publication
         widget: datetime
         type: date
         default: "{{now}}"
 
       # Faux seulement pour les billets repris dont l'original ne donne pas de date.
-      - name: dateKnown
+      - &dateKnown
+        name: dateKnown
         widget: hidden
         default: true
 
-      - name: summary
+      - &summary
+        name: summary
         label: Résumé
         widget: text
         hint: Une ou deux phrases, reprises dans les listes du site et le flux RSS.
 
-      - name: excerpt
+      - &excerpt
+        name: excerpt
         label: Phrase mise en avant
         widget: string
         required: false
@@ -96,44 +90,13 @@ collections:
         label: Signature
         widget: string
         required: false
-        hint: Initiales de la lectrice ou du lecteur, pour un coup de cœur (par exemple C.D).
-
-      - name: event
-        label: Rencontre ou évènement
-        widget: object
-        required: false
-        hint: Obligatoire pour une rencontre ou un évènement.
-        fields:
-          - name: start
-            label: Date et heure
-            widget: datetime
-            input_timezone: Europe/Paris
-          - name: place
-            label: Lieu
-            widget: string
-            default: Le Grain des Mots
-          - name: address
-            label: Adresse
-            widget: string
-            required: false
-            default: 2 cours Gambetta, Montpellier
-          - name: host
-            label: Animée par
-            widget: string
-            required: false
-            hint: Le nom de la personne qui anime. Pour une lecture, écrire « Lecture par … ».
-          - name: practical
-            label: Infos pratiques
-            widget: text
-            required: false
-            hint: Tarif, réservation, accès.
+        hint: Initiales de la lectrice ou du lecteur (par exemple C.D).
 
       - name: book
         label: Livre
         widget: object
-        required: false
-        hint: Obligatoire pour un coup de cœur. Le site dessine la couverture à partir de ces champs.
-        fields:
+        hint: Le site dessine la couverture à partir de ces champs.
+        fields: &bookFields
           - { name: title, label: Titre, widget: string }
           - { name: author, label: Auteur ou autrice, widget: string }
           - { name: publisher, label: Éditeur, widget: string }
@@ -159,27 +122,120 @@ collections:
                   - { label: Titre le long du dos, value: c }
                   - { label: Grand nom d'auteur et octogone, value: d }
 
-      - name: genres
+      - &genres
+        name: genres
         label: Genres
         widget: list
         required: false
         field: { name: genre, label: Genre, widget: string }
 
-      - name: countries
+      - &countries
+        name: countries
         label: Pays
         widget: list
         required: false
         field: { name: country, label: Pays, widget: string }
 
-      - name: source
+      - &source
+        name: source
         label: Billet d'origine
         widget: string
         required: false
         hint: Pour un billet repris de l'ancien blog des Amis. À laisser vide pour un nouveau billet.
         pattern: ["^https://", "Une adresse complète, qui commence par https://"]
 
-      - name: body
+      - &body
+        name: body
         label: Texte
         widget: markdown
         # Pas d'images dans le texte : le site n'en affiche pas (les couvertures sont dessinées).
         editor_components: []
+
+  - name: rencontres
+    label: Rencontres
+    label_singular: Rencontre
+    description: Les autrices et auteurs reçus à la librairie.
+    folder: content/blog
+    filter: { field: type, value: rencontre }
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{event.start | date('DD/MM/YYYY')}}"
+    sortable_fields:
+      fields: [event.start, date, title]
+      default: { field: event.start, direction: descending }
+    fields:
+      - *title
+      - { name: type, widget: hidden, default: rencontre }
+      - *date
+      - *dateKnown
+      - *summary
+      - *excerpt
+      - &event
+        name: event
+        label: Date et lieu
+        widget: object
+        fields:
+          - name: start
+            label: Date et heure
+            widget: datetime
+            input_timezone: Europe/Paris
+          - name: place
+            label: Lieu
+            widget: string
+            default: Le Grain des Mots
+          - name: address
+            label: Adresse
+            widget: string
+            required: false
+            default: 2 cours Gambetta, Montpellier
+          - name: host
+            label: Animée par
+            widget: string
+            required: false
+            hint: Le nom de la personne qui anime. Pour une lecture, écrire « Lecture par … ».
+          - name: practical
+            label: Infos pratiques
+            widget: text
+            required: false
+            hint: Tarif, réservation, accès.
+      - &bookOptional
+        name: book
+        label: Livre
+        widget: object
+        required: false
+        hint: Le livre présenté, s'il y en a un. Le site dessine sa couverture à partir de ces champs.
+        fields: *bookFields
+      - *genres
+      - *countries
+      - *source
+      - *body
+
+  - name: evenements
+    label: Évènements
+    label_singular: Évènement
+    description: Les autres rendez-vous de la librairie et de l'association.
+    folder: content/blog
+    filter: { field: type, value: evenement }
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{event.start | date('DD/MM/YYYY')}}"
+    sortable_fields:
+      fields: [event.start, date, title]
+      default: { field: event.start, direction: descending }
+    fields:
+      - *title
+      - { name: type, widget: hidden, default: evenement }
+      - *date
+      - *dateKnown
+      - *summary
+      - *excerpt
+      - *event
+      - *bookOptional
+      - *genres
+      - *countries
+      - *source
+      - *body

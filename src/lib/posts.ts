@@ -152,14 +152,14 @@ function readPost(file: string, raw: string): { post?: Post; problems: string[] 
   const ev = record(data.event);
   if (filled(ev)) {
     event = {
-      start: need(parisInstant(ev!.start), "« Rencontre ou évènement › Date et heure » manquante"),
-      place: need(text(ev!.place), "« Rencontre ou évènement › Lieu » manquant"),
+      start: need(parisInstant(ev!.start), "« Date et lieu › Date et heure » manquante"),
+      place: need(text(ev!.place), "« Date et lieu › Lieu » manquant"),
       address: text(ev!.address),
       host: text(ev!.host),
       practical: text(ev!.practical),
     };
   } else if (type === "rencontre" || type === "evenement") {
-    problems.push(`le bloc « Rencontre ou évènement » est obligatoire pour la rubrique ${TYPE_LABELS[type].one}`);
+    problems.push(`le bloc « Date et lieu » est obligatoire pour la rubrique ${TYPE_LABELS[type].one}`);
   }
 
   let book: Book | undefined;
