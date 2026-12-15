@@ -50,6 +50,16 @@ Un coup de cœur a besoin d'un livre, une rencontre ou un évènement d'une date
 
 Chaque rubrique a son formulaire, avec ses champs obligatoires ; toutes écrivent dans `content/blog/`. La rubrique d'un billet se choisit à sa création : pour la changer ensuite, modifier `type:` dans le fichier.
 
+**Sur téléphone**, le lien de l'écran de connexion peut arriver sur un formulaire GitHub vide. Le jeton se crée alors à la main, dans le navigateur du téléphone plutôt que dans l'application GitHub :
+
+1. Ouvrir https://github.com/settings/personal-access-tokens/new. Si le formulaire n'apparaît pas, passer le navigateur en « version ordinateur ». Par les menus : photo de profil › Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token.
+2. **Token name** : au choix (par exemple `Sveltia CMS téléphone`). **Expiration** : une durée courte suffit.
+3. **Repository access** : *Only select repositories*, puis `grain-des-mots`.
+4. **Permissions › Repository permissions › Contents** : *Read and write*. *Metadata* (lecture) s'ajoute tout seul.
+5. **Generate token**, et copier le jeton tout de suite : GitHub ne l'affiche qu'une fois. Le coller ensuite dans l'espace des libraires (étape 2 ci-dessus).
+
+Chaque navigateur garde son propre jeton : le téléphone et l'ordinateur ont chacun le leur, et l'un se révoque sans toucher à l'autre.
+
 Seuls les comptes qui ont le droit d'écrire sur le dépôt peuvent publier. La connexion par jeton évite d'héberger un serveur : GitHub exige un secret côté serveur pour la connexion OAuth classique. Pour des libraires sans compte GitHub, il faudrait ajouter [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) (un Worker Cloudflare) et son adresse dans `public/admin/config.yml` (`base_url`).
 
 **En local, sans connexion** : `npm run dev`, puis http://localhost:3000/admin/index.html dans Chrome ou Edge, « Travailler avec un dépôt local », et choisir le dossier du projet. Les billets sont écrits directement sur le disque, sans commit.
