@@ -61,7 +61,7 @@
 }
 
 /* a — titre en tête, une barre d'encre aux deux tiers */
-.la .title { margin-top: 5cqi; }
+.la .title { margin-top: 5cqi; font-size: calc(var(--fit, 13.5) * 1cqi); }
 .la .bar {
   position: absolute;
   left: 11cqi;
@@ -91,22 +91,27 @@
   }
 }
 .lb .title { font-size: 12cqi; padding-inline: 6cqi; }
-.lb .publisher { margin-top: 0; position: absolute; bottom: 14cqi; }
-.lb .author { position: absolute; top: 15cqi; }
+/* Auteur et éditeur restent dans le cadre, même longs. */
+.lb .publisher { margin-top: 0; position: absolute; bottom: 14cqi; inset-inline: 14cqi 12cqi; }
+.lb .author { position: absolute; top: 15cqi; inset-inline: 14cqi 12cqi; }
 
-/* c — titre couché le long du dos */
+/* c — titre couché le long du dos.
+   En écriture verticale, cqi se mesure sur l'axe vertical du titre et retombe sur la hauteur de l'écran :
+   aucune unité cqi sur le titre. Sa taille est posée sur la face, horizontale, dont il hérite,
+   et sa position est en pourcentages de la face (9 % de la largeur, 6 % de la hauteur = 9cqi). */
+.lc .face { font-size: calc(var(--fit, 17) * 1cqi); }
 .lc .title {
   position: absolute;
-  left: 9cqi;
-  bottom: 9cqi;
+  left: 9%;
+  bottom: 6%;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 17cqi;
+  font-size: 1em;
   max-height: 84%;
   line-height: 0.9;
 }
 .lc .author { align-self: flex-end; text-align: right; max-width: 60%; }
-.lc .publisher { align-self: flex-end; }
+.lc .publisher { align-self: flex-end; text-align: right; max-width: 60%; }
 
 /* d — l'auteur en grand, un octogone en plein champ */
 .ld .author { font-size: 11cqi; line-height: 0.95; letter-spacing: -0.015em; }

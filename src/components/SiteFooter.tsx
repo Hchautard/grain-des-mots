@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Wordmark from "./Wordmark";
 import { ASSOCIATION, SHOP } from "@/lib/shop";
+import { BASE_PATH, FEED_PATH } from "@/lib/site";
 import { NAV } from "./SiteHeader";
 import styles from "./SiteFooter.module.css";
 import NewTab from "./NewTab";
@@ -51,6 +52,9 @@ export default function SiteFooter() {
           <a href={ASSOCIATION.oldBlog} rel="noopener" target="_blank">
             L&apos;ancien blog des Amis
             <NewTab />
+          </a>
+          <a href={`${BASE_PATH}${FEED_PATH}`} type="application/rss+xml">
+            Le blog en flux RSS
           </a>
         </div>
       </div>

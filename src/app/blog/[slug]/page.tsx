@@ -127,21 +127,24 @@ export default async function Article({ params }: { params: Promise<Params> }) {
                 <blockquote>
                   <p>« {post.excerpt} »</p>
                 </blockquote>
-                <figcaption>Extrait du billet original</figcaption>
+                <figcaption>{post.source ? "Extrait du billet original" : "Extrait du billet"}</figcaption>
               </figure>
             )}
 
-            <footer className={s.source}>
-              <p>
-                Texte réécrit pour ce concept à partir du billet original publié sur le blog des Amis du Grain
-                des Mots.
-              </p>
-              <a className="link-quiet" href={post.source} target="_blank" rel="noopener">
-                Lire le billet original
-                <NewTab />
-                <ExternalArrow />
-              </a>
-            </footer>
+            {/* Seuls les billets repris de l'ancien blog ont une source ; ceux écrits depuis l'espace des libraires n'en ont pas. */}
+            {post.source && (
+              <footer className={s.source}>
+                <p>
+                  Texte réécrit pour ce concept à partir du billet original publié sur le blog des Amis du Grain
+                  des Mots.
+                </p>
+                <a className="link-quiet" href={post.source} target="_blank" rel="noopener">
+                  Lire le billet original
+                  <NewTab />
+                  <ExternalArrow />
+                </a>
+              </footer>
+            )}
 
             <ul className={s.tags} aria-label="Classé dans">
               {tagsOf(post).map((tag) => (

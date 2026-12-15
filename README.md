@@ -13,6 +13,8 @@ L'accueil est **la table des nouveautés vue d'en haut**. Les livres sont posés
 - **Livre 3D** : `src/components/book/createBookScene.ts`. Toutes les textures sont dessinées en code : toile, gardes à octogones, ex-libris, page de titre, horaires au verso. L'ouverture est jouée une seule fois : le livre s'élève, le plat s'ouvre, la page de garde tourne. Avec `prefers-reduced-motion`, le livre est affiché ouvert, sans animation. Sans WebGL, un dessin fixe le remplace.
 - **État en direct** : `src/lib/shop.ts` + `src/components/ShopStatus.tsx`. Quatre états : ouvert, ferme bientôt, ouvre à 14h, fermé. La semaine est affichée en sept cases identiques.
 - **Plan du quartier** (`/venir`) : `src/components/ShopMap.tsx`. Leaflet sur les tuiles OpenStreetMap, avec un seul repère : la librairie, dont les coordonnées sont celles de son nœud OSM (`SHOP.geo` dans `src/lib/shop.ts`). La molette ne zoome qu'après un clic sur le plan ; au doigt, la page défile et le plan se déplace à deux doigts.
+- **Espace des libraires** (`/admin/`) : [Sveltia CMS](https://sveltiacms.app/) dans `public/admin/`. Un formulaire en français pour écrire les billets sans toucher au code ; chaque enregistrement devient un commit sur le dépôt, que le déploiement publie. Voir « Écrire un billet ».
+- **Flux RSS** : `/blog/rss.xml`, produit au build par `src/app/blog/rss.xml/route.ts` et annoncé dans l'en-tête de chaque page. Chaque billet y est complet : rendez-vous, livre, texte.
 - **Typographie** : Chakra Petch, grotesque aux angles coupés, proche de l'enseigne peinte. Spectral (Production Type, Paris) pour la lecture.
 
 ## Lancer le projet
@@ -28,7 +30,7 @@ npx serve out      # servir l'export
 
 ### Déploiement
 
-Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui vérifie les types, construit l'export et le publie sur GitHub Pages. Comme le site y est servi sous `/grain-des-mots/`, la CI passe `BASE_PATH=/grain-des-mots` à `next.config.ts`. En local, rien à régler. Pour reproduire le build de la CI sous Git Bash : `MSYS_NO_PATHCONV=1 BASE_PATH=/grain-des-mots npm run build`.
+Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui vérifie les types, construit l'export et le publie sur GitHub Pages. Comme le site y est servi sous `/grain-des-mots/`, la CI passe `BASE_PATH=/grain-des-mots` à `next.config.ts`, et `SITE_URL` (l'adresse complète, fournie par `actions/configure-pages`) au flux RSS. En local, rien à régler : le flux pointe vers le site en ligne. Pour reproduire le build de la CI sous Git Bash : `MSYS_NO_PATHCONV=1 BASE_PATH=/grain-des-mots npm run build`.
 
 Les pages portent `noindex` : le concept ne doit pas apparaître dans les moteurs de recherche à la place du vrai site de la librairie.
 
@@ -36,7 +38,21 @@ Les pages portent `noindex` : le concept ne doit pas apparaître dans les moteur
 
 ## Écrire un billet
 
-Un fichier Markdown par billet dans `content/blog/`. Le nom du fichier donne l'adresse (`/blog/<nom>/`).
+Un fichier Markdown par billet dans `content/blog/`. Le nom du fichier donne l'adresse (`/blog/<nom>/`). On peut l'écrire depuis l'espace des libraires ou à la main.
+
+Au build, `src/lib/posts.ts` vérifie chaque billet : un coup de cœur a besoin d'un livre, une rencontre ou un évènement d'une date et d'un lieu, une couverture d'une couleur et d'une mise en page connues. Un billet incomplet arrête la construction avec un message qui nomme le fichier et le champ ; le site en ligne garde alors sa version précédente.
+
+### Depuis l'espace des libraires
+
+1. Créer un jeton d'accès GitHub à granularité fine (*fine-grained token*), limité au dépôt `grain-des-mots`, avec la permission **Contents : Read and write**. L'écran de connexion propose un lien vers GitHub avec ces permissions déjà cochées.
+2. Ouvrir https://hchautard.github.io/grain-des-mots/admin/, choisir « Se connecter avec un jeton d'accès » et coller le jeton. Il reste enregistré dans ce navigateur.
+3. « Nouveau », remplir le formulaire, « Enregistrer ». Le billet est en ligne une à deux minutes plus tard, le temps du déploiement.
+
+Seuls les comptes qui ont le droit d'écrire sur le dépôt peuvent publier. La connexion par jeton évite d'héberger un serveur : GitHub exige un secret côté serveur pour la connexion OAuth classique. Pour des libraires sans compte GitHub, il faudrait ajouter [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) (un Worker Cloudflare) et son adresse dans `public/admin/config.yml` (`base_url`).
+
+**En local, sans connexion** : `npm run dev`, puis http://localhost:3000/admin/index.html dans Chrome ou Edge, « Travailler avec un dépôt local », et choisir le dossier du projet. Les billets sont écrits directement sur le disque, sans commit.
+
+### À la main
 
 ```yaml
 ---
@@ -44,15 +60,15 @@ title: "Karim Kattan au Grain des Mots"
 date: "2026-10-13"            # date de publication
 type: rencontre               # coup-de-coeur | rencontre | evenement
 summary: "Une phrase pour les listes."
-excerpt: "Court extrait du billet original"   # facultatif
+excerpt: "Phrase mise en avant"   # facultatif
 signature: "C.D"              # coups de cœur
-source: "https://lesamisdugraindesmots.fr/…"
+source: "https://lesamisdugraindesmots.fr/…"   # billets repris de l'ancien blog
 event:                        # rencontres et évènements
   start: "2026-10-19T19:00:00+02:00"
   place: "Le Grain des Mots"
   address: "2 cours Gambetta, Montpellier"
   host: "Nom de la personne qui anime"
-book:                         # facultatif
+book:                         # coups de cœur ; facultatif ailleurs
   title: "Septentrionale"
   author: "Karim Kattan"
   publisher: "Elyzad"
@@ -67,7 +83,7 @@ Les genres, pays et éditeurs créent automatiquement leurs pages (`/blog/par/ge
 ## Contenu et droits
 
 - Horaires, adresse, téléphone, adhésion et billets viennent des sites publics de la librairie et de l'association (relevés le 14 décembre 2026). Le dimanche n'y figure pas : il est affiché fermé, à confirmer.
-- Les textes des billets sont réécrits pour la démonstration. Chaque billet renvoie à l'original.
+- Les textes des billets repris sont réécrits pour la démonstration. Chacun renvoie à l'original.
 - Les couvertures sont redessinées : ce ne sont pas celles des éditeurs.
 - Le relevé de la façade est dessiné d'après une photographie. La photographie n'est pas publiée.
 

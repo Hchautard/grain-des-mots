@@ -34,7 +34,8 @@ export type Post = {
   summary: string;
   excerpt?: string;
   signature?: string;
-  source: string;
+  /** Billet repris de l'ancien blog des Amis ; absent pour un billet écrit depuis l'espace des libraires. */
+  source?: string;
   event?: PostEvent;
   book?: Book;
   genres: string[];
@@ -71,31 +72,155 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+const POST_TYPES = Object.keys(TYPE_LABELS) as PostType[];
+const JACKET_COLORS: JacketColor[] = ["vermilion", "saffron", "ultramarine", "mint", "stucco"];
+const JACKET_LAYOUTS: JacketLayout[] = ["a", "b", "c", "d"];
+
+// Les billets s'écrivent aussi depuis l'espace des libraires (Sveltia CMS, public/admin/).
+// Le CMS écrit les dates sans guillemets, que le YAML lit comme des objets Date, et peut laisser
+// des champs facultatifs vides : tout est ramené ici à la forme des billets écrits à la main.
+
+/** Texte non vide, ou undefined. */
+function text(value: unknown): string | undefined {
+  if (value === null || value === undefined) return undefined;
+  const s = String(value).trim();
+  return s ? s : undefined;
+}
+
+/** Date de publication au format AAAA-MM-JJ. */
+function dayOf(value: unknown): string | undefined {
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? undefined : value.toISOString().slice(0, 10);
+  const s = text(value);
+  return s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : undefined;
+}
+
+const PARIS_CLOCK = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Paris",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+  timeZoneName: "longOffset",
+});
+
+/** Instant ISO 8601 avec le décalage horaire de Paris, comme 2026-10-19T19:00:00+02:00. */
+function parisInstant(value: unknown): string | undefined {
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return undefined;
+    const p = Object.fromEntries(PARIS_CLOCK.formatToParts(value).map((x) => [x.type, x.value]));
+    const offset = p.timeZoneName.replace("GMT", "") || "+00:00";
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}${offset}`;
+  }
+  const s = text(value);
+  return s && !Number.isNaN(Date.parse(s)) ? s : undefined;
+}
+
+function textList(value: unknown): string[] {
+  return Array.isArray(value) ? value.map(text).filter((v): v is string => Boolean(v)) : [];
+}
+
+function record(value: unknown): Record<string, unknown> | undefined {
+  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+}
+
+/** Un bloc facultatif dont tous les champs sont vides compte comme absent. */
+function filled(value: Record<string, unknown> | undefined): boolean {
+  return Boolean(value && Object.values(value).some((v) => (record(v) ? filled(record(v)) : text(v))));
+}
+
+/** Lit un billet et liste ce qui manque, avec les noms des champs de l'espace des libraires. */
+function readPost(file: string, raw: string): { post?: Post; problems: string[] } {
+  const { data, content } = matter(raw);
+  const problems: string[] = [];
+  const need = <T,>(value: T | undefined, label: string): T => {
+    if (value === undefined) problems.push(label);
+    return value as T;
+  };
+
+  const title = need(text(data.title), "« Titre » manquant");
+  const date = need(dayOf(data.date), "« Date de publication » manquante ou mal formée (AAAA-MM-JJ)");
+  const summary = need(text(data.summary), "« Résumé » manquant");
+  const type = need(
+    POST_TYPES.includes(data.type) ? (data.type as PostType) : undefined,
+    `« Rubrique » manquante ou inconnue (${POST_TYPES.join(", ")})`,
+  );
+
+  let event: PostEvent | undefined;
+  const ev = record(data.event);
+  if (filled(ev)) {
+    event = {
+      start: need(parisInstant(ev!.start), "« Rencontre ou évènement › Date et heure » manquante"),
+      place: need(text(ev!.place), "« Rencontre ou évènement › Lieu » manquant"),
+      address: text(ev!.address),
+      host: text(ev!.host),
+      practical: text(ev!.practical),
+    };
+  } else if (type === "rencontre" || type === "evenement") {
+    problems.push(`le bloc « Rencontre ou évènement » est obligatoire pour la rubrique ${TYPE_LABELS[type].one}`);
+  }
+
+  let book: Book | undefined;
+  const b = record(data.book);
+  if (filled(b)) {
+    const jacket = record(b!.jacket);
+    book = {
+      title: need(text(b!.title), "« Livre › Titre » manquant"),
+      author: need(text(b!.author), "« Livre › Auteur ou autrice » manquant"),
+      publisher: need(text(b!.publisher), "« Livre › Éditeur » manquant"),
+      jacket: {
+        color: need(
+          JACKET_COLORS.includes(jacket?.color as JacketColor) ? (jacket!.color as JacketColor) : undefined,
+          "« Livre › Couverture › Couleur » manquante ou inconnue",
+        ),
+        layout: need(
+          JACKET_LAYOUTS.includes(jacket?.layout as JacketLayout) ? (jacket!.layout as JacketLayout) : undefined,
+          "« Livre › Couverture › Mise en page » manquante ou inconnue",
+        ),
+      },
+    };
+  } else if (type === "coup-de-coeur") {
+    problems.push("le bloc « Livre » est obligatoire pour un coup de cœur");
+  }
+
+  if (problems.length) return { problems };
+  return {
+    problems,
+    post: {
+      slug: file.replace(/\.md$/, ""),
+      title,
+      date,
+      dateKnown: data.dateKnown !== false,
+      type,
+      summary,
+      excerpt: text(data.excerpt),
+      signature: text(data.signature),
+      source: text(data.source),
+      event,
+      book,
+      genres: textList(data.genres),
+      countries: textList(data.countries),
+      html: marked.parse(content, { async: false }) as string,
+    },
+  };
+}
+
 let cache: Post[] | null = null;
 
 export function getAllPosts(): Post[] {
   if (cache) return cache;
   const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith(".md"));
-  const posts = files.map((file) => {
-    const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
-    const { data, content } = matter(raw);
-    return {
-      slug: file.replace(/\.md$/, ""),
-      title: String(data.title),
-      date: String(data.date),
-      dateKnown: data.dateKnown !== false,
-      type: data.type as PostType,
-      summary: String(data.summary),
-      excerpt: data.excerpt ? String(data.excerpt) : undefined,
-      signature: data.signature ? String(data.signature) : undefined,
-      source: String(data.source),
-      event: data.event as PostEvent | undefined,
-      book: data.book as Book | undefined,
-      genres: (data.genres as string[] | undefined) ?? [],
-      countries: (data.countries as string[] | undefined) ?? [],
-      html: marked.parse(content, { async: false }) as string,
-    } satisfies Post;
-  });
+  const posts: Post[] = [];
+  const errors: string[] = [];
+  for (const file of files) {
+    const { post, problems } = readPost(file, fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"));
+    if (post) posts.push(post);
+    else errors.push(`content/blog/${file} :\n${problems.map((p) => `  - ${p}`).join("\n")}`);
+  }
+  // Un billet incomplet arrête la construction : le site en ligne garde sa version précédente.
+  if (errors.length) throw new Error(`Billet(s) à compléter avant publication :\n${errors.join("\n")}`);
   posts.sort((a, b) => (a.date < b.date ? 1 : -1));
   cache = posts;
   return posts;

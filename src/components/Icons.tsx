@@ -37,6 +37,16 @@ export function ExternalArrow({ className }: IconProps) {
   );
 }
 
+/** Flux RSS : deux arcs et un point carré, pas de rond. */
+export function Feed({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" />
+      <path d="M5.5 17.5h1v1h-1z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Phone({ className }: IconProps) {
   return (
     <svg {...base} className={className}>

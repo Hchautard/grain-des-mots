@@ -1,0 +1,185 @@
+# Espace des libraires : Sveltia CMS écrit les billets de content/blog/ dans le dépôt GitHub.
+# Chaque enregistrement est un commit sur main ; le workflow de déploiement publie le site.
+# Un billet incomplet arrête la construction (src/lib/posts.ts) : le site en ligne garde sa version précédente.
+# Documentation : https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: Hchautard/grain-des-mots
+  branch: main
+  # Connexion par jeton d'accès GitHub : aucun serveur d'authentification à héberger.
+  auth_methods: [token]
+  commit_messages:
+    create: "Blog : nouveau billet {{slug}}"
+    update: "Blog : modification de {{slug}}"
+    delete: "Blog : suppression de {{slug}}"
+
+site_url: https://hchautard.github.io/grain-des-mots
+display_url: https://hchautard.github.io/grain-des-mots/
+app_title: Le Grain des Mots · espace des libraires (concept)
+
+# Les billets n'ont pas d'images : les couvertures sont dessinées par le site à partir du bloc « Livre ».
+media_folder: public/media
+public_folder: /media
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Billet
+    description: Coups de cœur du comité de lectrices, rencontres et évènements.
+    folder: content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    view_groups:
+      - label: Rubrique
+        field: type
+    view_filters:
+      - label: Coups de cœur
+        field: type
+        pattern: coup-de-coeur
+      - label: Rencontres
+        field: type
+        pattern: rencontre
+      - label: Évènements
+        field: type
+        pattern: evenement
+    fields:
+      - name: title
+        label: Titre
+        widget: string
+        hint: Le titre du billet ; il donne aussi son adresse (karim-kattan-au-grain-des-mots).
+
+      - name: type
+        label: Rubrique
+        widget: select
+        options:
+          - { label: Coup de cœur, value: coup-de-coeur }
+          - { label: Rencontre, value: rencontre }
+          - { label: Évènement, value: evenement }
+
+      - name: date
+        label: Date de publication
+        widget: datetime
+        type: date
+        default: "{{now}}"
+
+      # Faux seulement pour les billets repris dont l'original ne donne pas de date.
+      - name: dateKnown
+        widget: hidden
+        default: true
+
+      - name: summary
+        label: Résumé
+        widget: text
+        hint: Une ou deux phrases, reprises dans les listes du site et le flux RSS.
+
+      - name: excerpt
+        label: Phrase mise en avant
+        widget: string
+        required: false
+        hint: Sans guillemets, le site ajoute « ». Elle apparaît sous le billet et, pour un coup de cœur, sur le petit mot glissé dans le livre à l'accueil.
+
+      - name: signature
+        label: Signature
+        widget: string
+        required: false
+        hint: Initiales de la lectrice ou du lecteur, pour un coup de cœur (par exemple C.D).
+
+      - name: event
+        label: Rencontre ou évènement
+        widget: object
+        required: false
+        hint: Obligatoire pour une rencontre ou un évènement.
+        fields:
+          - name: start
+            label: Date et heure
+            widget: datetime
+            input_timezone: Europe/Paris
+          - name: place
+            label: Lieu
+            widget: string
+            default: Le Grain des Mots
+          - name: address
+            label: Adresse
+            widget: string
+            required: false
+            default: 2 cours Gambetta, Montpellier
+          - name: host
+            label: Animée par
+            widget: string
+            required: false
+            hint: Le nom de la personne qui anime. Pour une lecture, écrire « Lecture par … ».
+          - name: practical
+            label: Infos pratiques
+            widget: text
+            required: false
+            hint: Tarif, réservation, accès.
+
+      - name: book
+        label: Livre
+        widget: object
+        required: false
+        hint: Obligatoire pour un coup de cœur. Le site dessine la couverture à partir de ces champs.
+        fields:
+          - { name: title, label: Titre, widget: string }
+          - { name: author, label: Auteur ou autrice, widget: string }
+          - { name: publisher, label: Éditeur, widget: string }
+          - name: jacket
+            label: Couverture
+            widget: object
+            fields:
+              - name: color
+                label: Couleur
+                widget: select
+                options:
+                  - { label: Vermillon, value: vermilion }
+                  - { label: Safran, value: saffron }
+                  - { label: Outremer, value: ultramarine }
+                  - { label: Menthe, value: mint }
+                  - { label: Enduit, value: stucco }
+              - name: layout
+                label: Mise en page
+                widget: select
+                options:
+                  - { label: "Titre en tête, barre d'encre", value: a }
+                  - { label: Titre centré dans un cadre, value: b }
+                  - { label: Titre le long du dos, value: c }
+                  - { label: Grand nom d'auteur et octogone, value: d }
+
+      - name: genres
+        label: Genres
+        widget: list
+        required: false
+        field: { name: genre, label: Genre, widget: string }
+
+      - name: countries
+        label: Pays
+        widget: list
+        required: false
+        field: { name: country, label: Pays, widget: string }
+
+      - name: source
+        label: Billet d'origine
+        widget: string
+        required: false
+        hint: Pour un billet repris de l'ancien blog des Amis. À laisser vide pour un nouveau billet.
+        pattern: ["^https://", "Une adresse complète, qui commence par https://"]
+
+      - name: body
+        label: Texte
+        widget: markdown
+        # Pas d'images dans le texte : le site n'en affiche pas (les couvertures sont dessinées).
+        editor_components: []

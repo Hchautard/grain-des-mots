@@ -23,6 +23,22 @@
   max-width: 40rem;
 }
 
+/* Lien du flux RSS sous l'intro du blog : l'icône ouvre la ligne et ne glisse pas comme une flèche. */
+.feed {
+  justify-self: start;
+  min-height: 1.75rem;
+  font-size: 1rem;
+}
+
+.feed svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.head .feed:hover svg {
+  transform: none;
+}
+
 .count {
   font-family: var(--sign);
   color: var(--on-wood-soft);

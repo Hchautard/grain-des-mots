@@ -28,13 +28,16 @@ jobs:
       - run: npm ci
       - run: npm run lint
 
+      - id: pages
+        uses: actions/configure-pages@v6
+
       - name: Build
         run: npm run build
         env:
           # Les pages de projet sont servies depuis https://<compte>.github.io/<dépôt>/
           BASE_PATH: /${{ github.event.repository.name }}
-
-      - uses: actions/configure-pages@v6
+          # Adresse absolue du site, pour les liens du flux RSS.
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
