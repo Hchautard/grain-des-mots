@@ -1,0 +1,130 @@
+/* Essayer une couverture : les champs du livre à gauche, qui restent à portée pendant qu'on fait défiler
+   les quatre mises en page ; sur téléphone, les champs en tête et chaque mise en page défile de côté. */
+
+.tryout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.fields {
+  position: sticky;
+  top: 2rem;
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--sign);
+}
+
+.fields legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-wood-soft);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.field input {
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  font: 400 1.05rem / 1.3 var(--read);
+  color: var(--on-wood);
+  caret-color: var(--saffron);
+  background: rgb(239 230 207 / 0.06);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--wood-line);
+  transition: box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+}
+
+.field input:hover {
+  box-shadow: inset 0 0 0 1px rgb(239 230 207 / 0.34);
+}
+
+.field input:focus {
+  background: rgb(239 230 207 / 0.1);
+}
+
+.field input::placeholder {
+  color: rgb(201 190 168 / 0.75);
+  font-style: italic;
+}
+
+.field input::selection {
+  background: var(--saffron);
+  color: var(--ink);
+}
+
+.layout + .layout {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+}
+
+.layout h2 {
+  margin-bottom: 1.1rem;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 500;
+}
+
+.covers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.covers li {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.color {
+  font-family: var(--sign);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--on-wood-soft);
+}
+
+@media (max-width: 60rem) {
+  .tryout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields {
+    position: static;
+    max-width: 30rem;
+  }
+}
+
+/* Cinq couvertures côte à côte deviennent trop petites pour juger un titre : elles défilent de côté,
+   jusqu'au bord de l'écran. */
+@media (max-width: 48rem) {
+  .covers {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(9.5rem, 42vw);
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+  .covers li {
+    scroll-snap-align: start;
+  }
+}

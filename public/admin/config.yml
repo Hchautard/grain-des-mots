@@ -103,6 +103,8 @@ collections:
           - name: jacket
             label: Couverture
             widget: object
+            # Lien relatif à /admin/ : il mène à la page du site, en ligne comme en local.
+            hint: "Pour voir les vingt couvertures avec votre titre avant de choisir : [Essayer une couverture](couvertures/)."
             fields:
               - name: color
                 label: Couleur

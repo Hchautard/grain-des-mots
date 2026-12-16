@@ -2,12 +2,14 @@
   "name": "grain-des-mots",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Concept de refonte non officiel du site de la librairie Le Grain des Mots (Montpellier) — projet portfolio.",
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/flatten-segments.mjs",
     "start": "npx serve out",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/*.test.ts\""
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

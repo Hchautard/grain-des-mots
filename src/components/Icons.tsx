@@ -56,6 +56,25 @@ export function CalendarAdd({ className }: IconProps) {
   );
 }
 
+/** S'abonner à l'agenda : la même page de calendrier, avec le signe du flux RSS dedans. */
+export function CalendarFeed({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4 7.5 5.5 6h13L20 7.5V20H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4M8 13.5a5 5 0 0 1 5 5M8 16a2.5 2.5 0 0 1 2.5 2.5" />
+      <path d="M7.75 17.75h1v1h-1z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Ouvre ou referme un volet : pointe vers le bas, tourne d'un demi-tour une fois ouvert. */
+export function Chevron({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M6.5 9.5 12 15l5.5-5.5" />
+    </svg>
+  );
+}
+
 export function Phone({ className }: IconProps) {
   return (
     <svg {...base} className={className}>

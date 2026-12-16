@@ -3,10 +3,15 @@ import { eventParts, type AgendaItem } from "@/lib/agenda";
 import Upcoming from "./Upcoming";
 import styles from "./EventList.module.css";
 
-type Props = { events: AgendaItem[]; headingLevel?: "h3" | "h2" };
+type Props = {
+  events: AgendaItem[];
+  /** L'instant d'Agenda : celui de la construction dans le HTML statique, celui du visiteur ensuite. */
+  now: number;
+  headingLevel?: "h3" | "h2";
+};
 
 /** Le programme : une ligne par rencontre, la date en tête. L'ordre est décidé par Agenda. */
-export default function EventList({ events, headingLevel: H = "h3" }: Props) {
+export default function EventList({ events, now, headingLevel: H = "h3" }: Props) {
   return (
     <ol className={styles.list}>
       {events.map((ev) => {
@@ -42,7 +47,7 @@ export default function EventList({ events, headingLevel: H = "h3" }: Props) {
             </div>
             <div className={styles.aside}>
               <span className={`${styles.hour} tabular`}>{d.hour}</span>
-              <Upcoming start={ev.start} />
+              <Upcoming start={ev.start} builtAt={now} />
             </div>
           </li>
         );

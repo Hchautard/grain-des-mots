@@ -1,22 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isUpcoming } from "@/lib/agenda";
 import styles from "./EventList.module.css";
 
-/** « À venir » ou « Passée », décidé à l'heure du visiteur, pas à celle de la construction du site. */
-export default function Upcoming({ start, tone = "wood" }: { start: string; tone?: "wood" | "stucco" }) {
-  const [state, setState] = useState<"upcoming" | "past" | null>(null);
-  useEffect(() => {
-    setState(new Date(start).getTime() > Date.now() ? "upcoming" : "past");
-  }, [start]);
-  if (!state) return null;
+type Props = {
+  start: string;
+  /** Instant de la construction : l'étiquette est dans le HTML statique, la ligne ne bouge pas au chargement. */
+  builtAt: number;
+  tone?: "wood" | "stucco";
+};
+
+/**
+ * « À venir » ou « Passée ». Écrite au build, puis refaite à l'heure du visiteur : le site est statique et
+ * peut rester des semaines sans être reconstruit. Seule une rencontre passée depuis la construction change.
+ */
+export default function Upcoming({ start, builtAt, tone = "wood" }: Props) {
+  const [now, setNow] = useState(builtAt);
+  useEffect(() => setNow(Date.now()), []);
+  const upcoming = isUpcoming(start, now);
   return (
     <span
-      className={`${styles.when} ${state === "upcoming" ? styles.upcoming : styles.past} ${
+      className={`${styles.when} ${upcoming ? styles.upcoming : styles.past} ${
         tone === "stucco" ? styles.onStucco : ""
       } bevel`}
     >
-      {state === "upcoming" ? "À venir" : "Passée"}
+      {upcoming ? "À venir" : "Passée"}
     </span>
   );
 }

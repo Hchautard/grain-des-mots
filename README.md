@@ -14,9 +14,10 @@ L'accueil est **la table des nouveautés vue d'en haut**. Les livres sont posés
 - **État en direct** : `src/lib/shop.ts` + `src/components/ShopStatus.tsx`. Quatre états : ouvert, ferme bientôt, ouvre à 14h, fermé. La semaine est affichée en sept cases identiques.
 - **Plan du quartier** (`/venir`) : `src/components/ShopMap.tsx`. Leaflet sur les tuiles OpenStreetMap, avec un seul repère : la librairie, dont les coordonnées sont celles de son nœud OSM (`SHOP.geo` dans `src/lib/shop.ts`). La molette ne zoome qu'après un clic sur le plan ; au doigt, la page défile et le plan se déplace à deux doigts.
 - **Table remplie par les billets** : `src/lib/table.ts`. Le livre 3D montre le dernier coup de cœur ; la pile de devant, le suivant qui a une phrase et une signature (le petit mot est posé dessus) ; les autres piles, les derniers billets qui présentent un livre. Un billet écrit dans l'espace des libraires arrive donc sur la table.
-- **Agenda** : `src/components/Agenda.tsx`. La prochaine rencontre en tête, puis les dernières passées ; l'ordre, comme les étiquettes « À venir » et « Passée », est refait à l'heure du visiteur, car le site statique peut rester des semaines sans être reconstruit. Quand rien n'est annoncé, l'agenda le dit. Une rencontre à venir propose « Ajouter à mon agenda » : un fichier iCalendar écrit au build (`/agenda/<billet>.ics`, `src/app/agenda/[file]/route.ts`).
+- **Agenda** : `src/components/Agenda.tsx`. La prochaine rencontre en tête, puis les dernières passées. L'ordre et les étiquettes « À venir » et « Passée » sont écrits au build, puis refaits à l'heure du visiteur, car le site statique peut rester des semaines sans être reconstruit. Quand rien n'est annoncé, l'agenda le dit. Une rencontre à venir propose « Ajouter à mon agenda » : un fichier iCalendar écrit au build (`/agenda/<billet>.ics`, `src/app/agenda/[file]/route.ts`).
+- **S'abonner à l'agenda** : `/agenda.ics` (`src/app/agenda.ics/route.ts`) regroupe toutes les rencontres. Une application d'agenda abonnée le relit d'elle-même, à son rythme (Google environ une fois par jour ; le fichier suggère une demi-journée) : une rencontre publiée depuis l'espace des libraires y apparaît sans rien faire de plus. Aucun lien ne marche partout, d'où trois chemins sous « Être prévenu » (`src/components/SubscribeAgenda.tsx`) : l'adresse d'abonnement de Google Agenda, `webcal://` pour Calendrier d'Apple et Outlook, et l'adresse à copier. Le nom de l'agenda, « Rencontres · Le Grain des Mots (concept) », dit qu'il n'est pas celui de la librairie. Les deux sortes de fichiers sont écrites par `src/lib/ical.ts`.
 - **Aperçus de partage et icônes** : `src/og/draw.tsx` dessine au build l'image d'aperçu du site (`/og.png`) et celle de chaque billet (`/blog/<billet>/og.png` : la couverture dessinée, le titre, la date ou l'auteur), l'icône d'onglet et celle d'écran d'accueil. Chaque image porte la mention « Concept de refonte non officiel ». Ce sont des routes nommées en `.png` plutôt que `opengraph-image.tsx` : en export statique, Next écrirait des fichiers sans extension et l'icône sans le préfixe `/grain-des-mots`.
-- **Espace des libraires** (`/admin/`) : [Sveltia CMS](https://sveltiacms.app/) dans `public/admin/`. Un formulaire en français pour écrire les billets sans toucher au code ; chaque enregistrement devient un commit sur le dépôt, que le déploiement publie. Voir « Écrire un billet ».
+- **Espace des libraires** (`/admin/`) : [Sveltia CMS](https://sveltiacms.app/) dans `public/admin/`. Un formulaire en français pour écrire les billets sans toucher au code ; chaque enregistrement devient un commit sur le dépôt, que le déploiement publie. Voir « Écrire un billet ». À côté, **Essayer une couverture** (`/admin/couvertures/`, `src/components/CoverTryout.tsx`) dessine les vingt couvertures possibles avec le titre, l'auteur et l'éditeur tapés, avec le composant du site et les noms du formulaire. L'indication du champ « Couverture » y mène.
 - **Flux RSS** : `/blog/rss.xml`, produit au build par `src/app/blog/rss.xml/route.ts` et annoncé dans l'en-tête de chaque page. Chaque billet y est complet : rendez-vous, livre, texte.
 - **Typographie** : Chakra Petch, grotesque aux angles coupés, proche de l'enseigne peinte. Spectral (Production Type, Paris) pour la lecture.
 
@@ -27,13 +28,27 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # export statique dans out/
 npx serve out      # servir l'export
+npm test           # tests (Node 22, sans dépendance)
 ```
+
+### Tests
+
+`tests/*.test.ts`, avec l'outil de test intégré à Node, qui lit le TypeScript directement (aucune dépendance à installer). Ils couvrent ce qui décide de ce qui est publié et où :
+
+- **Billets** (`src/lib/posts.ts`) : billets complets ou refusés, avec le message qui nomme le champ ; blocs laissés vides par l'espace des libraires ; dates écrites sans guillemets ramenées à l'heure de Paris, en hiver et en été ; adresses des genres, pays et éditeurs ; et tous les billets du dépôt.
+- **Agenda** (`src/lib/agenda.ts`) : ordre des rencontres, fenêtre de l'accueil, dates en français à l'heure de Paris.
+- **Table** (`src/lib/table.ts`) : quel billet va sur quelle pile, le petit mot sur son propre livre, les couleurs des livres du dessous.
+- **iCalendar** (`src/lib/ical.ts`) : échappement, heure UTC, lignes pliées à 75 octets sans couper un caractère, fins de ligne CRLF, nom de l'agenda auquel on s'abonne.
+- **Horaires** (`src/lib/shop.ts`) : les quatre états de la boutique, le dimanche, l'heure d'été, le fuseau du visiteur.
+- **Couvertures** (`src/lib/jacket.ts`) : taille des titres longs ; noms des couleurs et des mises en page identiques à ceux de `public/admin/config.yml`.
+
+Les tests importent les modules avec leur extension (`../src/lib/agenda.ts`), comme Node l'exige : d'où `allowImportingTsExtensions` dans `tsconfig.json` et `"type": "module"` dans `package.json`. Pour la même raison, les modules de `src/lib/` testés n'importent entre eux que des types.
 
 `npm run build` enchaîne `scripts/flatten-segments.mjs`. Next 16 exporte ses fichiers de préchargement en sous-dossiers alors que le navigateur les demande à plat ; le script ajoute les copies à plat pour qu'un hébergement statique (Netlify, GitHub Pages…) les serve.
 
 ### Déploiement
 
-Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui vérifie les types, construit l'export et le publie sur GitHub Pages. Comme le site y est servi sous `/grain-des-mots/`, la CI passe `BASE_PATH=/grain-des-mots` à `next.config.ts`, et `SITE_URL` (l'adresse complète, fournie par `actions/configure-pages`) au flux RSS. En local, rien à régler : le flux pointe vers le site en ligne. Pour reproduire le build de la CI sous Git Bash : `MSYS_NO_PATHCONV=1 BASE_PATH=/grain-des-mots npm run build`.
+Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui vérifie les types, lance les tests, construit l'export et le publie sur GitHub Pages. Un test qui échoue arrête le déploiement : le site en ligne garde sa version précédente. Comme le site y est servi sous `/grain-des-mots/`, la CI passe `BASE_PATH=/grain-des-mots` à `next.config.ts`, et `SITE_URL` (l'adresse complète, fournie par `actions/configure-pages`) au flux RSS. En local, rien à régler : le flux pointe vers le site en ligne. Pour reproduire le build de la CI sous Git Bash : `MSYS_NO_PATHCONV=1 BASE_PATH=/grain-des-mots npm run build`.
 
 Les pages portent `noindex` : le concept ne doit pas apparaître dans les moteurs de recherche à la place du vrai site de la librairie.
 
@@ -49,7 +64,7 @@ Un coup de cœur a besoin d'un livre, une rencontre ou un évènement d'une date
 
 1. Créer un jeton d'accès GitHub à granularité fine (*fine-grained token*), limité au dépôt `grain-des-mots`, avec la permission **Contents : Read and write**. L'écran de connexion propose un lien vers GitHub avec ces permissions déjà cochées.
 2. Ouvrir https://hchautard.github.io/grain-des-mots/admin/, choisir « Se connecter avec un jeton d'accès » et coller le jeton. Il reste enregistré dans ce navigateur.
-3. Choisir la rubrique (Coups de cœur, Rencontres ou Évènements), puis « Nouveau », remplir le formulaire, « Enregistrer ». Le billet est en ligne une à deux minutes plus tard, le temps du déploiement.
+3. Choisir la rubrique (Coups de cœur, Rencontres ou Évènements), puis « Nouveau », remplir le formulaire, « Enregistrer ». Le billet est en ligne une à deux minutes plus tard, le temps du déploiement. Pour choisir la couverture, le lien « Essayer une couverture » sous le champ « Couverture » ouvre, dans un nouvel onglet, les vingt possibilités dessinées avec le titre du livre.
 
 Chaque rubrique a son formulaire, avec ses champs obligatoires ; toutes écrivent dans `content/blog/`. La rubrique d'un billet se choisit à sa création : pour la changer ensuite, modifier `type:` dans le fichier.
 
@@ -93,7 +108,7 @@ countries: [Palestine]
 ---
 ```
 
-Les genres, pays et éditeurs créent automatiquement leurs pages (`/blog/par/genre/roman/`, `/blog/par/editeur/gallimard/`…).
+Les genres, pays et éditeurs créent automatiquement leurs pages (`/blog/par/genre/roman/`, `/blog/par/editeur/gallimard/`…). Les accents tombent et les ligatures sont traduites, comme dans les adresses des billets : « Œuvres complètes » donne `oeuvres-completes`.
 
 ## Contenu et droits
 

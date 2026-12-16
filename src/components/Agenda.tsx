@@ -36,7 +36,7 @@ export default function Agenda({ events, builtAt, limit, headingLevel, pastNote 
           {pastNote && past.length > 0 && <span className={styles.noneMore}>{pastNote}</span>}
         </p>
       )}
-      <EventList events={shown} headingLevel={headingLevel} />
+      <EventList events={shown} now={now} headingLevel={headingLevel} />
     </>
   );
 }

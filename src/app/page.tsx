@@ -7,6 +7,7 @@ import BookStage from "@/components/book/BookStage";
 import Jacket from "@/components/Jacket";
 import Slip from "@/components/Slip";
 import Agenda from "@/components/Agenda";
+import SubscribeAgenda from "@/components/SubscribeAgenda";
 import AssociationPanel from "@/components/AssociationPanel";
 import VisitPanel from "@/components/VisitPanel";
 import { ArrowRight, Phone } from "@/components/Icons";
@@ -14,6 +15,7 @@ import { agendaWindow, toAgendaItem } from "@/lib/agenda";
 import { getAllPosts, TYPE_LABELS, type Post } from "@/lib/posts";
 import { fillTable, TABLE_SLOTS, underColors, type TableSlot } from "@/lib/table";
 import { SHOP } from "@/lib/shop";
+import { AGENDA_PATH, AGENDA_WEBCAL, SITE_URL } from "@/lib/site";
 import s from "./home.module.css";
 
 /** L'instant de la construction : le site est statique, le navigateur refait l'agenda à son heure. */
@@ -194,6 +196,7 @@ export default function Home() {
                 Être prévenu des prochaines rencontres
                 <ArrowRight />
               </a>
+              <SubscribeAgenda url={`${SITE_URL}${AGENDA_PATH}`} webcal={AGENDA_WEBCAL} />
 
               <div className={s.yearly}>
                 <h3>Chaque année</h3>

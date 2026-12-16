@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import Agenda from "@/components/Agenda";
+import SubscribeAgenda from "@/components/SubscribeAgenda";
 import { ArrowRight } from "@/components/Icons";
 import { toAgendaItem } from "@/lib/agenda";
 import { getAllPosts } from "@/lib/posts";
 import { SHOP } from "@/lib/shop";
+import { AGENDA_PATH, AGENDA_WEBCAL, SITE_URL } from "@/lib/site";
 import s from "../pages.module.css";
 
 export const metadata: Metadata = {
@@ -48,6 +50,7 @@ export default function Rencontres() {
               <ArrowRight />
             </a>
           </div>
+          <SubscribeAgenda url={`${SITE_URL}${AGENDA_PATH}`} webcal={AGENDA_WEBCAL} />
         </header>
 
         <Agenda events={events} builtAt={BUILT_AT} headingLevel="h2" />

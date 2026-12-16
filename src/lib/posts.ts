@@ -67,6 +67,12 @@ export function slugify(value: string): string {
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
+    // Les ligatures et ø n'ont pas d'accent à retirer : sans traduction, « Œuvres » deviendrait « uvres ».
+    // Même règle que les adresses des billets écrites par l'espace des libraires.
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/ß/g, "ss")
     .replace(/['’]/g, "-")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
@@ -131,8 +137,11 @@ function filled(value: Record<string, unknown> | undefined): boolean {
   return Boolean(value && Object.values(value).some((v) => (record(v) ? filled(record(v)) : text(v))));
 }
 
-/** Lit un billet et liste ce qui manque, avec les noms des champs de l'espace des libraires. */
-function readPost(file: string, raw: string): { post?: Post; problems: string[] } {
+/**
+ * Lit un billet et liste ce qui manque, avec les noms des champs de l'espace des libraires.
+ * Exportée pour les tests (tests/posts.test.ts) : le site passe par getAllPosts.
+ */
+export function readPost(file: string, raw: string): { post?: Post; problems: string[] } {
   const { data, content } = matter(raw);
   const problems: string[] = [];
   const need = <T,>(value: T | undefined, label: string): T => {

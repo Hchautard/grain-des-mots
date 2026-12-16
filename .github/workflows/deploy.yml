@@ -27,6 +27,8 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
+      # Vérification des billets, agenda, table, fichiers .ics, horaires : un test qui échoue arrête le déploiement.
+      - run: npm test
 
       - id: pages
         uses: actions/configure-pages@v6

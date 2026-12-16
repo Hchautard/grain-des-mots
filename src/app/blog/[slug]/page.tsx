@@ -15,7 +15,7 @@ import NewTab from "@/components/NewTab";
 
 type Params = { slug: string };
 
-/** L'instant de la construction : le lien vers l'agenda n'est écrit que pour une rencontre encore à venir. */
+/** L'instant de la construction : l'étiquette « À venir » et le lien vers l'agenda sont écrits à cette heure. */
 const BUILT_AT = Date.now();
 
 export function generateStaticParams(): Params[] {
@@ -104,7 +104,7 @@ export default async function Article({ params }: { params: Promise<Params> }) {
                         <span>
                           {ev.weekday} {ev.day} {ev.month} {ev.year}, {ev.hour}
                         </span>
-                        <Upcoming start={post.event.start} tone="stucco" />
+                        <Upcoming start={post.event.start} builtAt={BUILT_AT} tone="stucco" />
                       </dd>
                       <AddToCalendar
                         className={s.addCal}
