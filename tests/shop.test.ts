@@ -76,7 +76,7 @@ test("Noël un vendredi : ni ouvert ni fermé, jusqu'à l'heure habituelle de fe
   const morning = at("2026-12-25T11:00:00+01:00");
   assert.equal(morning.kind, "holiday");
   assert.equal(morning.label, "Jour férié");
-  assert.equal(morning.detail, "Noël : appelez avant de venir");
+  assert.equal(morning.detail, "appelez avant de venir");
   assert.equal(morning.dayIndex, 4);
   assert.equal(at("2026-12-25T08:00:00+01:00").kind, "holiday");
   // Après 19h, la librairie serait fermée de toute façon : on annonce le lendemain, un samedi ordinaire.
@@ -88,13 +88,13 @@ test("Noël un vendredi : ni ouvert ni fermé, jusqu'à l'heure habituelle de fe
 test("la veille d'un férié : le lendemain n'est pas promis", () => {
   const state = at("2026-12-24T19:30:00+01:00");
   assert.equal(state.kind, "closed");
-  assert.equal(state.detail, "demain, jour férié : appelez avant de venir");
+  assert.equal(state.detail, "demain férié, à confirmer");
   assert.equal(at("2026-12-24T15:00:00+01:00").kind, "open");
 });
 
 test("samedi soir avant le lundi de Pâques : le lundi n'est pas promis", () => {
   // Lundi de Pâques 2027 : 29 mars (heure d'été depuis le 28).
-  assert.equal(at("2027-03-27T20:00:00+01:00").detail, "lundi, jour férié : appelez avant de venir");
+  assert.equal(at("2027-03-27T20:00:00+01:00").detail, "lundi férié, à confirmer");
   assert.equal(at("2027-03-29T15:00:00+02:00").kind, "holiday");
 });
 

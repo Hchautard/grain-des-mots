@@ -174,9 +174,9 @@ export function getShopState(date: Date): ShopState {
   const { dayIndex, minutes } = clock;
   const today = WEEK[dayIndex].span;
 
-  const holiday = today && minutes < today.close && holidayIn(clock, 0);
-  if (holiday) {
-    return { kind: "holiday", label: "Jour férié", detail: `${holiday} : appelez avant de venir`, dayIndex };
+  // Textes courts, à la mesure des états ordinaires : la ligne garde sa hauteur au chargement (ShopStatus.module.css).
+  if (today && minutes < today.close && holidayIn(clock, 0)) {
+    return { kind: "holiday", label: "Jour férié", detail: "appelez avant de venir", dayIndex };
   }
 
   if (today && minutes >= today.open && minutes < today.close) {
@@ -208,7 +208,7 @@ export function getShopState(date: Date): ShopState {
   const next = nextOpening(dayIndex);
   const when = next.offset === 1 ? "demain" : WEEK[next.day].long;
   if (holidayIn(clock, next.offset)) {
-    return { kind: "closed", label: "Fermé", detail: `${when}, jour férié : appelez avant de venir`, dayIndex };
+    return { kind: "closed", label: "Fermé", detail: `${when} férié, à confirmer`, dayIndex };
   }
   return {
     kind: "closed",

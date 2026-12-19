@@ -18,7 +18,7 @@
 /* L'état n'est connu qu'une fois la page chargée : la ligne ne doit pas changer de hauteur à ce moment-là.
    Les états ordinaires tiennent en 18,6 em (« Ouvre à 14h » et son détail, le plus long) : au-dessous de
    19 em, l'étiquette et le détail vont toujours sur deux lignes, attente comprise ; au-dessus, toujours sur une.
-   Les jours fériés, plus longs, peuvent encore passer à la ligne. */
+   Tout nouveau texte d'état doit tenir dans ces mesures : 18,6 em la ligne, 11 em le détail seul. */
 @container (max-width: 19em) {
   .detail {
     flex-basis: 100%;

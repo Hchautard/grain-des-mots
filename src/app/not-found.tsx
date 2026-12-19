@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import { ArrowRight } from "@/components/Icons";
 import s from "./pages.module.css";
+
+// Sans titre propre, l'onglet et les lecteurs d'écran annonceraient l'accueil sur une adresse inconnue.
+export const metadata: Metadata = { title: "Page introuvable" };
 
 export default function NotFound() {
   return (
