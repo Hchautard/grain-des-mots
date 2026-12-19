@@ -69,6 +69,15 @@
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
+/* Jour férié : horaires non publiés, ni ouvert ni fermé. Aucun fond, un contour en tirets. */
+.holiday {
+  outline: 1.5px dashed currentColor;
+  outline-offset: -1.5px;
+}
+.holiday::before {
+  box-shadow: inset 0 0 0 1.75px currentColor;
+}
+
 .pending {
   box-shadow: inset 0 0 0 1.5px rgb(21 18 15 / 0.35);
 }

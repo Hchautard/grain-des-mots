@@ -1,7 +1,9 @@
 import { ASSOCIATION } from "@/lib/shop";
-import { ExternalArrow } from "./Icons";
-import NewTab from "./NewTab";
+import Membership from "./Membership";
 import styles from "./AssociationPanel.module.css";
+
+/** Instant de la construction, pour l'année de l'adhésion dans le HTML statique. */
+const BUILT_AT = Date.now();
 
 const ACTIVITIES = [
   "des rencontres avec des auteurs et des éditeurs autour des nouvelles parutions",
@@ -42,18 +44,7 @@ export default function AssociationPanel({ headingId, as: H = "h2" }: { headingI
       </div>
 
       <div className={styles.join}>
-        <Sub className={styles.joinHead}>Adhérer en {ASSOCIATION.year}</Sub>
-        <p className={`${styles.fee} tabular`}>
-          {ASSOCIATION.fee}
-          <span>
-            ou {ASSOCIATION.reducedFee} pour les {ASSOCIATION.reducedFor}
-          </span>
-        </p>
-        <a className="btn bevel" href={ASSOCIATION.helloAsso} target="_blank" rel="noopener">
-          Adhérer en ligne sur HelloAsso
-          <NewTab />
-          <ExternalArrow />
-        </a>
+        <Membership builtAt={BUILT_AT} heading={Sub} />
         <p className={styles.paper}>
           Ou déposez le bulletin d&apos;adhésion à la librairie, avec votre règlement. Le siège de
           l&apos;association est à la librairie.

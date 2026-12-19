@@ -34,8 +34,11 @@ export const ASSOCIATION = {
   reducedFee: "5 €",
   reducedFor: "chômeurs et étudiants",
   year: 2026,
+  /** Formulaire d'adhésion de `year`. */
   helloAsso:
     "https://www.helloasso.com/associations/les-amis-du-grain-des-mots/adhesions/adhesions-2026",
+  /** Page de l'association sur HelloAsso : elle liste les formulaires ouverts, quelle que soit l'année. */
+  helloAssoPage: "https://www.helloasso.com/associations/les-amis-du-grain-des-mots",
   oldBlog: "https://lesamisdugraindesmots.fr/",
 } as const;
 
@@ -63,7 +66,53 @@ export function formatSpan(span: Span): string {
   return span ? `${formatHour(span.open)} – ${formatHour(span.close)}` : "fermé";
 }
 
-export type ShopStateKind = "open" | "closing-soon" | "opens-later" | "closed";
+/** Dimanche de Pâques du calendrier grégorien (algorithme anonyme dit de Meeus, Jones et Butcher). */
+export function easterSunday(year: number): { month: number; day: number } {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return { month, day };
+}
+
+const FIXED_HOLIDAYS: Record<string, string> = {
+  "1-1": "Jour de l'an",
+  "5-1": "Fête du Travail",
+  "5-8": "Victoire 1945",
+  "7-14": "Fête nationale",
+  "8-15": "Assomption",
+  "11-1": "Toussaint",
+  "11-11": "Armistice",
+  "12-25": "Noël",
+};
+
+/** Jours après Pâques des fériés mobiles. */
+const EASTER_HOLIDAYS: [number, string][] = [
+  [1, "Lundi de Pâques"],
+  [39, "Ascension"],
+  [50, "Lundi de Pentecôte"],
+];
+
+/** Nom du jour férié national (Code du travail, art. L3133-1) tombant à cette date, ou null. Mois de 1 à 12. */
+export function publicHoliday(year: number, month: number, day: number): string | null {
+  const fixed = FIXED_HOLIDAYS[`${month}-${day}`];
+  if (fixed) return fixed;
+  const easter = easterSunday(year);
+  const offset = (Date.UTC(year, month - 1, day) - Date.UTC(year, easter.month - 1, easter.day)) / 86_400_000;
+  return EASTER_HOLIDAYS.find(([after]) => after === offset)?.[1] ?? null;
+}
+
+export type ShopStateKind = "open" | "closing-soon" | "opens-later" | "closed" | "holiday";
 
 export type ShopState = {
   kind: ShopStateKind;
@@ -78,10 +127,13 @@ export type ShopState = {
 const CLOSING_SOON_MINUTES = 45;
 
 /** Lit le jour et l'heure à Paris, quel que soit le fuseau du visiteur. */
-export function parisClock(date: Date): { dayIndex: number; minutes: number } {
+export function parisClock(date: Date): { dayIndex: number; minutes: number; year: number; month: number; day: number } {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Paris",
     weekday: "short",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
@@ -91,7 +143,16 @@ export function parisClock(date: Date): { dayIndex: number; minutes: number } {
   return {
     dayIndex: weekday < 0 ? 0 : weekday,
     minutes: Number(get("hour")) * 60 + Number(get("minute")),
+    year: Number(get("year")),
+    month: Number(get("month")),
+    day: Number(get("day")),
   };
+}
+
+/** Le jour férié, s'il y en a un, à tant de jours de la date donnée (heure de Paris). */
+function holidayIn(clock: { year: number; month: number; day: number }, offset: number): string | null {
+  const d = new Date(Date.UTC(clock.year, clock.month - 1, clock.day + offset));
+  return publicHoliday(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
 }
 
 function nextOpening(fromDay: number): { day: number; offset: number } {
@@ -102,9 +163,19 @@ function nextOpening(fromDay: number): { day: number; offset: number } {
   return { day: fromDay, offset: 7 };
 }
 
+/**
+ * Les jours fériés, la librairie n'a pas publié ses horaires : jusqu'à l'heure habituelle de fermeture,
+ * le site ne dit ni ouvert ni fermé. Un férié qui tombe un dimanche ne change rien.
+ */
 export function getShopState(date: Date): ShopState {
-  const { dayIndex, minutes } = parisClock(date);
+  const clock = parisClock(date);
+  const { dayIndex, minutes } = clock;
   const today = WEEK[dayIndex].span;
+
+  const holiday = today && minutes < today.close && holidayIn(clock, 0);
+  if (holiday) {
+    return { kind: "holiday", label: "Jour férié", detail: `${holiday} : appelez avant de venir`, dayIndex };
+  }
 
   if (today && minutes >= today.open && minutes < today.close) {
     if (today.close - minutes <= CLOSING_SOON_MINUTES) {
@@ -134,10 +205,25 @@ export function getShopState(date: Date): ShopState {
 
   const next = nextOpening(dayIndex);
   const when = next.offset === 1 ? "demain" : WEEK[next.day].long;
+  if (holidayIn(clock, next.offset)) {
+    return { kind: "closed", label: "Fermé", detail: `${when}, jour férié : appelez avant de venir`, dayIndex };
+  }
   return {
     kind: "closed",
     label: "Fermé",
     detail: `réouvre ${when} à ${formatHour(WEEK[next.day].span!.open)}`,
     dayIndex,
   };
+}
+
+/**
+ * L'adhésion à afficher à cette date. Tant que l'année des tarifs court, son formulaire. Ensuite, le site
+ * ne connaît pas encore les nouveaux tarifs : le titre suit l'année en cours, les tarifs sont donnés pour
+ * ceux de `ASSOCIATION.year`, et le lien mène à la page de l'association plutôt qu'au formulaire clos.
+ */
+export function membershipAt(date: Date): { year: number; current: boolean; href: string } {
+  const year = parisClock(date).year;
+  return year <= ASSOCIATION.year
+    ? { year: ASSOCIATION.year, current: true, href: ASSOCIATION.helloAsso }
+    : { year, current: false, href: ASSOCIATION.helloAssoPage };
 }

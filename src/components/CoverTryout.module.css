@@ -127,4 +127,8 @@
   .covers li {
     scroll-snap-align: start;
   }
+  /* La rangée va jusqu'au bord de l'écran : le contour de focus passe à l'intérieur pour rester entier. */
+  .covers:focus-visible {
+    outline-offset: -2px;
+  }
 }

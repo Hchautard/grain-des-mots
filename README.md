@@ -39,7 +39,7 @@ npm test           # tests (Node 22, sans dépendance)
 - **Agenda** (`src/lib/agenda.ts`) : ordre des rencontres, fenêtre de l'accueil, dates en français à l'heure de Paris.
 - **Table** (`src/lib/table.ts`) : quel billet va sur quelle pile, le petit mot sur son propre livre, les couleurs des livres du dessous.
 - **iCalendar** (`src/lib/ical.ts`) : échappement, heure UTC, lignes pliées à 75 octets sans couper un caractère, fins de ligne CRLF, nom de l'agenda auquel on s'abonne.
-- **Horaires** (`src/lib/shop.ts`) : les quatre états de la boutique, le dimanche, l'heure d'été, le fuseau du visiteur.
+- **Horaires et adhésion** (`src/lib/shop.ts`) : les états de la boutique, le dimanche, les onze jours fériés (Pâques et les fêtes qui en dépendent comprises), l'heure d'été, le fuseau du visiteur ; l'année de l'adhésion au passage du 1er janvier.
 - **Couvertures** (`src/lib/jacket.ts`) : taille des titres longs ; noms des couleurs et des mises en page identiques à ceux de `public/admin/config.yml`.
 
 Les tests importent les modules avec leur extension (`../src/lib/agenda.ts`), comme Node l'exige : d'où `allowImportingTsExtensions` dans `tsconfig.json` et `"type": "module"` dans `package.json`. Pour la même raison, les modules de `src/lib/` testés n'importent entre eux que des types.
@@ -82,6 +82,12 @@ Seuls les comptes qui ont le droit d'écrire sur le dépôt peuvent publier. La 
 
 **En local, sans connexion** : `npm run dev`, puis http://localhost:3000/admin/index.html dans Chrome ou Edge, « Travailler avec un dépôt local », et choisir le dossier du projet. Les billets sont écrits directement sur le disque, sans commit.
 
+**Mettre à jour l'espace des libraires.** `public/admin/index.html` charge une version précise de Sveltia CMS, avec l'empreinte du fichier (`integrity`) : le navigateur refuse un fichier qui ne correspond pas. La page détient le jeton GitHub, et Sveltia publie presque chaque jour : une nouvelle version n'y entre qu'après avoir été essayée. Pour changer de version :
+
+1. Choisir la version sur https://www.npmjs.com/package/@sveltia/cms?activeTab=versions, de préférence publiée depuis quelques jours.
+2. Calculer son empreinte : `curl -s https://unpkg.com/@sveltia/cms@<version>/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A` (sous Windows, si curl refuse le certificat, ajouter `--ssl-no-revoke`).
+3. Remplacer le numéro de version dans l'adresse et l'empreinte après `sha384-`, puis essayer l'espace des libraires en local avant de publier.
+
 ### À la main
 
 ```yaml
@@ -112,7 +118,8 @@ Les genres, pays et éditeurs créent automatiquement leurs pages (`/blog/par/ge
 
 ## Contenu et droits
 
-- Horaires, adresse, téléphone, adhésion et billets viennent des sites publics de la librairie et de l'association (relevés le 14 décembre 2026). Le dimanche n'y figure pas : il est affiché fermé, à confirmer.
+- Horaires, adresse, téléphone, adhésion et billets viennent des sites publics de la librairie et de l'association (relevés le 14 décembre 2026). Le dimanche n'y figure pas : il est affiché fermé, à confirmer. Les horaires des jours fériés ne sont pas publiés : ces jours-là, le site ne dit ni ouvert ni fermé et invite à appeler.
+- Les tarifs d'adhésion sont ceux de 2026 (`ASSOCIATION` dans `src/lib/shop.ts`). À partir du 1er janvier 2027, le site les donne pour ce qu'ils sont, « à confirmer », et le bouton mène à la page HelloAsso de l'association plutôt qu'au formulaire 2026. Quand l'association publie les nouveaux tarifs : changer `year`, `fee`, `reducedFee` et `helloAsso`.
 - Les textes des billets repris sont réécrits pour la démonstration. Chacun renvoie à l'original.
 - Les couvertures sont redessinées : ce ne sont pas celles des éditeurs.
 - Chakra Petch est incluse en TTF dans `src/og/fonts/` pour dessiner les images d'aperçu, sous licence SIL Open Font License (`src/og/fonts/OFL.txt`).
