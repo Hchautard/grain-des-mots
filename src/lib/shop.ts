@@ -30,13 +30,15 @@ export const ASSOCIATION = {
   name: "Les Amis du Grain des Mots",
   since: "l'été 2008",
   members: "une cinquantaine d'adhérents",
+  // Formulaire HelloAsso « Adhésions 2027 », relevé le 19 décembre 2026 : valable du 15 octobre 2026
+  // au 31 décembre 2027 ; tarif normal 20 €, réduit 5 € (étudiants et demandeurs d'emploi).
   fee: "20 €",
   reducedFee: "5 €",
-  reducedFor: "chômeurs et étudiants",
-  year: 2026,
+  reducedFor: "étudiants et demandeurs d'emploi",
+  year: 2027,
   /** Formulaire d'adhésion de `year`. */
   helloAsso:
-    "https://www.helloasso.com/associations/les-amis-du-grain-des-mots/adhesions/adhesions-2026",
+    "https://www.helloasso.com/associations/les-amis-du-grain-des-mots/adhesions/adhesions-2027",
   /** Page de l'association sur HelloAsso : elle liste les formulaires ouverts, quelle que soit l'année. */
   helloAssoPage: "https://www.helloasso.com/associations/les-amis-du-grain-des-mots",
   oldBlog: "https://lesamisdugraindesmots.fr/",

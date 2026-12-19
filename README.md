@@ -120,7 +120,7 @@ Les genres, pays et éditeurs créent automatiquement leurs pages (`/blog/par/ge
 ## Contenu et droits
 
 - Horaires, adresse, téléphone, adhésion et billets viennent des sites publics de la librairie et de l'association (relevés le 14 décembre 2026). Le dimanche n'y figure pas : il est affiché fermé, à confirmer. Les horaires des jours fériés ne sont pas publiés : ces jours-là, le site ne dit ni ouvert ni fermé et invite à appeler.
-- Les tarifs d'adhésion sont ceux de 2026 (`ASSOCIATION` dans `src/lib/shop.ts`). À partir du 1er janvier 2027, le site les donne pour ce qu'ils sont, « à confirmer », et le bouton mène à la page HelloAsso de l'association plutôt qu'au formulaire 2026. Quand l'association publie les nouveaux tarifs : changer `year`, `fee`, `reducedFee` et `helloAsso`.
+- Les tarifs d'adhésion sont ceux du formulaire HelloAsso « Adhésions 2027 », valable du 15 octobre 2026 au 31 décembre 2027 (relevé le 19 décembre 2026 ; `ASSOCIATION` dans `src/lib/shop.ts`). À partir du 1er janvier 2028, le site les donne pour ce qu'ils sont, « à confirmer », et le bouton mène à la page HelloAsso de l'association plutôt qu'au formulaire 2027. Quand l'association ouvre le formulaire suivant (il apparaît sur sa page HelloAsso) : changer `year`, `fee`, `reducedFee`, `reducedFor` et `helloAsso`.
 - Les textes des billets repris sont réécrits pour la démonstration. Chacun renvoie à l'original.
 - Les couvertures sont redessinées : ce ne sont pas celles des éditeurs.
 - Chakra Petch est incluse en TTF dans `src/og/fonts/` pour dessiner les images d'aperçu, sous licence SIL Open Font License (`src/og/fonts/OFL.txt`).

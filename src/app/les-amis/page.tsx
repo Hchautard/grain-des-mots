@@ -5,10 +5,11 @@ import AssociationPanel from "@/components/AssociationPanel";
 import { ArrowRight, ExternalArrow } from "@/components/Icons";
 import s from "../pages.module.css";
 import NewTab from "@/components/NewTab";
+import { ASSOCIATION } from "@/lib/shop";
 
 export const metadata: Metadata = {
   title: "Les Amis du Grain des Mots",
-  description: "L'association de lecteurs qui soutient la librairie depuis 2008. Adhésion 2026 : 20 €.",
+  description: `L'association de lecteurs qui soutient la librairie depuis 2008. Adhésion ${ASSOCIATION.year} : ${ASSOCIATION.fee}.`,
 };
 
 export default function LesAmis() {
