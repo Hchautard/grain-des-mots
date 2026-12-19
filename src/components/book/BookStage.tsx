@@ -48,6 +48,8 @@ export default function BookStage({ book, className }: { book: FeaturedBook; cla
         setStatus("fallback");
         return;
       }
+      // Le contexte d'essai ne sert plus : le navigateur n'en garde qu'un nombre limité.
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
 
       const sign = chakra.style.fontFamily;
       const read = spectral.style.fontFamily;
@@ -63,17 +65,26 @@ export default function BookStage({ book, className }: { book: FeaturedBook; cla
       const { createBookScene } = await import("./createBookScene");
       if (disposed) return;
       try {
-        const scene = createBookScene({
-          canvas,
-          container,
-          reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          fonts: { sign, read },
-          book,
-        });
+        // Construite par étapes : la page reste réactive pendant ce temps (voir createBookScene).
+        const scene = await createBookScene(
+          {
+            canvas,
+            container,
+            reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            fonts: { sign, read },
+            book,
+          },
+          () => disposed,
+        );
+        if (disposed) {
+          scene.dispose();
+          return;
+        }
         dispose = scene.dispose;
         setStatus("ready");
       } catch {
-        setStatus("fallback");
+        // Abandonnée parce que le visiteur est parti : la scène s'est déjà libérée, il n'y a rien à afficher.
+        if (!disposed) setStatus("fallback");
       }
     }
 

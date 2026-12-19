@@ -26,6 +26,15 @@ export type BookSceneOptions = {
 
 export type BookScene = { dispose: () => void };
 
+/** La scène a été abandonnée en cours de construction (le visiteur a quitté la page) ; tout est déjà libéré. */
+export class BookSceneCancelled extends Error {}
+
+/** Rend la main au navigateur : un tap, un défilement ou une saisie passe avant l'étape suivante. */
+function yieldToMain(): Promise<void> {
+  const scheduler = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  return scheduler?.yield ? scheduler.yield() : new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 const COLORS = {
   cloth: "#2e4bc6",
   clothDeep: "#22389a",
@@ -316,7 +325,15 @@ function drawEdges() {
   return c;
 }
 
-export function createBookScene({ canvas, container, reducedMotion, fonts, book: featured }: BookSceneOptions): BookScene {
+/**
+ * Construit la scène par petites étapes, en rendant la main entre chacune : sur un téléphone moyen, tout faire
+ * d'un coup bloquait la page près de deux secondes, au moment où l'on veut taper « Venir à la librairie ».
+ * `isCancelled` est consulté après chaque étape.
+ */
+export async function createBookScene(
+  { canvas, container, reducedMotion, fonts, book: featured }: BookSceneOptions,
+  isCancelled: () => boolean,
+): Promise<BookScene> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -357,20 +374,51 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
   catcher.receiveShadow = true;
   scene.add(catcher);
 
-  // Textures
-  const texCover = toTexture(drawCover(fonts, featured), aniso);
-  const texEndpaper = toTexture(drawEndpaper(), aniso);
-  const texFlyleaf = toTexture(drawFlyleaf(fonts), aniso);
-  const texTitle = toTexture(drawTitlePage(fonts, featured), aniso);
-  const texSlip = toTexture(drawSlip(fonts, featured), aniso);
-  const texEdgesSide = toTexture(drawEdges(), aniso);
+  // Ce qu'il faudra libérer, noté au fil de la construction, qui peut s'arrêter à chaque étape.
+  const textures: THREE.Texture[] = [];
+  const materials: THREE.Material[] = [catcher.material as THREE.Material];
+  const cleanups: (() => void)[] = [];
+  let raf = 0;
+  function dispose() {
+    cancelAnimationFrame(raf);
+    for (const cleanup of cleanups) cleanup();
+    scene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) obj.geometry.dispose();
+    });
+    for (const mat of materials) mat.dispose();
+    for (const tex of textures) tex.dispose();
+    renderer.dispose();
+  }
+  async function step() {
+    await yieldToMain();
+    if (isCancelled()) {
+      dispose();
+      throw new BookSceneCancelled();
+    }
+  }
+  await step();
+
+  // Textures : une par étape, chaque toile fait jusqu'à 1024 px de côté.
+  async function texture(draw: () => HTMLCanvasElement) {
+    const tex = toTexture(draw(), aniso);
+    textures.push(tex);
+    await step();
+    return tex;
+  }
+  const texCover = await texture(() => drawCover(fonts, featured));
+  const texEndpaper = await texture(drawEndpaper);
+  const texFlyleaf = await texture(() => drawFlyleaf(fonts));
+  const texTitle = await texture(() => drawTitlePage(fonts, featured));
+  const texSlip = await texture(() => drawSlip(fonts, featured));
+  const texEdgesSide = await texture(drawEdges);
   const texEdgesTop = texEdgesSide.clone();
+  textures.push(texEdgesTop);
   texEdgesTop.rotation = Math.PI / 2;
   texEdgesTop.center.set(0.5, 0.5);
   texEdgesTop.needsUpdate = true;
-  const texPaper = toTexture(drawPaper(512, 742).c, aniso);
+  const texPaper = await texture(() => drawPaper(512, 742).c);
   // Vue de dos, la face arrière d'un plan est en miroir : on retourne la texture.
-  const texFlyBack = toTexture(drawFlyleafBack(fonts), aniso);
+  const texFlyBack = await texture(() => drawFlyleafBack(fonts));
   texFlyBack.wrapS = THREE.RepeatWrapping;
   texFlyBack.repeat.x = -1;
   texFlyBack.offset.x = 1;
@@ -385,6 +433,7 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
   const flyFrontMat = new THREE.MeshStandardMaterial({ map: texFlyleaf, roughness: 0.95, side: THREE.FrontSide });
   const flyBackMat = new THREE.MeshStandardMaterial({ map: texFlyBack, roughness: 0.95, side: THREE.BackSide });
   const slipMat = new THREE.MeshStandardMaterial({ map: texSlip, roughness: 0.9, side: THREE.DoubleSide });
+  materials.push(cloth, coverMat, endpaperMat, paperMat, edgeSideMat, edgeTopMat, titleMat, flyFrontMat, flyBackMat, slipMat);
 
   // Hiérarchie : pose (inclinaison fixe) > float (flottement, souris) > book (recentrage)
   const pose = new THREE.Group();
@@ -488,11 +537,22 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
     camera.updateProjectionMatrix();
   }
   resize();
+
+  // Avant la première image : les textures partent vers la carte graphique une par une, puis les shaders se
+  // compilent sans bloquer la page quand le navigateur le permet (KHR_parallel_shader_compile).
+  for (const tex of textures) {
+    renderer.initTexture(tex);
+    await step();
+  }
+  await renderer.compileAsync(scene, camera);
+  await step();
+
   const ro = new ResizeObserver(() => {
     resize();
     if (!running) renderer.render(scene, camera);
   });
   ro.observe(container);
+  cleanups.push(() => ro.disconnect());
 
   // Souris : le livre s'incline à peine vers le pointeur.
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -501,7 +561,6 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
     tilt.ty = (e.clientX / window.innerWidth - 0.5) * 0.16;
   }
 
-  let raf = 0;
   let running = false;
   let visible = true;
   let start = -1;
@@ -562,26 +621,12 @@ export function createBookScene({ canvas, container, reducedMotion, fonts, book:
     window.addEventListener("pointermove", onPointer, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     io.observe(container);
-  }
-
-  return {
-    dispose() {
-      cancelAnimationFrame(raf);
+    cleanups.push(() => {
       io.disconnect();
-      ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
-      scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) obj.geometry.dispose();
-      });
-      for (const mat of [cloth, coverMat, endpaperMat, paperMat, edgeSideMat, edgeTopMat, titleMat, flyFrontMat, flyBackMat, slipMat]) {
-        mat.dispose();
-      }
-      for (const tex of [texCover, texEndpaper, texFlyleaf, texFlyBack, texTitle, texSlip, texEdgesSide, texEdgesTop, texPaper]) {
-        tex.dispose();
-      }
-      (catcher.material as THREE.Material).dispose();
-      renderer.dispose();
-    },
-  };
+    });
+  }
+
+  return { dispose };
 }
