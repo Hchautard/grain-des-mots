@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ASSOCIATION, easterSunday, getShopState, membershipAt, publicHoliday } from "../src/lib/shop.ts";
+import { ASSOCIATION, easterSunday, getShopState, membershipAt, orderMailto, publicHoliday, SHOP } from "../src/lib/shop.ts";
 
 // Décembre 2026 : lundi 14, mardi 15, samedi 19, dimanche 20. Heure d'hiver à Paris (UTC+1).
 const at = (iso: string) => getShopState(new Date(iso));
@@ -117,4 +117,20 @@ test("adhésion : le formulaire de l'année jusqu'au 31 décembre, heure de Pari
 test("adhésion : le formulaire en ligne est bien celui de l'année des tarifs", () => {
   assert.ok(ASSOCIATION.helloAsso.startsWith(`${ASSOCIATION.helloAssoPage}/`));
   assert.ok(ASSOCIATION.helloAsso.endsWith(`-${ASSOCIATION.year}`));
+});
+
+test("commande : l'e-mail nomme le livre, à l'adresse de la librairie", () => {
+  const href = orderMailto({ title: "L'éléphant & autres", author: "Patrick Modiano", publisher: "Gallimard" });
+  const url = new URL(href);
+  assert.equal(url.protocol, "mailto:");
+  assert.equal(url.pathname, SHOP.email);
+  // Un seul « ? » et un seul « & » séparateur : le titre est encodé, même avec une esperluette.
+  assert.equal(href.split("?").length, 2);
+  assert.deepEqual([...url.searchParams.keys()], ["subject", "body"]);
+  assert.equal(url.searchParams.get("subject"), "Commande : L'éléphant & autres, Patrick Modiano");
+  const body = url.searchParams.get("body")!;
+  assert.match(body, /Je souhaite commander « L'éléphant & autres », de Patrick Modiano \(Gallimard\)\./);
+  assert.ok(body.includes("\r\n"), "fins de ligne CRLF, comme le veut RFC 6068");
+  // Espaces en %20 : un « + » s'afficherait tel quel dans certaines messageries.
+  assert.ok(!href.includes("+"));
 });

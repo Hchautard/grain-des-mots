@@ -6,10 +6,11 @@ import Jacket from "@/components/Jacket";
 import Slip from "@/components/Slip";
 import Upcoming from "@/components/Upcoming";
 import AddToCalendar from "@/components/AddToCalendar";
-import { ArrowLeft, ArrowRight, ExternalArrow } from "@/components/Icons";
+import { ArrowLeft, ArrowRight, ExternalArrow, Mail } from "@/components/Icons";
 import { eventParts } from "@/lib/agenda";
 import { formatDate, getAllPosts, getPost, tagHref, tagsOf, TYPE_LABELS } from "@/lib/posts";
 import { BASE_PATH, ogImage, OPEN_GRAPH } from "@/lib/site";
+import { orderMailto, SHOP } from "@/lib/shop";
 import s from "./article.module.css";
 import NewTab from "@/components/NewTab";
 
@@ -107,7 +108,7 @@ export default async function Article({ params }: { params: Promise<Params> }) {
                         <Upcoming start={post.event.start} builtAt={BUILT_AT} tone="stucco" />
                       </dd>
                       <AddToCalendar
-                        className={s.addCal}
+                        className={s.factLink}
                         href={`${BASE_PATH}/agenda/${post.slug}.ics`}
                         start={post.event.start}
                         builtAt={BUILT_AT}
@@ -139,6 +140,19 @@ export default async function Article({ params }: { params: Promise<Params> }) {
                     <dt>Le livre</dt>
                     <dd>
                       <cite>{post.book.title}</cite>, {post.book.author}, {post.book.publisher}
+                    </dd>
+                    {/* Comme en boutique : la librairie fait venir le livre. L'e-mail est écrit, le visiteur l'envoie. */}
+                    <dd className={`${s.factLink} ${s.order}`}>
+                      <a className="link-quiet" href={orderMailto(post.book)}>
+                        <Mail />
+                        Le commander par e-mail
+                      </a>
+                      <span>
+                        ou au{" "}
+                        <a href={SHOP.phoneHref} className="tabular">
+                          {SHOP.phone}
+                        </a>
+                      </span>
                     </dd>
                   </div>
                 )}

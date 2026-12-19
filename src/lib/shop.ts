@@ -227,3 +227,21 @@ export function membershipAt(date: Date): { year: number; current: boolean; href
     ? { year: ASSOCIATION.year, current: true, href: ASSOCIATION.helloAsso }
     : { year, current: false, href: ASSOCIATION.helloAssoPage };
 }
+
+/**
+ * E-mail de commande d'un livre, prêt à envoyer à la librairie : le visiteur le relit dans sa messagerie.
+ * Rien sur le prix ni la disponibilité, que le site ne connaît pas.
+ */
+export function orderMailto(book: { title: string; author: string; publisher: string }): string {
+  const subject = `Commande : ${book.title}, ${book.author}`;
+  const body = [
+    "Bonjour,",
+    "",
+    `Je souhaite commander \u00ab\u00a0${book.title}\u00a0\u00bb, de ${book.author} (${book.publisher}).`,
+    "",
+    "Nom :",
+    "",
+    "Merci,",
+  ].join("\r\n");
+  return `mailto:${SHOP.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
