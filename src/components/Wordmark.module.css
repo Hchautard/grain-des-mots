@@ -19,3 +19,19 @@
   white-space: nowrap;
   line-height: 1;
 }
+
+/* Contraste élevé : le système peint un fond opaque derrière chaque ligne de texte. Les lignes de l'enseigne
+   sont plus serrées que les lettres : le fond de « des » mangeait la queue du « g ». L'enseigne se passe de ce
+   fond et prend elle-même les couleurs du système, posées sur chaque ligne : la couleur que le pied de page
+   donne à l'enseigne ne doit pas passer. */
+@media (forced-colors: active) {
+  .stack {
+    forced-color-adjust: none;
+  }
+  .stack > span {
+    color: CanvasText;
+  }
+  :any-link .stack > span {
+    color: LinkText;
+  }
+}

@@ -260,6 +260,13 @@ svg {
   --btn-bg: #fff8e6;
 }
 
+/* Contraste élevé : le fond disparaît, le bouton garde son cadre. */
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid;
+  }
+}
+
 .link-quiet {
   display: inline-flex;
   align-items: center;

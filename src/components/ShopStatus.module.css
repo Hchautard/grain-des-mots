@@ -115,6 +115,7 @@
   display: grid;
   gap: 0.1rem;
   justify-items: center;
+  text-align: center;
   padding: 0.45rem 0.1rem 0.5rem;
   box-shadow: inset 0 0 0 1px rgb(21 18 15 / 0.22);
   transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
@@ -128,10 +129,12 @@
   text-transform: uppercase;
 }
 
+/* Une ligne tant que la case le permet. Sinon les heures passent à la ligne après le tiret (« 10– / 19 »),
+   et « fer-mé » à sa coupure, plutôt que de déborder sur la case voisine : écran très étroit, ou texte
+   espacé par le lecteur (WCAG 1.4.12). */
 .hours {
   font-size: 0.95rem;
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .off .hours {
@@ -192,11 +195,75 @@
   color: var(--ink);
 }
 
+/* Sur téléphone, sept cases étroites : tout le texte leur revient. La variante large y rétrécit dès 30 rem,
+   l'autre dès 26 rem. */
+@media (max-width: 30rem) {
+  .board .day {
+    padding-inline: 0;
+  }
+  .board .hours {
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 26rem) {
+  .day {
+    padding-inline: 0;
+  }
   .hours {
     font-size: 0.82rem;
   }
-  .dayName {
+  .off .hours {
+    font-size: 0.78rem;
+  }
+  .dayName,
+  .board .dayName {
     font-size: 0.7rem;
+  }
+}
+
+/* ----- Contraste élevé ----- */
+/* Le système retire fonds et ombres. L'étiquette garde un cadre ; son signe garde sa forme (plein, moitié,
+   contour, barré), peinte aux couleurs du système ; aujourd'hui prend la couleur de sélection. */
+@media (forced-colors: active) {
+  .tag {
+    border: 1.5px solid CanvasText;
+  }
+  .holiday {
+    border-style: dashed;
+    outline: 0;
+  }
+  .tag::before {
+    forced-color-adjust: none;
+  }
+  .open::before {
+    background: CanvasText;
+  }
+  .closing-soon::before {
+    background: linear-gradient(90deg, CanvasText 50%, transparent 50%);
+    box-shadow: inset 0 0 0 1.5px CanvasText;
+  }
+  .opens-later::before,
+  .holiday::before,
+  .pending::before {
+    box-shadow: inset 0 0 0 1.75px CanvasText;
+  }
+  .closed::before {
+    background: linear-gradient(135deg, transparent 42%, CanvasText 42% 58%, transparent 58%);
+    box-shadow: inset 0 0 0 1.5px CanvasText;
+  }
+  .day {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .off .hours {
+    opacity: 1;
+  }
+  .today,
+  .board .today {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    outline-color: Highlight;
   }
 }

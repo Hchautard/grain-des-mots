@@ -64,7 +64,8 @@ export default function ShopStatus({ variant = "easel", className }: Props) {
                     {day.span.close / 60}
                   </>
                 ) : (
-                  "fermé"
+                  // Trait d'union conditionnel : « fer-mé » sur deux lignes si la case est trop étroite.
+                  <>fer&shy;mé</>
                 )}
               </span>
               <span className="visually-hidden">{day.span ? `, ${formatSpan(day.span)}` : ""}</span>
