@@ -28,3 +28,20 @@
   height: 76%;
   filter: drop-shadow(10px 22px 30px rgb(8 5 3 / 0.45));
 }
+
+/* Le cadre laisse passer la souris vers les livres de la table, sauf sur le livre ouvert : un clic sur lui ne
+   doit pas ouvrir le livre caché dessous. createBookScene découpe ce calque à sa silhouette ; sans découpe,
+   il ne couvre rien. L'ombre portée laisse passer les clics. */
+.blocker {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+
+.stage[data-status="ready"] .blocker {
+  pointer-events: auto;
+}
+
+.fallback path {
+  pointer-events: visiblePainted;
+}

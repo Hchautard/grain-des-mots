@@ -5,13 +5,16 @@
   isolation: isolate;
   min-height: max(46rem, 100svh);
   overflow: hidden;
+  /* Couper sans faire de la table une zone de défilement : sinon, un livre atteint au clavier près du bord
+     fait défiler le premier écran sur lui-même, et l'enseigne reste coupée en haut. */
+  overflow: clip;
 }
 
-/* Les piles, sous tout le reste. */
+/* Les piles, sous tout le reste. Pas de z-index ici : il enfermerait les livres sous le chevalet,
+   alors qu'un livre qui a le focus clavier doit passer au-dessus de tout (.pile:focus-visible). */
 .table {
   position: absolute;
   inset: 0;
-  z-index: 1;
 }
 
 .pile {
@@ -33,6 +36,12 @@
 .pile:hover .pileJacket,
 .pile:focus-visible .pileJacket {
   box-shadow: var(--shadow-lift);
+}
+
+/* Au clavier, le livre qu'on atteint se soulève au-dessus du livre ouvert, du papier et du chevalet.
+   À la souris, non : on ne survole que ce qui se voit déjà. */
+.pile:focus-visible {
+  z-index: 4;
 }
 
 .pileJacket {
@@ -121,10 +130,13 @@
   width: min(100% - 2 * var(--gutter), var(--max));
   margin-inline: auto;
   padding-block: clamp(4.25rem, 9vh, 6.5rem) 3rem;
+  /* Ce cadre couvre toute la largeur de la table : seul le chevalet arrête la souris. */
+  pointer-events: none;
 }
 
 /* Le chevalet : l'enseigne de la façade et ce qu'il faut pour venir. */
 .easel {
+  pointer-events: auto;
   grid-column: 1 / span 5;
   display: grid;
   gap: clamp(1rem, 2.2vh, 1.4rem);

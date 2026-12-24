@@ -31,6 +31,7 @@ function wrapTitle(title: string, max: number): string[] {
 export default function BookStage({ book, className }: { book: FeaturedBook; className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const blockerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("loading");
 
   useEffect(() => {
@@ -40,7 +41,8 @@ export default function BookStage({ book, className }: { book: FeaturedBook; cla
     async function init() {
       const canvas = canvasRef.current;
       const container = containerRef.current;
-      if (!canvas || !container) return;
+      const blocker = blockerRef.current;
+      if (!canvas || !container || !blocker) return;
 
       const probe = document.createElement("canvas");
       const gl = probe.getContext("webgl2") || probe.getContext("webgl");
@@ -70,6 +72,7 @@ export default function BookStage({ book, className }: { book: FeaturedBook; cla
           {
             canvas,
             container,
+            blocker,
             reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
             fonts: { sign, read },
             book,
@@ -98,6 +101,7 @@ export default function BookStage({ book, className }: { book: FeaturedBook; cla
   return (
     <figure ref={containerRef} className={[styles.stage, className].filter(Boolean).join(" ")} data-status={status}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+      <div ref={blockerRef} className={styles.blocker} />
       {status === "fallback" && (
         <svg className={styles.fallback} viewBox="0 0 560 400" aria-hidden="true">
           <path d="M30 70 L280 52 L280 360 L30 372 Z" fill="#f7f2e7" />

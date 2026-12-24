@@ -19,6 +19,8 @@ export type FeaturedBook = {
 export type BookSceneOptions = {
   canvas: HTMLCanvasElement;
   container: HTMLElement;
+  /** Couvre le cadre ; la scène le découpe à la silhouette du livre, seul endroit où il arrête la souris. */
+  blocker: HTMLElement;
   reducedMotion: boolean;
   fonts: { sign: string; read: string };
   book: FeaturedBook;
@@ -68,6 +70,10 @@ const COVER = [450, 1950] as const;
 const LEAF = [1750, 3150] as const;
 const SETTLED = 3150;
 
+// Une fois posé, le livre flotte (FLOAT) et s'incline à peine vers la souris (TILT), en radians et unités de scène.
+const FLOAT = { y: 0.035, z: 0.012 };
+const TILT = { x: 0.06, y: 0.08 };
+
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const progress = (now: number, [a, b]: readonly [number, number]) =>
@@ -113,6 +119,24 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   }
   if (line) lines.push(line);
   return lines;
+}
+
+/** Enveloppe convexe (chaîne monotone d'Andrew) : toujours parcourue dans le même sens. */
+function convexHull(points: [number, number][]): [number, number][] {
+  const pts = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (pts.length < 3) return pts;
+  const cross = (o: [number, number], a: [number, number], b: [number, number]) =>
+    (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list: [number, number][]) => {
+    const out: [number, number][] = [];
+    for (const p of list) {
+      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop();
+      out.push(p);
+    }
+    out.pop();
+    return out;
+  };
+  return [...half(pts), ...half([...pts].reverse())];
 }
 
 function octagonPath(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, cut = 0.29) {
@@ -331,7 +355,7 @@ function drawEdges() {
  * `isCancelled` est consulté après chaque étape.
  */
 export async function createBookScene(
-  { canvas, container, reducedMotion, fonts, book: featured }: BookSceneOptions,
+  { canvas, container, blocker, reducedMotion, fonts, book: featured }: BookSceneOptions,
   isCancelled: () => boolean,
 ): Promise<BookScene> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -512,7 +536,9 @@ export async function createBookScene(
     leafGeo.computeVertexNormals();
   }
 
+  let shownAt = 0;
   function applyState(now: number) {
+    shownAt = now;
     const rise = easeOutExpo(progress(now, RISE));
     const cover = easeInOutCubic(progress(now, COVER));
     const leaf = easeInOutCubic(progress(now, LEAF));
@@ -523,6 +549,50 @@ export async function createBookScene(
     book.position.x = -W / 2 + (W / 2) * cover;
     bendLeaf(leaf);
   }
+
+  /**
+   * Découpe `blocker` à la silhouette du livre posé, pour toutes les poses du flottement et de l'inclinaison vers
+   * la souris : un clic sur le livre ne tombe pas sur le livre de la table caché dessous, et l'ombre portée laisse
+   * passer les clics. Une enveloppe par pièce du livre, réunies : une seule couvrirait aussi le vide autour du
+   * papier du comité.
+   */
+  const parts = [back, spine, pages, front, leafFront, slip];
+  const signs = [-1, 1];
+  const poses = reducedMotion
+    ? [[0, 0, 0, 0]]
+    : signs.flatMap((a) =>
+        signs.flatMap((b) => signs.flatMap((c) => signs.map((d) => [a * FLOAT.y, b * TILT.x, c * TILT.y, d * FLOAT.z]))),
+      );
+  const corner = new THREE.Vector3();
+  function outline(width: number, height: number) {
+    const was = shownAt;
+    const kept = { y: float.position.y, x: float.rotation.x, ry: float.rotation.y, z: float.rotation.z };
+    applyState(SETTLED);
+    for (const mesh of parts) mesh.geometry.computeBoundingBox();
+    camera.updateMatrixWorld();
+    const points = parts.map(() => [] as [number, number][]);
+    for (const [y, rx, ry, rz] of poses) {
+      float.position.y = y;
+      float.rotation.set(rx, ry, rz);
+      pose.updateMatrixWorld(true);
+      parts.forEach((mesh, i) => {
+        const { min, max } = mesh.geometry.boundingBox!;
+        for (let c = 0; c < 8; c++) {
+          corner.set(c & 1 ? max.x : min.x, c & 2 ? max.y : min.y, c & 4 ? max.z : min.z);
+          corner.applyMatrix4(mesh.matrixWorld).project(camera);
+          points[i].push([((corner.x + 1) / 2) * width, ((1 - corner.y) / 2) * height]);
+        }
+      });
+    }
+    applyState(was);
+    float.position.y = kept.y;
+    float.rotation.set(kept.x, kept.ry, kept.z);
+    const d = points
+      .map((pts) => `M${convexHull(pts).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}Z`)
+      .join("");
+    blocker.style.clipPath = `path(nonzero, "${d}")`;
+  }
+  cleanups.push(() => blocker.style.removeProperty("clip-path"));
 
   // Taille
   function resize() {
@@ -535,6 +605,7 @@ export async function createBookScene(
     const fit = Math.max(1.12, 1.18 / camera.aspect);
     camera.position.z = 7.4 * fit;
     camera.updateProjectionMatrix();
+    outline(width, height);
   }
   resize();
 
@@ -557,8 +628,8 @@ export async function createBookScene(
   // Souris : le livre s'incline à peine vers le pointeur.
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   function onPointer(e: PointerEvent) {
-    tilt.tx = (e.clientY / window.innerHeight - 0.5) * 0.12;
-    tilt.ty = (e.clientX / window.innerWidth - 0.5) * 0.16;
+    tilt.tx = (e.clientY / window.innerHeight - 0.5) * 2 * TILT.x;
+    tilt.ty = (e.clientX / window.innerWidth - 0.5) * 2 * TILT.y;
   }
 
   let running = false;
@@ -571,8 +642,8 @@ export async function createBookScene(
     applyState(now);
     if (now > SETTLED) {
       const idle = (now - SETTLED) / 1000;
-      float.position.y = Math.sin(idle * ((2 * Math.PI) / 6.5)) * 0.035;
-      float.rotation.z = Math.sin(idle * ((2 * Math.PI) / 9)) * 0.012;
+      float.position.y = Math.sin(idle * ((2 * Math.PI) / 6.5)) * FLOAT.y;
+      float.rotation.z = Math.sin(idle * ((2 * Math.PI) / 9)) * FLOAT.z;
     }
     tilt.x += (tilt.tx - tilt.x) * 0.05;
     tilt.y += (tilt.ty - tilt.y) * 0.05;
