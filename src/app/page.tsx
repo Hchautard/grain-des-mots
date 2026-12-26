@@ -38,7 +38,7 @@ function Pile({ post, slot, seed }: { post: Post; slot: Slot; seed: number }) {
   return (
     <Link href={`/blog/${post.slug}/`} className={`${s.pile} ${slot.className}`}>
       {/* Le nom du lien reprend le texte visible de la couverture (WCAG 2.5.3), précédé du type de billet. */}
-      <span className="visually-hidden">{TYPE_LABELS[post.type].one} : </span>
+      <span className="visually-hidden">{TYPE_LABELS[post.type].one}&nbsp;: </span>
       {underColors(book.jacket.color, slot.layers, seed).map((color, i) => (
         <span key={color} className={s.under} style={{ "--c": `var(--${color})`, "--i": i + 1 } as CSSProperties} />
       ))}
@@ -68,7 +68,7 @@ export default function Home() {
             })}
             {slipPost && (
               <Slip className={s.heroSlip}>
-                <p>« {slipPost.excerpt} »</p>
+                <p>«&nbsp;{slipPost.excerpt}&nbsp;»</p>
                 <p className={s.slipSig}>{slipPost.signature}, comité de lectrices</p>
               </Slip>
             )}
@@ -132,7 +132,7 @@ export default function Home() {
             <div className="section-head">
               <h2 id="h-coups">Les coups de cœur du comité de lectrices</h2>
               <p>
-                Toute l&apos;année, le comité de lectrices des Amis du Grain des Mots lit, choisit, et affiche ses
+                Toute l’année, le comité de lectrices des Amis du Grain des Mots lit, choisit, et affiche ses
                 coups de cœur en librairie.
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function Home() {
                     </Link>
                     {post.excerpt && (
                       <Slip className={s.coupSlip}>
-                        <p>« {post.excerpt} »</p>
+                        <p>«&nbsp;{post.excerpt}&nbsp;»</p>
                         <p className={s.slipSig}>{post.signature}</p>
                       </Slip>
                     )}
@@ -201,7 +201,7 @@ export default function Home() {
               <div className={s.yearly}>
                 <h3>Chaque année</h3>
                 <ul>
-                  <li>« Les Livres partent en vacances », avant l&apos;été</li>
+                  <li>«&nbsp;Les Livres partent en vacances&nbsp;», avant l’été</li>
                   <li>La rentrée littéraire, en septembre</li>
                   <li>La Comédie du Livre</li>
                   <li>Les Intégrales, lectures à la Baignoire</li>

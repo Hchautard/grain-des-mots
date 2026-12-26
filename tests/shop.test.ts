@@ -8,7 +8,7 @@ const at = (iso: string) => getShopState(new Date(iso));
 test("mardi matin : ouvert jusqu'à 19h", () => {
   const state = at("2026-12-15T10:30:00+01:00");
   assert.equal(state.kind, "open");
-  assert.equal(state.detail, "aujourd'hui jusqu'à 19h");
+  assert.equal(state.detail, "aujourd’hui jusqu’à 19h");
   assert.equal(state.dayIndex, 1);
 });
 
@@ -58,7 +58,7 @@ test("les onze jours fériés de 2027, et pas un de plus", () => {
     if (name) found.push(`${d.toISOString().slice(5, 10)} ${name}`);
   }
   assert.deepEqual(found, [
-    "01-01 Jour de l'an",
+    "01-01 Jour de l’an",
     "03-29 Lundi de Pâques",
     "05-01 Fête du Travail",
     "05-06 Ascension",

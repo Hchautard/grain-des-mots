@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const images = ogImage(
     `/blog/${post.slug}/og.png`,
     post.book
-      ? `Couverture dessinée de « ${post.book.title} » (${post.book.author}) et titre du billet, sur la table de la librairie.`
+      ? `Couverture dessinée de «\u00a0${post.book.title}\u00a0» (${post.book.author}) et titre du billet, sur la table de la librairie.`
       : `Titre du billet et date de la rencontre, sur la table de la librairie.`,
   );
   return {
@@ -164,7 +164,7 @@ export default async function Article({ params }: { params: Promise<Params> }) {
             {post.excerpt && (
               <figure className={s.excerpt}>
                 <blockquote>
-                  <p>« {post.excerpt} »</p>
+                  <p>«&nbsp;{post.excerpt}&nbsp;»</p>
                 </blockquote>
                 <figcaption>{post.source ? "Extrait du billet original" : "Extrait du billet"}</figcaption>
               </figure>

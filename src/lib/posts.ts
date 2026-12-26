@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked } from "marked";
+import { typo } from "./typo.ts";
 
 export type PostType = "coup-de-coeur" | "rencontre" | "evenement";
 export type JacketColor = "vermilion" | "saffron" | "ultramarine" | "mint" | "stucco";
@@ -93,6 +94,19 @@ function text(value: unknown): string | undefined {
   return s ? s : undefined;
 }
 
+/** Texte affiché, avec la typographie française (src/lib/typo.ts). Jamais pour une adresse web ou une date. */
+function prose(value: unknown): string | undefined {
+  const s = text(value);
+  return s && typo(s);
+}
+
+/** Le corps du billet : la typographie s'applique au texte courant, jamais au code ni aux adresses des liens. */
+const markdown = new Marked({
+  walkTokens(token) {
+    if (token.type === "text" && !("tokens" in token && token.tokens)) token.text = typo(token.text);
+  },
+});
+
 /** Date de publication au format AAAA-MM-JJ. */
 function dayOf(value: unknown): string | undefined {
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? undefined : value.toISOString().slice(0, 10);
@@ -124,8 +138,8 @@ function parisInstant(value: unknown): string | undefined {
   return s && !Number.isNaN(Date.parse(s)) ? s : undefined;
 }
 
-function textList(value: unknown): string[] {
-  return Array.isArray(value) ? value.map(text).filter((v): v is string => Boolean(v)) : [];
+function proseList(value: unknown): string[] {
+  return Array.isArray(value) ? value.map(prose).filter((v): v is string => Boolean(v)) : [];
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {
@@ -149,9 +163,9 @@ export function readPost(file: string, raw: string): { post?: Post; problems: st
     return value as T;
   };
 
-  const title = need(text(data.title), "« Titre » manquant");
+  const title = need(prose(data.title), "« Titre » manquant");
   const date = need(dayOf(data.date), "« Date de publication » manquante ou mal formée (AAAA-MM-JJ)");
-  const summary = need(text(data.summary), "« Résumé » manquant");
+  const summary = need(prose(data.summary), "« Résumé » manquant");
   const type = need(
     POST_TYPES.includes(data.type) ? (data.type as PostType) : undefined,
     `« Rubrique » manquante ou inconnue (${POST_TYPES.join(", ")})`,
@@ -162,10 +176,10 @@ export function readPost(file: string, raw: string): { post?: Post; problems: st
   if (filled(ev)) {
     event = {
       start: need(parisInstant(ev!.start), "« Date et lieu › Date et heure » manquante"),
-      place: need(text(ev!.place), "« Date et lieu › Lieu » manquant"),
-      address: text(ev!.address),
-      host: text(ev!.host),
-      practical: text(ev!.practical),
+      place: need(prose(ev!.place), "« Date et lieu › Lieu » manquant"),
+      address: prose(ev!.address),
+      host: prose(ev!.host),
+      practical: prose(ev!.practical),
     };
   } else if (type === "rencontre" || type === "evenement") {
     problems.push(`le bloc « Date et lieu » est obligatoire pour la rubrique ${TYPE_LABELS[type].one}`);
@@ -176,9 +190,9 @@ export function readPost(file: string, raw: string): { post?: Post; problems: st
   if (filled(b)) {
     const jacket = record(b!.jacket);
     book = {
-      title: need(text(b!.title), "« Livre › Titre » manquant"),
-      author: need(text(b!.author), "« Livre › Auteur ou autrice » manquant"),
-      publisher: need(text(b!.publisher), "« Livre › Éditeur » manquant"),
+      title: need(prose(b!.title), "« Livre › Titre » manquant"),
+      author: need(prose(b!.author), "« Livre › Auteur ou autrice » manquant"),
+      publisher: need(prose(b!.publisher), "« Livre › Éditeur » manquant"),
       jacket: {
         color: need(
           JACKET_COLORS.includes(jacket?.color as JacketColor) ? (jacket!.color as JacketColor) : undefined,
@@ -204,14 +218,14 @@ export function readPost(file: string, raw: string): { post?: Post; problems: st
       dateKnown: data.dateKnown !== false,
       type,
       summary,
-      excerpt: text(data.excerpt),
-      signature: text(data.signature),
+      excerpt: prose(data.excerpt),
+      signature: prose(data.signature),
       source: text(data.source),
       event,
       book,
-      genres: textList(data.genres),
-      countries: textList(data.countries),
-      html: marked.parse(content, { async: false }) as string,
+      genres: proseList(data.genres),
+      countries: proseList(data.countries),
+      html: markdown.parse(content, { async: false }) as string,
     },
   };
 }

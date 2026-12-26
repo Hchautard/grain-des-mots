@@ -13,14 +13,14 @@ export default function NotFound() {
       <SiteHeader />
       <main id="contenu" className={`wrap ${s.page}`}>
         <header className={s.head}>
-          <h1>Cette page n&apos;est pas sur la table</h1>
+          <h1>Cette page n’est pas sur la table</h1>
           <p className={s.lead}>
-            Elle a peut-être changé d&apos;adresse avec la nouvelle version du site. Le blog et les rencontres
+            Elle a peut-être changé d’adresse avec la nouvelle version du site. Le blog et les rencontres
             sont toujours là.
           </p>
           <p style={{ display: "flex", flexWrap: "wrap", gap: "1rem 2rem" }}>
             <Link href="/" className="link-quiet">
-              Revenir à l&apos;accueil <ArrowRight />
+              Revenir à l’accueil <ArrowRight />
             </Link>
             <Link href="/blog/" className="link-quiet">
               Le blog des Amis <ArrowRight />

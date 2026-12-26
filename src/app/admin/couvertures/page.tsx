@@ -9,7 +9,7 @@ import s from "../../pages.module.css";
 // renvoie ici. Les couleurs et les mises en page s'y choisissent sur des noms ; cette page montre les dessins.
 export const metadata: Metadata = {
   title: "Essayer une couverture",
-  description: "Les vingt couvertures que le site sait dessiner, avec le titre, l'auteur et l'éditeur du livre.",
+  description: "Les vingt couvertures que le site sait dessiner, avec le titre, l’auteur et l’éditeur du livre.",
 };
 
 export default function Couvertures() {
@@ -25,9 +25,9 @@ export default function Couvertures() {
         <header className={s.head}>
           <h1>Essayer une couverture</h1>
           <p className={s.lead}>
-            Tapez le titre, l&apos;auteur et l&apos;éditeur du livre : voici les vingt couvertures que le site sait
+            Tapez le titre, l’auteur et l’éditeur du livre&nbsp;: voici les vingt couvertures que le site sait
             dessiner. Retenez la couleur et la mise en page, puis choisissez-les dans le formulaire du billet, sous
-            « Livre › Couverture ».
+            «&nbsp;Livre › Couverture&nbsp;».
           </p>
         </header>
         <CoverTryout />

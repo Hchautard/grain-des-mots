@@ -32,7 +32,7 @@ export default function Agenda({ events, builtAt, limit, headingLevel, pastNote 
     <>
       {upcoming.length === 0 && (
         <p className={styles.none}>
-          <span>Aucune rencontre n&apos;est annoncée pour l&apos;instant.</span>
+          <span>Aucune rencontre n’est annoncée pour l’instant.</span>
           {pastNote && past.length > 0 && <span className={styles.noneMore}>{pastNote}</span>}
         </p>
       )}

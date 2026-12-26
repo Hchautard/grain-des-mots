@@ -119,10 +119,10 @@ collections:
                 label: Mise en page
                 widget: select
                 options:
-                  - { label: "Titre en tête, barre d'encre", value: a }
+                  - { label: "Titre en tête, barre d’encre", value: a }
                   - { label: Titre centré dans un cadre, value: b }
                   - { label: Titre le long du dos, value: c }
-                  - { label: Grand nom d'auteur et octogone, value: d }
+                  - { label: Grand nom d’auteur et octogone, value: d }
 
       - &genres
         name: genres

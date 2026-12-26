@@ -15,7 +15,7 @@ export function GET() {
       // Le nom dit, dans la liste des agendas du lecteur, que ce n'est pas celui de la librairie.
       name: "Rencontres · Le Grain des Mots (concept)",
       description:
-        "Rencontres et évènements de la librairie Le Grain des Mots, à Montpellier. Concept de refonte non officiel, projet portfolio : cet agenda n'est pas tenu par la librairie.",
+        "Rencontres et évènements de la librairie Le Grain des Mots, à Montpellier. Concept de refonte non officiel, projet portfolio\u00a0: cet agenda n’est pas tenu par la librairie.",
       source: `${SITE_URL}${AGENDA_PATH}`,
       url: `${SITE_URL}/rencontres/`,
     },

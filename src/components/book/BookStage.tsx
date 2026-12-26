@@ -129,8 +129,8 @@ export default function BookStage({ book, className }: { book: FeaturedBook; cla
         </svg>
       )}
       <figcaption className="visually-hidden">
-        Le coup de cœur du moment, « {book.title} » de {book.author} ({book.publisher}), s&apos;ouvre sur sa
-        page de titre ; un papier du comité de lectrices dépasse des pages.
+        Le coup de cœur du moment, «&nbsp;{book.title}&nbsp;» de {book.author} ({book.publisher}), s’ouvre sur sa
+        page de titre&#8239;; un papier du comité de lectrices dépasse des pages.
       </figcaption>
     </figure>
   );

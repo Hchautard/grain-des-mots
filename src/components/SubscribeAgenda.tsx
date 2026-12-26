@@ -46,13 +46,13 @@ export default function SubscribeAgenda({ url, webcal, className }: Props) {
     <details className={[styles.subscribe, className].filter(Boolean).join(" ")}>
       <summary className={`link-quiet ${styles.summary}`}>
         <CalendarFeed />
-        S&apos;abonner à l&apos;agenda
+        S’abonner à l’agenda
         <Chevron className={styles.chevron} />
       </summary>
       <div className={styles.panel}>
         <p className={styles.hint}>
-          Les rencontres annoncées ici s&apos;ajoutent d&apos;elles-mêmes à votre agenda. Pour Google Agenda,
-          abonnez-vous depuis un ordinateur : le téléphone suit.
+          Les rencontres annoncées ici s’ajoutent d’elles-mêmes à votre agenda. Pour Google Agenda,
+          abonnez-vous depuis un ordinateur&nbsp;: le téléphone suit.
         </p>
         <ul className={styles.ways}>
           <li>
@@ -74,15 +74,15 @@ export default function SubscribeAgenda({ url, webcal, className }: Props) {
           </li>
           <li>
             <button type="button" className={`${styles.way} bevel`} onClick={copyAddress}>
-              {flash ? "Adresse copiée" : "Copier l'adresse"}
+              {flash ? "Adresse copiée" : "Copier l’adresse"}
             </button>
           </li>
         </ul>
         <p className={styles.status} aria-live="polite">
-          {copy === "done" && "Adresse copiée. Collez-la dans votre agenda, là où il propose de s'abonner à partir d'une URL."}
+          {copy === "done" && "Adresse copiée. Collez-la dans votre agenda, là où il propose de s’abonner à partir d’une URL."}
           {copy === "failed" && (
             <>
-              Copie impossible ici. L&apos;adresse : <span className={styles.address}>{url}</span>
+              Copie impossible ici. L’adresse&nbsp;: <span className={styles.address}>{url}</span>
             </>
           )}
         </p>

@@ -50,7 +50,7 @@ export default function SiteFooter() {
             </a>
           ))}
           <a href={ASSOCIATION.oldBlog} rel="noopener" target="_blank">
-            L&apos;ancien blog des Amis
+            L’ancien blog des Amis
             <NewTab />
           </a>
           <a href={`${BASE_PATH}${FEED_PATH}`} type="application/rss+xml">
@@ -61,10 +61,10 @@ export default function SiteFooter() {
 
       <div className={`wrap ${styles.concept}`}>
         <p>
-          Concept de refonte non officiel, réalisé comme projet portfolio. Ce site n&apos;est pas affilié à la
-          librairie Le Grain des Mots ni à l&apos;association Les Amis du Grain des Mots. Les informations
-          pratiques et les billets proviennent de leurs sites publics ; les couvertures sont redessinées et les
-          textes d&apos;articles réécrits pour la démonstration.
+          Concept de refonte non officiel, réalisé comme projet portfolio. Ce site n’est pas affilié à la
+          librairie Le Grain des Mots ni à l’association Les Amis du Grain des Mots. Les informations
+          pratiques et les billets proviennent de leurs sites publics&#8239;; les couvertures sont redessinées et les
+          textes d’articles réécrits pour la démonstration.
         </p>
       </div>
     </footer>

@@ -133,7 +133,7 @@ export function Jacket({ book, width }: { book: Book; width: number }) {
       <div key="publisher" style={centred({ ...publisher, marginTop: 0, bottom: 14 * q })}>{book.publisher}</div>,
     ];
     flow = [
-      <div key="title" style={{ ...title, fontSize: 12 * q, margin: "auto 0", padding: `0 ${6 * q}px`, justifyContent: "center", textAlign: "center" }}>
+      <div key="title" style={{ ...title, fontSize: (fit ?? 12) * q, margin: "auto 0", padding: `0 ${6 * q}px`, justifyContent: "center", textAlign: "center" }}>
         {book.title}
       </div>,
     ];
@@ -174,7 +174,7 @@ export function Jacket({ book, width }: { book: Book; width: number }) {
     deco = [<Octagon key="octagon" size={46 * q} color={accent} style={{ position: "absolute", left: width / 2 - 23 * q, top: height * 0.52 - 23 * q }} />];
     flow = [
       <div key="author" style={{ ...author, fontSize: 11 * q, lineHeight: 0.95, letterSpacing: "-0.015em" }}>{book.author}</div>,
-      <div key="title" style={{ ...title, marginTop: "auto", fontSize: 8.5 * q, lineHeight: 1 }}>{book.title}</div>,
+      <div key="title" style={{ ...title, marginTop: "auto", fontSize: (fit ?? 8.5) * q, lineHeight: 1 }}>{book.title}</div>,
       <div key="publisher" style={{ ...publisher, marginTop: 3 * q }}>{book.publisher}</div>,
     ];
   }

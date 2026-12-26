@@ -9,7 +9,7 @@ import { ASSOCIATION } from "@/lib/shop";
 
 export const metadata: Metadata = {
   title: "Les Amis du Grain des Mots",
-  description: `L'association de lecteurs qui soutient la librairie depuis 2008. Adhésion ${ASSOCIATION.year} : ${ASSOCIATION.fee}.`,
+  description: `L’association de lecteurs qui soutient la librairie depuis 2008. Adhésion ${ASSOCIATION.year}\u00a0: ${ASSOCIATION.fee}.`,
 };
 
 export default function LesAmis() {

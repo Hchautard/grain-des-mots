@@ -10,8 +10,8 @@ export default function FacadeDrawing({ className }: { className?: string }) {
     <figure className={[styles.card, className].filter(Boolean).join(" ")}>
       <svg viewBox="0 0 600 420" className={styles.svg} role="img" aria-labelledby="facade-title">
         <title id="facade-title">
-          Dessin de la façade : un portail Art déco à gradins encadre la porte, « CINEMA » gravé sur le côté,
-          « LIBRAIRIE » peint à gauche de la porte et « le grain des mots » à droite.
+          Dessin de la façade&nbsp;: un portail Art déco à gradins encadre la porte, «&nbsp;CINEMA&nbsp;» gravé sur le côté,
+          «&nbsp;LIBRAIRIE&nbsp;» peint à gauche de la porte et «&nbsp;le grain des mots&nbsp;» à droite.
         </title>
         <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="bevel">
           {/* sol et soubassement */}
@@ -72,7 +72,7 @@ export default function FacadeDrawing({ className }: { className?: string }) {
         </g>
       </svg>
       <figcaption className={styles.caption}>
-        La façade de l&apos;ancien cinéma, au 2 cours Gambetta. Relevé dessiné pour ce concept.
+        La façade de l’ancien cinéma, au 2 cours Gambetta. Relevé dessiné pour ce concept.
       </figcaption>
     </figure>
   );

@@ -11,7 +11,7 @@ import s from "../pages.module.css";
 
 export const metadata: Metadata = {
   title: "Rencontres",
-  description: "Rencontres d'auteurs et lectures au Grain des Mots, 2 cours Gambetta, Montpellier.",
+  description: "Rencontres d’auteurs et lectures au Grain des Mots, 2 cours Gambetta, Montpellier.",
 };
 
 const PAST_GUESTS = [
@@ -62,13 +62,13 @@ export default function Rencontres() {
               <li key={name}>{name}</li>
             ))}
           </ul>
-          <p className={s.note}>Et bien d&apos;autres, passés et à venir.</p>
+          <p className={s.note}>Et bien d’autres, passés et à venir.</p>
         </section>
 
         <section className={s.section} aria-labelledby="h-annee">
           <h2 id="h-annee">Chaque année</h2>
           <p className={s.lead}>
-            « Les Livres partent en vacances » avant l&apos;été, la rentrée littéraire en septembre, la Comédie
+            «&nbsp;Les Livres partent en vacances&nbsp;» avant l’été, la rentrée littéraire en septembre, la Comédie
             du Livre, et les Intégrales, lectures de midi à la Baignoire, 7 rue Brueys.
           </p>
         </section>

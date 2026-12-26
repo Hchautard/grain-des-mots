@@ -130,7 +130,7 @@ export default function ShopMap({ className = "" }: { className?: string }) {
           aria-label={`Plan interactif : ${SHOP.name}, ${SHOP.street}, ${SHOP.city}. Flèches pour se déplacer, plus et moins pour zoomer.`}
         />
         <div className={styles.fallback} data-status={status} aria-hidden={status === "ready"}>
-          {status === "error" && <p>Le plan n&apos;a pas pu se charger.</p>}
+          {status === "error" && <p>Le plan n’a pas pu se charger.</p>}
           <p className={styles.fallbackStreet}>
             {SHOP.street}, {SHOP.city}
           </p>

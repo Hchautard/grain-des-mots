@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Jacket from "./Jacket";
 import { JACKET_COLOR_LABELS, JACKET_LAYOUT_LABELS } from "@/lib/jacket";
+import { typo } from "@/lib/typo";
 import type { Book, JacketColor, JacketLayout } from "@/lib/posts";
 import styles from "./CoverTryout.module.css";
 
@@ -25,10 +26,11 @@ const LAYOUTS = Object.entries(JACKET_LAYOUT_LABELS) as [JacketLayout, string][]
 export default function CoverTryout() {
   const [values, setValues] = useState<Record<Field, string>>({ title: "", author: "", publisher: "" });
 
+  // Même typographie que le billet publié (src/lib/posts.ts) : la couverture essayée est celle du site.
   const book = (color: JacketColor, layout: JacketLayout): Book => ({
-    title: values.title.trim() || FIELDS[0].placeholder,
-    author: values.author.trim() || FIELDS[1].placeholder,
-    publisher: values.publisher.trim() || FIELDS[2].placeholder,
+    title: typo(values.title.trim() || FIELDS[0].placeholder),
+    author: typo(values.author.trim() || FIELDS[1].placeholder),
+    publisher: typo(values.publisher.trim() || FIELDS[2].placeholder),
     jacket: { color, layout },
   });
 

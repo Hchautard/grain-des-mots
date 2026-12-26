@@ -23,13 +23,13 @@ export default function VisitPanel({ headingId, as: H = "h2" }: { headingId: str
             </span>
             <span className={styles.tram}>{SHOP.tram}</span>
             <span className={styles.hint}>
-              Repérez la façade de l&apos;ancien cinéma et l&apos;enseigne peinte en lettres noires.
+              Repérez la façade de l’ancien cinéma et l’enseigne peinte en lettres noires.
             </span>
           </address>
 
           <div className={styles.order}>
             <p className={styles.orderLead}>
-              Un livre à commander ? Appelez ou écrivez : la librairie le fait venir pour vous.
+              Un livre à commander&#8239;? Appelez ou écrivez&nbsp;: la librairie le fait venir pour vous.
             </p>
             <a className={styles.contact} href={SHOP.phoneHref}>
               <Phone />
@@ -44,7 +44,7 @@ export default function VisitPanel({ headingId, as: H = "h2" }: { headingId: str
 
         <div className={styles.actions}>
           <a className="btn btn--stucco bevel" href={SHOP.directionsUrl} target="_blank" rel="noopener">
-            Itinéraire jusqu&apos;à la librairie
+            Itinéraire jusqu’à la librairie
             <NewTab />
             <ExternalArrow />
           </a>

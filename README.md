@@ -21,7 +21,7 @@ L'accueil est **la table des nouveautés vue d'en haut**. Les livres sont posés
 - **Aperçus de partage et icônes** : `src/og/draw.tsx` dessine au build l'image d'aperçu du site (`/og.png`) et celle de chaque billet (`/blog/<billet>/og.png` : la couverture dessinée, le titre, la date ou l'auteur), l'icône d'onglet et celle d'écran d'accueil. Chaque image porte la mention « Concept de refonte non officiel ». Ce sont des routes nommées en `.png` plutôt que `opengraph-image.tsx` : en export statique, Next écrirait des fichiers sans extension et l'icône sans le préfixe `/grain-des-mots`.
 - **Espace des libraires** (`/admin/`) : [Sveltia CMS](https://sveltiacms.app/) dans `public/admin/`. Un formulaire en français pour écrire les billets sans toucher au code ; chaque enregistrement devient un commit sur le dépôt, que le déploiement publie. Voir « Écrire un billet ». À côté, **Essayer une couverture** (`/admin/couvertures/`, `src/components/CoverTryout.tsx`) dessine les vingt couvertures possibles avec le titre, l'auteur et l'éditeur tapés, avec le composant du site et les noms du formulaire. L'indication du champ « Couverture » y mène.
 - **Flux RSS** : `/blog/rss.xml`, produit au build par `src/app/blog/rss.xml/route.ts` et annoncé dans l'en-tête de chaque page. Chaque billet y est complet : rendez-vous, livre, texte.
-- **Typographie** : Chakra Petch, grotesque aux angles coupés, proche de l'enseigne peinte. Spectral (Production Type, Paris) pour la lecture.
+- **Typographie** : Chakra Petch, grotesque aux angles coupés, proche de l'enseigne peinte. Spectral (Production Type, Paris) pour la lecture. Composition à la française : espace fine insécable devant « ; ! ? », insécable devant « : » et dans les guillemets, apostrophe typographique. Le navigateur ne commence jamais une ligne par un signe. Les billets la reçoivent à la lecture (`src/lib/typo.ts`) : ce qui est tapé dans l'espace des libraires est corrigé tout seul. Les titres de couverture ne sont jamais coupés par un trait d'union : leur taille fait tenir le plus long mot sur la ligne.
 
 ## Lancer le projet
 
@@ -42,7 +42,8 @@ npm test           # tests (Node 22, sans dépendance)
 - **Table** (`src/lib/table.ts`) : quel billet va sur quelle pile, le petit mot sur son propre livre, les couleurs des livres du dessous.
 - **iCalendar** (`src/lib/ical.ts`) : échappement, heure UTC, lignes pliées à 75 octets sans couper un caractère, fins de ligne CRLF, nom de l'agenda auquel on s'abonne.
 - **Horaires et adhésion** (`src/lib/shop.ts`) : les états de la boutique, le dimanche, les onze jours fériés (Pâques et les fêtes qui en dépendent comprises), l'heure d'été, le fuseau du visiteur ; l'année de l'adhésion au passage du 1er janvier ; l'e-mail de commande d'un livre (encodage, fins de ligne).
-- **Couvertures** (`src/lib/jacket.ts`) : taille des titres longs ; noms des couleurs et des mises en page identiques à ceux de `public/admin/config.yml`.
+- **Couvertures** (`src/lib/jacket.ts`) : taille des titres longs, et des titres au mot trop long pour la ligne ; noms des couleurs et des mises en page identiques à ceux de `public/admin/config.yml`.
+- **Typographie** (`src/lib/typo.ts`) : espaces insécables devant la ponctuation et dans les guillemets, apostrophes, rien d'ajouté dans « 19:30 » ou une adresse.
 
 Les tests importent les modules avec leur extension (`../src/lib/agenda.ts`), comme Node l'exige : d'où `allowImportingTsExtensions` dans `tsconfig.json` et `"type": "module"` dans `package.json`. Pour la même raison, les modules de `src/lib/` testés n'importent entre eux que des types.
 

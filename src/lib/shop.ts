@@ -28,13 +28,13 @@ export const SHOP = {
 
 export const ASSOCIATION = {
   name: "Les Amis du Grain des Mots",
-  since: "l'été 2008",
-  members: "une cinquantaine d'adhérents",
+  since: "l’été 2008",
+  members: "une cinquantaine d’adhérents",
   // Formulaire HelloAsso « Adhésions 2027 », relevé le 19 décembre 2026 : valable du 15 octobre 2026
   // au 31 décembre 2027 ; tarif normal 20 €, réduit 5 € (étudiants et demandeurs d'emploi).
   fee: "20 €",
   reducedFee: "5 €",
-  reducedFor: "étudiants et demandeurs d'emploi",
+  reducedFor: "étudiants et demandeurs d’emploi",
   year: 2027,
   /** Formulaire d'adhésion de `year`. */
   helloAsso:
@@ -88,7 +88,7 @@ export function easterSunday(year: number): { month: number; day: number } {
 }
 
 const FIXED_HOLIDAYS: Record<string, string> = {
-  "1-1": "Jour de l'an",
+  "1-1": "Jour de l’an",
   "5-1": "Fête du Travail",
   "5-8": "Victoire 1945",
   "7-14": "Fête nationale",
@@ -191,7 +191,7 @@ export function getShopState(date: Date): ShopState {
     return {
       kind: "open",
       label: "Ouvert",
-      detail: `aujourd'hui jusqu'à ${formatHour(today.close)}`,
+      detail: `aujourd’hui jusqu’à ${formatHour(today.close)}`,
       dayIndex,
     };
   }
@@ -200,7 +200,7 @@ export function getShopState(date: Date): ShopState {
     return {
       kind: "opens-later",
       label: `Ouvre à ${formatHour(today.open)}`,
-      detail: `aujourd'hui, ${formatSpan(today)}`,
+      detail: `aujourd’hui, ${formatSpan(today)}`,
       dayIndex,
     };
   }

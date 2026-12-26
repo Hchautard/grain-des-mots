@@ -49,7 +49,7 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  hyphens: auto;
+  /* Pas de césure : sa taille (--fit, src/lib/jacket.ts) fait tenir le plus long mot sur la ligne. */
 }
 
 .publisher {
@@ -90,7 +90,7 @@
     corner-shape: bevel;
   }
 }
-.lb .title { font-size: 12cqi; padding-inline: 6cqi; }
+.lb .title { font-size: calc(var(--fit, 12) * 1cqi); padding-inline: 6cqi; }
 /* Auteur et éditeur restent dans le cadre, même longs. */
 .lb .publisher { margin-top: 0; position: absolute; bottom: 14cqi; inset-inline: 14cqi 12cqi; }
 .lb .author { position: absolute; top: 15cqi; inset-inline: 14cqi 12cqi; }
@@ -115,7 +115,7 @@
 
 /* d — l'auteur en grand, un octogone en plein champ */
 .ld .author { font-size: 11cqi; line-height: 0.95; letter-spacing: -0.015em; }
-.ld .title { order: 3; margin-top: auto; font-size: 8.5cqi; line-height: 1; }
+.ld .title { order: 3; margin-top: auto; font-size: calc(var(--fit, 8.5) * 1cqi); line-height: 1; }
 .ld .publisher { order: 4; margin-top: 3cqi; }
 .ld .octagon {
   position: absolute;
