@@ -107,3 +107,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Impression : la façade à reconnaître, en petit ; l'itinéraire et OpenStreetMap ne se cliquent pas. */
+@media print {
+  .info {
+    gap: 1.25rem;
+  }
+  .actions {
+    display: none;
+  }
+  .contact {
+    text-decoration: none;
+  }
+  .contact svg {
+    color: var(--ink-soft);
+  }
+  .facade {
+    max-width: 17rem;
+  }
+}

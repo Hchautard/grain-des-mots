@@ -21,3 +21,16 @@
   font-style: italic;
   font-size: 0.95rem;
 }
+
+@media print {
+  .card {
+    padding: 0;
+    rotate: none;
+    break-inside: avoid;
+  }
+  /* Un filet dessiné en ombre s'imprime en cadre : ici, un vrai filet. */
+  .caption {
+    box-shadow: none;
+    border-top: 1px solid rgb(21 18 15 / 0.18);
+  }
+}

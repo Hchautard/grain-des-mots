@@ -124,3 +124,17 @@
     display: block;
   }
 }
+
+/* Impression : la plaque reste pour signer la feuille, la navigation ne sert qu'à l'écran. */
+@media print {
+  .header {
+    width: 100%;
+    padding-top: 0;
+  }
+  .nav {
+    display: none;
+  }
+  .plaque {
+    padding: 0;
+  }
+}

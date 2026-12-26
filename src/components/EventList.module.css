@@ -166,3 +166,13 @@
     font-size: 2.1rem;
   }
 }
+
+/* Impression : « à venir », « passée » ne valent que le jour où l'on imprime ; la date suffit. */
+@media print {
+  .when {
+    display: none;
+  }
+  .row {
+    break-inside: avoid;
+  }
+}

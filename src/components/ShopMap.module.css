@@ -196,3 +196,35 @@
   opacity: 0.45;
   cursor: default;
 }
+
+/* ----- Impression ----- */
+/* Le plan reste : c'est lui qu'on emporte. Plus de boutons ni de consignes au doigt ou à la molette ; le repère
+   de la librairie garde ses couleurs. Le cadre change de taille sur la feuille et Leaflet garde son coin haut
+   gauche : on décale le plan d'une demi-différence de taille (relevée à l'écran) pour garder au centre ce qui
+   était au centre de l'écran. */
+@media print {
+  .figure {
+    padding: 0;
+    background: none;
+    break-inside: avoid;
+  }
+  /* Jamais plus grand qu'à l'écran : au-delà, aucune tuile n'a été chargée (impression depuis un téléphone). */
+  .map {
+    height: min(22rem, var(--map-h, 22rem));
+    max-width: var(--map-w, none);
+  }
+  .figure .map :global(.leaflet-map-pane) {
+    left: calc((100% - var(--map-w, 100%)) / 2);
+    top: calc((100% - var(--map-h, 100%)) / 2);
+  }
+  .figure .map :global(.leaflet-control-zoom),
+  .caption {
+    display: none;
+  }
+  .pin,
+  .pin::after,
+  .label {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

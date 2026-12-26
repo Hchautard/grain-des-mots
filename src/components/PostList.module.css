@@ -96,3 +96,13 @@
     gap: 1.1rem;
   }
 }
+
+/* Impression : le safran ne se lit pas sur le blanc. */
+@media print {
+  .type {
+    color: var(--ink);
+  }
+  .item {
+    break-inside: avoid;
+  }
+}

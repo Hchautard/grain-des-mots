@@ -127,3 +127,12 @@
   background: var(--j-accent);
   clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
 }
+
+/* Impression : une couverture sans son aplat perd son titre (texte clair sur fond absent). Elle s'imprime en
+   couleurs, comme un objet. */
+@media print {
+  .jacket {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

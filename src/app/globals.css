@@ -317,6 +317,73 @@ svg {
   color: var(--stucco);
 }
 
+/* ---------- Impression ---------- */
+/* Sur papier : l'encre sur le blanc, et l'essentiel (horaires, adresse, téléphone, la rencontre, le billet,
+   la mention du concept). Rien de ce qui ne sert qu'à l'écran : menus, boutons, état du moment. Le bois et les
+   ombres disparaissent ; les textes qu'ils portaient passent à l'encre. */
+@page {
+  margin: 15mm 14mm;
+}
+
+@media print {
+  :root {
+    --on-wood: var(--ink);
+    --on-wood-soft: var(--ink-soft);
+    --wood-line: rgb(21 18 15 / 0.2);
+    --shadow-low: none;
+    --shadow-high: none;
+    --shadow-lift: none;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: none;
+  }
+
+  /* Le passage à l'impression change les styles : une transition en cours s'imprimerait à mi-chemin. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .skip-link,
+  .btn,
+  .no-print {
+    display: none !important;
+  }
+
+  .wrap {
+    width: 100%;
+  }
+
+  .section {
+    padding-top: 2.5rem;
+  }
+
+  .section-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .link-quiet,
+  .on-stucco .link-quiet {
+    text-decoration-color: rgb(21 18 15 / 0.35);
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  figure,
+  address,
+  blockquote {
+    break-inside: avoid;
+  }
+}
+
 .rule {
   height: 1px;
   border: 0;

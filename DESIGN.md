@@ -205,6 +205,8 @@ Lists on wood are ruled, not boxed: rows of 1.35–1.6rem block padding separate
 
 Breakpoints: 75rem (easel widens), 60rem (blog and visit go single-column), 56rem (mobile: easel first, then book, then piles; rotations removed from large panels), 52rem (nav becomes a stucco menu), 40rem / 34rem / 30rem (list and type tightening). Short desktop screens (max-height 50rem) compress the easel.
 
+Print: ink on white, wood and shadows dropped (`on-wood` tokens become ink, `shadow-*` tokens none, transitions off). The sheet keeps what a visitor takes away: the week of hours (no live state, no highlighted today), address, phone, the event facts, the post with its source URL, the map with the shop marker in colour, and the concept notice. Navigation, buttons, filters, tags, neighbour links, calendar links and the objects laid beside an article (they repeat the sheet) are hidden. The map is never larger on paper than on screen, and shifted by half the size difference so what was centred stays centred (Leaflet keeps its top-left corner). One-sided hairlines drawn as inset shadows print as faint boxes, so on paper they become borders.
+
 ## Elevation & Depth
 
 Depth is physical: objects lie on the table and cast shadows from one light above-left, so every shadow offsets down and to the right in warm near-black (`rgb(8 5 3)`). Three steps only. Stacked books beneath a jacket show as offset, rotated colour edges (0.45rem / 0.55rem and -1.6deg per layer). Hairlines on surfaces are drawn with inset box-shadow, not borders. The 3D book uses the same light (warm directional key, hemisphere fill grounded in walnut, shadow catcher at 0.42 opacity).

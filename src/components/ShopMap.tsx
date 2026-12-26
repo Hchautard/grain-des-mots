@@ -85,6 +85,15 @@ export default function ShopMap({ className = "" }: { className?: string }) {
       });
       L.marker(here, { icon, interactive: false, keyboard: false }).addTo(map);
 
+      // La taille du plan à l'écran : à l'impression, le plan est recalé d'après elle pour garder la librairie
+      // au centre de la feuille (voir ShopMap.module.css).
+      const keepScreenSize = () => {
+        el.style.setProperty("--map-w", `${el.clientWidth}px`);
+        el.style.setProperty("--map-h", `${el.clientHeight}px`);
+      };
+      keepScreenSize();
+      map.on("resize", keepScreenSize);
+
       map.on("click focus", () => map.scrollWheelZoom.enable());
       map.on("mouseout blur", () => map.scrollWheelZoom.disable());
     };

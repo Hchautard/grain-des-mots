@@ -310,3 +310,51 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ----- Impression ----- */
+/* La feuille seule : la couverture, le petit mot et la date posés à côté redisent ce que la feuille dit déjà.
+   Ni retour au blog, ni ajout à l'agenda, ni étiquettes, ni billets voisins. */
+@media print {
+  .page {
+    padding-top: 1.5rem;
+  }
+  .page .back,
+  .object,
+  .facts .factLink:not(.order),
+  .tags,
+  .pager {
+    display: none;
+  }
+  .layout {
+    display: block;
+  }
+  .sheet {
+    padding: 0;
+    background: none;
+  }
+  /* Les filets dessinés en ombre s'impriment en cadre : ici, un vrai filet. */
+  .excerpt {
+    box-shadow: none;
+    border-top: 1px solid rgb(21 18 15 / 0.2);
+  }
+  /* La source reste lisible sur papier : son adresse s'écrit après le lien. */
+  .source {
+    padding: 0;
+    background: none;
+  }
+  .source a {
+    display: inline;
+  }
+  .source a svg {
+    display: none;
+  }
+  .source a::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+  .facts > div,
+  .excerpt,
+  .source {
+    break-inside: avoid;
+  }
+}

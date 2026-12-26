@@ -124,3 +124,11 @@
     rotate: none;
   }
 }
+
+/* Impression : un filet dessiné en ombre s'imprime en cadre ; ici, un vrai filet. */
+@media print {
+  .closing {
+    box-shadow: none;
+    border-top: 1px solid rgb(21 18 15 / 0.2);
+  }
+}

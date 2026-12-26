@@ -28,8 +28,11 @@ export default function Filters({ current }: { current?: { group: TagGroup; valu
                 const active = current?.group === tag.group && current.value === tag.value;
                 return (
                   <li key={tag.value}>
+                    {/* Pas de préchargement : sur téléphone, les filtres sont en tête et toutes les étiquettes
+                        se préchargeaient à l'ouverture du blog (36 requêtes), pour un clic sur l'une d'elles au plus. */}
                     <Link
                       href={tagHref(tag)}
+                      prefetch={false}
                       className={`${styles.chip} bevel`}
                       aria-current={active ? "page" : undefined}
                     >

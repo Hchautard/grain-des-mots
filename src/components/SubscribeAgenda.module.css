@@ -104,3 +104,9 @@
   overflow-wrap: anywhere;
   user-select: all;
 }
+
+@media print {
+  .subscribe {
+    display: none;
+  }
+}

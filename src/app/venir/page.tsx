@@ -23,7 +23,7 @@ export default function Venir() {
           <ShopMap />
         </section>
 
-        <section className={s.section} aria-labelledby="h-suivre">
+        <section className={`${s.section} no-print`} aria-labelledby="h-suivre">
           <h2 id="h-suivre">Suivre la librairie</h2>
           <ul className={s.guests}>
             {SHOP.socials.map((social) => (

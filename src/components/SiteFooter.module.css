@@ -84,3 +84,35 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Impression : l'adresse, le téléphone et la mention du concept. Les liens du site et d'ailleurs ne se
+   suivent pas sur papier ; l'enseigne signe déjà la feuille en haut. */
+@media print {
+  /* Les filets dessinés en ombre s'impriment en cadre : de vrais filets. */
+  .footer {
+    margin-top: 2.5rem;
+    padding-block: 1.25rem 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--wood-line);
+    break-inside: avoid;
+  }
+  .sign,
+  .grid > nav,
+  .grid > :last-child {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+  }
+  .block a {
+    text-decoration: none;
+  }
+  .concept {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    box-shadow: none;
+    border-top: 1px solid var(--wood-line);
+  }
+}

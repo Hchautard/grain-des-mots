@@ -621,3 +621,44 @@
     font-size: 0.92rem;
   }
 }
+
+/* ----- Impression ----- */
+/* Le chevalet seul : la table, ses livres et le livre 3D ne s'impriment pas. */
+@media print {
+  .hero {
+    min-height: 0;
+    overflow: visible;
+  }
+  .table,
+  .book,
+  .heroSlip {
+    display: none;
+  }
+  .heroInner {
+    display: block;
+    padding: 0;
+  }
+  .easel {
+    rotate: none;
+    max-width: 34rem;
+    padding: 0;
+    background: none;
+  }
+  /* Les couvertures des coups de cœur sont posées en absolu : coupées par la page, elles recouvraient la liste.
+     La liste dit titre, auteur, résumé et signature. */
+  .coups {
+    display: block;
+  }
+  .coupsTable {
+    display: none;
+  }
+  /* Les filets dessinés en ombre s'impriment en cadre : de vrais filets. */
+  .signRow {
+    box-shadow: none;
+    border-bottom: 1px solid rgb(21 18 15 / 0.22);
+  }
+  .yearly {
+    box-shadow: none;
+    border-top: 1px solid var(--wood-line);
+  }
+}
